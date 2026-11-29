@@ -86,7 +86,7 @@ func TestWebServesBundleAndFallsBackForClientRoutes(t *testing.T) {
 // layers away.
 func TestWebNeverAnswersForPathsTheAPIOwns(t *testing.T) {
 	h := (&Server{web: newTestWeb(t)}).Router()
-	for _, p := range []string{"/hooks/nope", "/wopi/files/x", "/dav-not/x"} {
+	for _, p := range []string{"/auth/nope", "/wopi/files/x", "/dav-not/x"} {
 		rec := webGet(h, http.MethodGet, p, nil)
 		wantShell := p == "/dav-not/x" // a prefix of a word, not a path segment
 		if got := strings.Contains(rec.Body.String(), "shell"); got != wantShell {

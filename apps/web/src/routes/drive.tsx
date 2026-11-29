@@ -1,37 +1,11 @@
-import {
-  Link,
-  Outlet,
-  createFileRoute,
-  redirect,
-  useLocation,
-  useNavigate,
-} from "@tanstack/react-router";
-import { FolderPlus, Plus, Users } from "lucide-react";
-import { useEffect, useState } from "react";
-import type { CSSProperties, FormEvent } from "react";
-import { toast } from "sonner";
-import { Trans, useLingui } from "@lingui/react/macro";
+import { Link, Outlet, createFileRoute, redirect, useLocation } from "@tanstack/react-router";
+import { FolderPlus, Users } from "lucide-react";
+import { useEffect } from "react";
+import type { CSSProperties } from "react";
+import { Trans } from "@lingui/react/macro";
 import { msg } from "@lingui/core/macro";
-import { Button, buttonVariants } from "@workspace/ui/components/button";
-import { Label } from "@workspace/ui/components/label";
-import { Textarea } from "@workspace/ui/components/textarea";
-import { Input } from "@workspace/ui/components/input";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@workspace/ui/components/dialog";
-import {
-  fetchSpaces,
-  requireAuth,
-  useCreateSpace,
-  useExternalShared,
-  useMe,
-  useSpaces,
-} from "@/lib/queries";
+import { buttonVariants } from "@workspace/ui/components/button";
+import { fetchSpaces, requireAuth, useExternalShared, useMe, useSpaces } from "@/lib/queries";
 import { useUiStore } from "@/lib/ui-store";
 import { useActiveSpaceId } from "@/lib/use-active-space";
 import { DriveWriteProvider } from "@/components/drive-write";
@@ -139,7 +113,6 @@ function DriveLayout() {
             </div>
           </SidebarInset>
 
-          <NewSpaceDialog />
           {/* Mounted by the shell so uploads survive navigating between folders. */}
           <TransferTray />
           {!guest && <CommandPalette />}
@@ -156,216 +129,33 @@ function DriveLayout() {
 }
 
 function LandingPage() {
-  const setNewSpaceOpen = useUiStore((s) => s.setNewSpaceOpen);
-  const canCreateSpaces = useMe().data?.can_create_spaces ?? false;
   const hasExternal = (useExternalShared().data?.length ?? 0) > 0;
 
-  // Belonging to no space means two very different things depending on who
-  // creates spaces here. Offering "create your first space" to somebody who
-  // cannot is worse than unhelpful — it tells them the fix is theirs.
-  if (!canCreateSpaces) {
-    return (
-      <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
-        <FolderPlus className="text-muted-foreground size-16" />
-        <h1 className="text-xl font-semibold">
-          <Trans>You are not in any space yet</Trans>
-        </h1>
-        {hasExternal ? (
-          <>
-            <p className="text-muted-foreground max-w-sm text-center">
-              <Trans>People outside your organization have shared files with you.</Trans>
-            </p>
-            <Link to="/drive/shared" search={{ dir: undefined }} className={buttonVariants()}>
-              <Users data-icon="inline-start" /> <Trans>Open Shared from outside</Trans>
-            </Link>
-          </>
-        ) : (
-          <p className="text-muted-foreground max-w-sm text-center">
-            <Trans>
-              Spaces follow the organizations you belong to at your identity provider. Ask an
-              administrator to add you to one — it appears here the next time you sign in.
-            </Trans>
-          </p>
-        )}
-      </div>
-    );
-  }
-
+  // Spaces follow the identity provider's organizations and are never made
+  // here, so a person in none has nothing to create: the fix is upstream.
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-4 p-8">
       <FolderPlus className="text-muted-foreground size-16" />
       <h1 className="text-xl font-semibold">
-        <Trans>Welcome to pp-hub</Trans>
+        <Trans>You are not in any space yet</Trans>
       </h1>
-      <p className="text-muted-foreground max-w-sm text-center">
-        <Trans>
-          Create your first space to start organizing your files and collaborating with your team.
-        </Trans>
-      </p>
-      <Button onClick={() => setNewSpaceOpen(true)}>
-        <Plus data-icon="inline-start" /> <Trans>Create space</Trans>
-      </Button>
+      {hasExternal ? (
+        <>
+          <p className="text-muted-foreground max-w-sm text-center">
+            <Trans>People outside your organization have shared files with you.</Trans>
+          </p>
+          <Link to="/drive/shared" search={{ dir: undefined }} className={buttonVariants()}>
+            <Users data-icon="inline-start" /> <Trans>Open Shared from outside</Trans>
+          </Link>
+        </>
+      ) : (
+        <p className="text-muted-foreground max-w-sm text-center">
+          <Trans>
+            Spaces follow the organizations you belong to at your identity provider. Ask an
+            administrator to add you to one — it appears here the next time you sign in.
+          </Trans>
+        </p>
+      )}
     </div>
-  );
-}
-
-function NewSpaceDialog() {
-  const navigate = useNavigate();
-  const open = useUiStore((s) => s.newSpaceOpen);
-  const setOpen = useUiStore((s) => s.setNewSpaceOpen);
-  const create = useCreateSpace();
-  const { t } = useLingui();
-
-  const [name, setName] = useState("");
-  const [slug, setSlug] = useState("");
-  const [description, setDescription] = useState("");
-  const [defaultAsAdmin, setDefaultAsAdmin] = useState(false);
-  const [quotaGb, setQuotaGb] = useState("");
-
-  const reset = () => {
-    setName("");
-    setSlug("");
-    setDescription("");
-    setDefaultAsAdmin(false);
-    setQuotaGb("");
-  };
-
-  return (
-    <Dialog
-      open={open}
-      onOpenChange={(v) => {
-        setOpen(v);
-        if (!v) reset();
-      }}
-    >
-      <DialogContent className="sm:max-w-md">
-        <DialogHeader>
-          <DialogTitle>
-            <Trans>Create a space</Trans>
-          </DialogTitle>
-          <DialogDescription>
-            <Trans>
-              Spaces are isolated file areas with their own members, permissions and storage.
-            </Trans>
-          </DialogDescription>
-        </DialogHeader>
-        <form
-          className="flex flex-col gap-3"
-          onSubmit={(e: FormEvent) => {
-            e.preventDefault();
-            create.mutate(
-              {
-                name: name.trim(),
-                // Only send what was filled in; the server applies its own
-                // defaults for the rest.
-                slug: slug.trim() || undefined,
-                description: description.trim() || undefined,
-                default_as_admin: defaultAsAdmin,
-                quota_bytes: quotaGb.trim() ? Number(quotaGb) * 1024 ** 3 : undefined,
-              },
-              {
-                onSuccess: (sp) => {
-                  setOpen(false);
-                  reset();
-                  void navigate({
-                    to: "/drive/$spaceId",
-                    params: { spaceId: sp.id },
-                    search: { dir: undefined },
-                  });
-                },
-                onError: (e) =>
-                  toast.error(t`Could not create the space`, {
-                    description: e.message,
-                  }),
-              },
-            );
-          }}
-        >
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="new-space-name">
-              <Trans>Name</Trans>
-            </Label>
-            <Input
-              id="new-space-name"
-              autoFocus
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder={t`Marketing`}
-              required
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="new-space-slug">
-              <Trans>Slug</Trans>
-            </Label>
-            <Input
-              id="new-space-slug"
-              value={slug}
-              onChange={(e) => setSlug(e.target.value)}
-              placeholder={t`marketing`}
-            />
-            <p className="text-muted-foreground text-[10px]">
-              <Trans>Lowercase letters, numbers and dashes. Optional.</Trans>
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="new-space-description">
-              <Trans>Description</Trans>
-            </Label>
-            <Textarea
-              id="new-space-description"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder={t`What lives in this space?`}
-            />
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <Label>
-              <Trans>New members are admins by default</Trans>
-            </Label>
-            <p className="text-muted-foreground text-[10px]">
-              <Trans>When turned on, everyone you invite joins as an admin.</Trans>
-            </p>
-            <label className="flex items-center gap-2">
-              <input
-                type="checkbox"
-                checked={defaultAsAdmin}
-                onChange={(e) => setDefaultAsAdmin(e.target.checked)}
-              />
-              <span className="text-sm">
-                <Trans>Enable</Trans>
-              </span>
-            </label>
-          </div>
-
-          <div className="flex flex-col gap-1">
-            <Label htmlFor="new-space-quota">
-              <Trans>Storage quota (GB)</Trans>
-            </Label>
-            <Input
-              id="new-space-quota"
-              type="number"
-              min="0"
-              step="1"
-              value={quotaGb}
-              onChange={(e) => setQuotaGb(e.target.value)}
-              placeholder={t`Unlimited`}
-            />
-            <p className="text-muted-foreground text-[10px]">
-              <Trans>Leave empty for unlimited. Cannot be changed after creation.</Trans>
-            </p>
-          </div>
-
-          <DialogFooter>
-            <Button type="submit" disabled={create.isPending}>
-              {create.isPending ? <Trans>Creating…</Trans> : <Trans>Create</Trans>}
-            </Button>
-          </DialogFooter>
-        </form>
-      </DialogContent>
-    </Dialog>
   );
 }

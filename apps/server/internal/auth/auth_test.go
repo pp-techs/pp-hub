@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
+	"github.com/nhatbui/pp-hub/apps/server/internal/config"
 	"github.com/nhatbui/pp-hub/apps/server/internal/orgsync"
 	"github.com/nhatbui/pp-hub/apps/server/internal/store"
 )
@@ -139,38 +140,84 @@ type recordingReconciler struct {
 	reconciled []orgsync.Claims
 }
 
-func (f *recordingReconciler) AcceptInvitations(context.Context, store.User, string) (orgsync.Claims, error) {
-	return orgsync.Claims{}, nil
-}
-
 func (f *recordingReconciler) ReconcileUser(_ context.Context, _ store.User, c orgsync.Claims) error {
 	f.reconciled = append(f.reconciled, c)
 	return nil
 }
 
-// An empty `organizations` claim is Logto saying "no organizations" and must
-// reconcile — that is how leaving the last one is noticed at sign-in. An
-// absent claim means the sign-in application lacks the organization scopes,
-// and reconciling it as empty would evict every member as they sign in.
-func TestOrganizationClaimAbsentIsNotEmpty(t *testing.T) {
-	decode := func(raw string) idClaims {
-		var c idClaims
-		if err := json.Unmarshal([]byte(raw), &c); err != nil {
-			t.Fatal(err)
-		}
-		return c
+// defaultOrgClaims are the settings an unconfigured deployment gets.
+var defaultOrgClaims = config.OrgClaimSettings{
+	Orgs: "organizations", Roles: "organization_roles", Names: "organization_names", AdminRole: "admin",
+}
+
+func decodeOrgs(t *testing.T, raw string, s config.OrgClaimSettings) idClaims {
+	t.Helper()
+	var m map[string]json.RawMessage
+	if err := json.Unmarshal([]byte(raw), &m); err != nil {
+		t.Fatal(err)
 	}
+	return idClaims{Orgs: parseOrgClaims(m, s)}
+}
+
+// An empty `organizations` claim is the provider saying "no organizations" and
+// must reconcile — that is how leaving the last one is noticed at sign-in. An
+// absent claim means the provider was not set up to send it, and reconciling
+// it as empty would evict every member as they sign in.
+func TestOrganizationClaimAbsentIsNotEmpty(t *testing.T) {
 	req := httptest.NewRequest(http.MethodGet, "/auth/callback", nil)
 
 	absent := &recordingReconciler{}
-	(&Service{orgs: absent}).reconcileOrgs(req, store.User{}, decode(`{"email":"a@b.test"}`))
+	(&Service{orgs: absent}).reconcileOrgs(req, store.User{}, decodeOrgs(t, `{"email":"a@b.test"}`, defaultOrgClaims))
 	if len(absent.reconciled) != 0 {
 		t.Errorf("a token without the claim was reconciled as %v", absent.reconciled)
 	}
 
 	empty := &recordingReconciler{}
-	(&Service{orgs: empty}).reconcileOrgs(req, store.User{}, decode(`{"email":"a@b.test","organizations":[]}`))
+	(&Service{orgs: empty}).reconcileOrgs(req, store.User{}, decodeOrgs(t, `{"email":"a@b.test","organizations":[]}`, defaultOrgClaims))
 	if len(empty.reconciled) != 1 {
 		t.Errorf("an empty organizations claim was not reconciled")
+	}
+
+	null := &recordingReconciler{}
+	(&Service{orgs: null}).reconcileOrgs(req, store.User{}, decodeOrgs(t, `{"organizations":null}`, defaultOrgClaims))
+	if len(null.reconciled) != 0 {
+		t.Errorf("a null organizations claim was reconciled as %v", null.reconciled)
+	}
+}
+
+// A provider that is not Logto names its own claims; the configured names are
+// read and the defaults are not.
+func TestOrganizationClaimNamesAreConfigurable(t *testing.T) {
+	s := config.OrgClaimSettings{Orgs: "groups", Roles: "grp_roles", Names: "grp_names", AdminRole: "owner"}
+	c := decodeOrgs(t, `{
+		"groups": ["acme", "globex"],
+		"grp_roles": ["acme:owner"],
+		"grp_names": {"acme": "Acme Co"},
+		"organizations": ["ignored"]
+	}`, s)
+	if c.Orgs == nil {
+		t.Fatal("configured organizations claim not read")
+	}
+	if got := c.Orgs.Organizations; len(got) != 2 || got[0] != "acme" || got[1] != "globex" {
+		t.Errorf("organizations = %v, want [acme globex]", got)
+	}
+	if got := c.Orgs.OrganizationRoles; len(got) != 1 || got[0] != "acme:owner" {
+		t.Errorf("roles = %v", got)
+	}
+	if got := c.Orgs.OrganizationNames["acme"]; got != "Acme Co" {
+		t.Errorf("name for acme = %q, want Acme Co", got)
+	}
+}
+
+// Missing roles and names are normal: everybody is a plain member and a space
+// is named after its id. A provider that sends a single group as a bare string
+// still counts.
+func TestOrganizationClaimToleratesMissingOptionalClaims(t *testing.T) {
+	c := decodeOrgs(t, `{"organizations":"solo"}`, defaultOrgClaims)
+	if c.Orgs == nil || len(c.Orgs.Organizations) != 1 || c.Orgs.Organizations[0] != "solo" {
+		t.Fatalf("single-string claim = %+v", c.Orgs)
+	}
+	if len(c.Orgs.OrganizationRoles) != 0 || c.Orgs.OrganizationNames != nil {
+		t.Errorf("absent optional claims produced %+v", c.Orgs)
 	}
 }

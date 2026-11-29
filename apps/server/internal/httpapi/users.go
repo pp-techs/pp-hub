@@ -18,23 +18,18 @@ import (
 // --- User Profile handlers ---
 
 type userProfileDTO struct {
-	ID          string `json:"id"`
-	Email       string `json:"email"`
-	Name        string `json:"name"`
-	DisplayName string `json:"display_name"`
-	AvatarURL   string `json:"avatar_url"`
-	Bio         string `json:"bio"`
-	Phone       string `json:"phone"`
-	Gender      string `json:"gender"`
-	IsAdmin     bool   `json:"is_admin"`
-	// CanCreateSpaces: whether "new space" is an action this account has.
-	// False for an ordinary member once organizations own membership — a
-	// space is a company, and companies come from the identity provider.
-	// The client hides the control rather than letting it answer 403.
-	CanCreateSpaces bool              `json:"can_create_spaces"`
-	CreatedAt       string            `json:"created_at"`
-	LastSeen        string            `json:"last_seen,omitempty"`
-	Preferences     users.Preferences `json:"preferences"`
+	ID          string            `json:"id"`
+	Email       string            `json:"email"`
+	Name        string            `json:"name"`
+	DisplayName string            `json:"display_name"`
+	AvatarURL   string            `json:"avatar_url"`
+	Bio         string            `json:"bio"`
+	Phone       string            `json:"phone"`
+	Gender      string            `json:"gender"`
+	IsAdmin     bool              `json:"is_admin"`
+	CreatedAt   string            `json:"created_at"`
+	LastSeen    string            `json:"last_seen,omitempty"`
+	Preferences users.Preferences `json:"preferences"`
 	// MCPURL is the connector URL for AI agents (M41), present only while the
 	// instance allows them, so the client can tell "off here" from "off for
 	// me".
@@ -65,21 +60,20 @@ type updateProfileRequest struct {
 	Bio         string `json:"bio"`
 }
 
-func profileToDTO(p users.Profile, canCreateSpaces bool) userProfileDTO {
+func profileToDTO(p users.Profile) userProfileDTO {
 	return userProfileDTO{
-		ID:              p.ID,
-		Email:           p.Email,
-		Name:            p.Name,
-		DisplayName:     p.DisplayName,
-		AvatarURL:       p.AvatarURL,
-		Bio:             p.Bio,
-		Phone:           p.Phone,
-		Gender:          p.Gender,
-		IsAdmin:         p.IsAdmin,
-		CanCreateSpaces: canCreateSpaces,
-		CreatedAt:       p.CreatedAt,
-		LastSeen:        p.LastSeen,
-		Preferences:     p.Preferences,
+		ID:          p.ID,
+		Email:       p.Email,
+		Name:        p.Name,
+		DisplayName: p.DisplayName,
+		AvatarURL:   p.AvatarURL,
+		Bio:         p.Bio,
+		Phone:       p.Phone,
+		Gender:      p.Gender,
+		IsAdmin:     p.IsAdmin,
+		CreatedAt:   p.CreatedAt,
+		LastSeen:    p.LastSeen,
+		Preferences: p.Preferences,
 	}
 }
 
@@ -119,7 +113,7 @@ func (s *Server) handleGetMyProfile(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, http.StatusNotFound, "Error", "user not found")
 		return
 	}
-	dto := profileToDTO(profile, s.canCreateSpaces(u))
+	dto := profileToDTO(profile)
 	s.profileExtras(r, u, &dto)
 	writeJSON(w, http.StatusOK, dto)
 }
@@ -157,7 +151,7 @@ func (s *Server) handleUpdateMyProfile(w http.ResponseWriter, r *http.Request) {
 		writeProblem(w, http.StatusInternalServerError, "Error", "update failed")
 		return
 	}
-	dto := profileToDTO(profile, s.canCreateSpaces(u))
+	dto := profileToDTO(profile)
 	s.profileExtras(r, u, &dto)
 	writeJSON(w, http.StatusOK, dto)
 }

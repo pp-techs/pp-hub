@@ -92,7 +92,7 @@ func NewWebApp(dir, onlyOfficeURL, externalURL, artifactURL string) (*WebApp, er
 // apiPrefixes are the path trees the API owns. A request under one of them
 // that matched no route is a 404, never the app shell: a mistyped API call
 // answering 200 with HTML is the failure that is hardest to see.
-var apiPrefixes = []string{"/api", "/auth", "/hooks", "/mcp", "/dav", "/wopi", "/s", "/p", "/a", "/x"}
+var apiPrefixes = []string{"/api", "/auth", "/mcp", "/dav", "/wopi", "/s", "/p", "/a", "/x"}
 
 func apiOwned(p string) bool {
 	for _, prefix := range apiPrefixes {

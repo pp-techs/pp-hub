@@ -152,14 +152,18 @@ services:
       PP_S3_SECRET_ACCESS_KEY: "${PP_S3_SECRET_ACCESS_KEY:-}"
       PP_S3_PATH_STYLE: "${PP_S3_PATH_STYLE:-1}"
 
-      # Logto is the identity provider and the source of membership; the
-      # server refuses to start without the endpoint and the M2M credentials.
-      PP_LOGTO_ENDPOINT: "${PP_LOGTO_ENDPOINT:?set in .env}"
-      PP_LOGTO_M2M_CLIENT_ID: "${PP_LOGTO_M2M_CLIENT_ID:?set in .env}"
-      PP_LOGTO_M2M_CLIENT_SECRET: "${PP_LOGTO_M2M_CLIENT_SECRET:?set in .env}"
-      PP_LOGTO_API_RESOURCE: "${PP_LOGTO_API_RESOURCE:-https://default.logto.app/api}"
-      PP_LOGTO_WEBHOOK_KEY: "${PP_LOGTO_WEBHOOK_KEY:-}"
-      PP_LOGTO_ORG_ROLE_ADMIN: "${PP_LOGTO_ORG_ROLE_ADMIN:-admin}"
+      # Optional directory connection and the claim names; all unset runs
+      # claim-only. See docs/deployment.md.
+      PP_IDP_ENDPOINT: "${PP_IDP_ENDPOINT:-}"
+      PP_IDP_M2M_CLIENT_ID: "${PP_IDP_M2M_CLIENT_ID:-}"
+      PP_IDP_M2M_CLIENT_SECRET: "${PP_IDP_M2M_CLIENT_SECRET:-}"
+      PP_IDP_API_RESOURCE: "${PP_IDP_API_RESOURCE:-}"
+      # Unset means Logto's two scopes; set but empty means none.
+      PP_OIDC_ORG_SCOPES: "${PP_OIDC_ORG_SCOPES-urn:logto:scope:organizations urn:logto:scope:organization_roles}"
+      PP_OIDC_ORGS_CLAIM: "${PP_OIDC_ORGS_CLAIM:-organizations}"
+      PP_OIDC_ROLES_CLAIM: "${PP_OIDC_ROLES_CLAIM:-organization_roles}"
+      PP_OIDC_ORG_NAMES_CLAIM: "${PP_OIDC_ORG_NAMES_CLAIM:-organization_names}"
+      PP_OIDC_ADMIN_ROLE: "${PP_OIDC_ADMIN_ROLE:-admin}"
     volumes:
       - blob_data:/data/blobs
       - office_agent_socket:/run/office-agent:ro

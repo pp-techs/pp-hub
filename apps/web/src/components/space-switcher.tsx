@@ -1,13 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useNavigate } from "@tanstack/react-router";
-import { ChevronsUpDown, HardDrive, Plus } from "lucide-react";
+import { ChevronsUpDown, HardDrive } from "lucide-react";
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
 import {
@@ -16,8 +15,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@workspace/ui/components/sidebar";
-import { useMe, useSpaces } from "@/lib/queries";
-import { useUiStore } from "@/lib/ui-store";
+import { useSpaces } from "@/lib/queries";
 import { useSpaceLabel } from "@/lib/use-space-label";
 import { cn } from "@workspace/ui/lib/utils";
 
@@ -45,11 +43,6 @@ function monogram(name: string) {
 export function SpaceSwitcher({ spaceId }: { spaceId: string | undefined }) {
   const spaces = useSpaces();
   const navigate = useNavigate();
-  const setNewSpaceOpen = useUiStore((s) => s.setNewSpaceOpen);
-  // A space is a company. When organizations own membership, only an
-  // instance admin may mint one, so the item is absent rather than present
-  // and answering 403.
-  const canCreateSpaces = useMe().data?.can_create_spaces ?? false;
   const { isMobile } = useSidebar();
   const { t } = useLingui();
   const spaceLabel = useSpaceLabel();
@@ -127,14 +120,6 @@ export function SpaceSwitcher({ spaceId }: { spaceId: string | undefined }) {
                 </DropdownMenuItem>
               ))}
             </DropdownMenuGroup>
-            {canCreateSpaces && (
-              <>
-                <DropdownMenuSeparator />
-                <DropdownMenuItem onClick={() => setNewSpaceOpen(true)}>
-                  <Plus /> <Trans>Create new space</Trans>
-                </DropdownMenuItem>
-              </>
-            )}
           </DropdownMenuContent>
         </DropdownMenu>
       </SidebarMenuItem>

@@ -7,24 +7,22 @@
 # none survives a rebuild. So they live here:
 #
 #   1. a machine-to-machine app "pp-hub server" holding the Management API
-#      `all` permission              → PP_LOGTO_M2M_CLIENT_ID / _SECRET
+#      `all` permission              → PP_IDP_M2M_CLIENT_ID / _SECRET
 #   2. a Traditional web app "pp-hub" with this install's redirect URIs
 #                                    → PP_OIDC_CLIENT_ID / _SECRET
 #   3. the organization roles `admin` and `member`
 #   4. an SMTP email connector, with templates for verification codes and an
 #      OrganizationInvitation template that renders {{link}}   (if SMTP_HOST)
 #   5. email sign-up with verification, email + password sign-in (if SMTP_HOST)
-#   6. a webhook on the six events pp-hub reconciles from
-#                                    → PP_LOGTO_WEBHOOK_KEY
-#   7. an API resource "pp-hub MCP" whose indicator is $PP_EXTERNAL_URL/mcp/,
+#   6. an API resource "pp-hub MCP" whose indicator is $PP_EXTERNAL_URL/mcp/,
 #      the audience of the tokens agents present to the MCP server
-#   8. Client ID Metadata Documents (CIMD) switched on, so Claude and ChatGPT
+#   7. Client ID Metadata Documents (CIMD) switched on, so Claude and ChatGPT
 #      can sign in without being registered here first
-#   9. the values above, printed — and written into PP_ENV_FILE when given
+#   8. the values above, printed — and written into PP_ENV_FILE when given
 #
 # Idempotent: every object is looked up by name first. Existing apps keep
-# their secrets; redirect URIs, connector config, sign-in settings and the
-# webhook's events and URL are brought back to what pp-hub needs. Safe to
+# their secrets; redirect URIs, connector config and sign-in settings are
+# brought back to what pp-hub needs. Safe to
 # re-run after changing a domain or the SMTP password.
 #
 # It authenticates with a *bootstrap* machine-to-machine app you create once
@@ -56,27 +54,20 @@ APP_URL=${PP_EXTERNAL_URL:?set PP_EXTERNAL_URL, the address users type, e.g. htt
 # The Management API's resource indicator: this literal on self-hosted Logto,
 # https://<tenant-id>.logto.app/api on Logto Cloud.
 RESOURCE=${LOGTO_API_RESOURCE:-https://default.logto.app/api}
-ADMIN_ROLE=${PP_LOGTO_ORG_ROLE_ADMIN:-admin}
-WEBHOOK_URL=${PP_WEBHOOK_URL:-}
+ADMIN_ROLE=admin
 ENV_FILE=${PP_ENV_FILE:-}
 SMTP_HOST=${SMTP_HOST:-}
 
 ENDPOINT=${ENDPOINT%/}
 APP_URL=${APP_URL%/}
-WEBHOOK_URL=${WEBHOOK_URL:-$APP_URL/hooks/logto}
 
 M2M_NAME="pp-hub server"
 M2M_ROLE="pp-hub server: Management API"
 WEB_NAME="pp-hub"
-HOOK_NAME="pp-hub"
 MCP_NAME="pp-hub MCP"
 # Trailing slash kept: it must match, byte for byte, the resource the MCP
 # server advertises in its RFC 9728 metadata.
 MCP_INDICATOR="$APP_URL/mcp/"
-# Everything pp-hub converges from: membership and organization name/deletion,
-# and account suspension, deletion, address and name.
-HOOK_EVENTS='["Organization.Membership.Updated","Organization.Data.Updated","Organization.Deleted","User.Data.Updated","User.SuspensionStatus.Updated","User.Deleted"]'
-
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 
@@ -266,21 +257,7 @@ else
 	echo "  connector exists; re-run with SMTP_* set." >&2
 fi
 
-# --- 6. webhook --------------------------------------------------------------------
-
-hook_body=$(jq -n --arg n "$HOOK_NAME" --arg u "$WEBHOOK_URL" --argjson e "$HOOK_EVENTS" \
-	'{name: $n, events: $e, config: {url: $u}, enabled: true}')
-hook_id=$(api GET "/hooks?page_size=100" | jq -r --arg n "$HOOK_NAME" '.[] | select(.name == $n) | .id')
-if [ -z "$hook_id" ]; then
-	echo "webhook '$HOOK_NAME' → $WEBHOOK_URL: creating"
-	hook_id=$(api POST /hooks "$hook_body" | jq -r .id)
-else
-	echo "webhook '$HOOK_NAME' → $WEBHOOK_URL: updating"
-	api PATCH "/hooks/$hook_id" "$hook_body" >/dev/null
-fi
-hook_key=$(api GET "/hooks/$hook_id" | jq -r .signingKey)
-
-# --- 7. MCP API resource ------------------------------------------------------------
+# --- 6. MCP API resource ------------------------------------------------------------
 
 # Looked up by indicator, not name: the indicator is what tokens are bound to
 # and Logto will not change it, so a renamed resource is renamed back.
@@ -293,7 +270,7 @@ else
 	api PATCH "/resources/$mcp_id" "$(jq -n --arg n "$MCP_NAME" '{name: $n}')" >/dev/null
 fi
 
-# --- 8. Client ID Metadata Documents ------------------------------------------------
+# --- 7. Client ID Metadata Documents ------------------------------------------------
 
 # Logto fetches each agent's metadata document from a URL the agent names, so
 # it refuses (422) while its SSRF protection is off or loosened. Not fatal:
@@ -312,18 +289,16 @@ case $cimd_status in
 	;;
 esac
 
-# --- 9. output --------------------------------------------------------------------
+# --- 8. output --------------------------------------------------------------------
 
 cat >"$TMP/env" <<EOF
 PP_OIDC_ISSUER=$ENDPOINT/oidc
 PP_OIDC_CLIENT_ID=$web_id
 PP_OIDC_CLIENT_SECRET=$web_secret
-PP_LOGTO_ENDPOINT=$ENDPOINT
-PP_LOGTO_M2M_CLIENT_ID=$m2m_id
-PP_LOGTO_M2M_CLIENT_SECRET=$m2m_secret
-PP_LOGTO_API_RESOURCE=$RESOURCE
-PP_LOGTO_WEBHOOK_KEY=$hook_key
-PP_LOGTO_ORG_ROLE_ADMIN=$ADMIN_ROLE
+PP_IDP_ENDPOINT=$ENDPOINT
+PP_IDP_M2M_CLIENT_ID=$m2m_id
+PP_IDP_M2M_CLIENT_SECRET=$m2m_secret
+PP_IDP_API_RESOURCE=$RESOURCE
 EOF
 
 if [ -n "$ENV_FILE" ]; then

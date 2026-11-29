@@ -1,7 +1,6 @@
 // User management query hooks.
 
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { QueryClient } from "@tanstack/react-query";
 import {
   updateMyProfile,
   uploadAvatar,
@@ -14,9 +13,6 @@ import {
   createAgentToken,
   revokeAgentToken,
   getSpaceMembers,
-  addSpaceMember,
-  setMemberAdmin,
-  removeSpaceMember,
   getSpaceDepartures,
   completeDeparture,
 } from "@/lib/api/users";
@@ -136,61 +132,6 @@ export function useSpaceMembers(spaceId: string | null) {
     queryKey: keys.members(spaceId ?? ""),
     queryFn: () => getSpaceMembers(spaceId!),
     enabled: !!spaceId,
-  });
-}
-
-/**
- * Membership and group membership are the same cache tree, so every mutation
- * below invalidates the member, group and departure roots rather than just
- * the member list. Admin *is* membership of the automatic Admin group and
- * joining a space *is* joining Everyone: narrowing the invalidation to
- * `members` left the Members pane showing a promoted admin with no Admin chip
- * until a reload.
- *
- * `keys.spaces` goes with them because the space DTO carries `admin_count`,
- * which is what the no-admin banner reads — demoting the last admin has to
- * raise it without a reload.
- */
-const invalidateSpace = (qc: QueryClient, spaceId: string) => {
-  void qc.invalidateQueries({ queryKey: keys.members(spaceId) });
-  // The groups root also covers each group's member list.
-  void qc.invalidateQueries({ queryKey: keys.groups(spaceId) });
-  // Removing a member opens a pending handover.
-  void qc.invalidateQueries({ queryKey: keys.departures(spaceId) });
-  void qc.invalidateQueries({ queryKey: keys.spaces });
-};
-
-export function useAddSpaceMember() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ spaceId, ...body }: { spaceId: string; email: string; as_admin: boolean }) =>
-      addSpaceMember(spaceId, body),
-    onSuccess: (_, vars) => invalidateSpace(qc, vars.spaceId),
-  });
-}
-
-export function useSetMemberAdmin() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({
-      spaceId,
-      userId,
-      as_admin,
-    }: {
-      spaceId: string;
-      userId: string;
-      as_admin: boolean;
-    }) => setMemberAdmin(spaceId, userId, as_admin),
-    onSuccess: (_, vars) => invalidateSpace(qc, vars.spaceId),
-  });
-}
-
-export function useRemoveSpaceMember() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({ spaceId, userId }: { spaceId: string; userId: string }) =>
-      removeSpaceMember(spaceId, userId),
-    onSuccess: (_, vars) => invalidateSpace(qc, vars.spaceId),
   });
 }
 

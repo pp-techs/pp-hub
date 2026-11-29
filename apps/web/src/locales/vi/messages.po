@@ -66,7 +66,7 @@ msgstr "(đã sửa)"
 #~ msgstr "(bao gồm trong quyền chỉnh sửa)"
 
 #. placeholder {0}: groups.length
-#: src/components/people-table.tsx:176
+#: src/components/people-table.tsx:151
 msgid "{0, plural, one {# group} other {# groups}}"
 msgstr "{0, plural, one {# nhóm} other {# nhóm}}"
 
@@ -82,13 +82,13 @@ msgstr "{0, plural, one {# mục} other {# mục}} · {totalSize} · mục đã 
 
 #. placeholder {0}: stranded.length
 #: src/components/link-space-modal.tsx:100
-msgid "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
-msgstr "{0, plural, other {# thành viên không có tài khoản Logto và sẽ mất quyền truy cập:}}"
+#~ msgid "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
+#~ msgstr "{0, plural, other {# thành viên không có tài khoản Logto và sẽ mất quyền truy cập:}}"
 
 #. placeholder {0}: pushable.length
 #: src/components/link-space-modal.tsx:91
-msgid "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
-msgstr "{0, plural, other {# thành viên sẽ vào tổ chức với vai trò hiện tại.}}"
+#~ msgid "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
+#~ msgstr "{0, plural, other {# thành viên sẽ vào tổ chức với vai trò hiện tại.}}"
 
 #. placeholder {0}: group.member_count
 #: src/components/group-list.tsx:187
@@ -130,8 +130,8 @@ msgid "{actor} sent you an update on {doc}"
 msgstr "{actor} đã gửi cho bạn một cập nhật trên {doc}"
 
 #: src/components/invite-modal.tsx:83
-msgid "{address} is now a member"
-msgstr "{address} giờ đã là thành viên"
+#~ msgid "{address} is now a member"
+#~ msgstr "{address} giờ đã là thành viên"
 
 #: src/components/trash-panel.tsx:346
 msgid "{buried, plural, one {# item of yours inside} other {# items of yours inside}}"
@@ -321,7 +321,7 @@ msgstr "{nodeName} đã bị người khác xoá"
 msgid "{others, plural, one {# item inside was created by somebody else. They stop owning it and keep access only through Share.} other {# items inside were created by somebody else. They stop owning them and keep access only through Share.}}"
 msgstr ""
 
-#: src/components/people-table.tsx:373
+#: src/components/people-table.tsx:304
 msgid "{owned, plural, one {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # file they owned at the top level of this space into its Archive.} other {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # files they owned at the top level of this space into its Archive.}}"
 msgstr "{owned, plural, one {Thao tác này thu hồi mọi quyền truy cập họ đã cấp cho người khác, chuyển những gì họ tạo bên trong thư mục của người khác cho chủ thư mục đó, và đưa # tệp họ sở hữu ở cấp cao nhất của không gian này vào Kho lưu trữ tạm.} other {Thao tác này thu hồi mọi quyền truy cập họ đã cấp cho người khác, chuyển những gì họ tạo bên trong thư mục của người khác cho chủ thư mục đó, và đưa # tệp họ sở hữu ở cấp cao nhất của không gian này vào Kho lưu trữ tạm.}}"
 
@@ -433,7 +433,7 @@ msgstr "{spaceName} · đã tải lên {when}"
 #~ msgid "{total, plural, one {# card} other {# cards}}"
 #~ msgstr "{total, plural, one {# thẻ} other {# thẻ}}"
 
-#: src/components/people-table.tsx:174
+#: src/components/people-table.tsx:149
 msgid "{total, plural, one {# member} other {# members}}"
 msgstr "{total, plural, one {# thành viên} other {# thành viên}}"
 
@@ -672,7 +672,7 @@ msgstr "Hành động"
 msgid "Actions for {email}"
 msgstr "Thao tác cho {email}"
 
-#: src/components/people-table.tsx:537
+#: src/components/people-table.tsx:464
 msgid "Actions for {memberEmail}"
 msgstr "Thao tác cho {memberEmail}"
 
@@ -691,8 +691,8 @@ msgid "Activity"
 msgstr "Hoạt động"
 
 #: src/components/invite-modal.tsx:135
-msgid "Add"
-msgstr "Thêm"
+#~ msgid "Add"
+#~ msgstr "Thêm"
 
 #: src/components/people-table.tsx:516
 #~ msgid "Add {name} to a group"
@@ -769,7 +769,7 @@ msgstr "Gắn sao"
 msgid "Add this URL as a custom connector in Claude or ChatGPT and sign in with your PP Hub account. The agent can do only what you can."
 msgstr "Thêm URL này làm trình kết nối tùy chỉnh trong Claude hoặc ChatGPT và đăng nhập bằng tài khoản PP Hub của bạn. Tác tử chỉ làm được những gì bạn làm được."
 
-#: src/components/people-table.tsx:560
+#: src/components/people-table.tsx:473
 msgid "Add to group"
 msgstr "Thêm vào nhóm"
 
@@ -781,7 +781,7 @@ msgstr "Thêm không kèm xem trước"
 msgid "Added by {ownerName}"
 msgstr "Được thêm bởi {ownerName}"
 
-#: src/components/people-table.tsx:268
+#: src/components/people-table.tsx:224
 msgid "Added to {groupName}"
 msgstr "Đã thêm vào {groupName}"
 
@@ -790,11 +790,11 @@ msgid "Address"
 msgstr "Địa chỉ"
 
 #: src/components/command-palette.tsx:188
-#: src/components/people-table.tsx:485
+#: src/components/people-table.tsx:412
 #: src/components/preview-panel.tsx:259
 #: src/components/settings/panes/account-profile.tsx:236
-#: src/components/space-switcher.tsx:91
-#: src/components/space-switcher.tsx:124
+#: src/components/space-switcher.tsx:84
+#: src/components/space-switcher.tsx:117
 #: src/routes/admin.users.tsx:252
 msgid "Admin"
 msgstr "Quản trị viên"
@@ -830,8 +830,8 @@ msgid "Admins"
 msgstr "Quản trị viên"
 
 #: src/components/invite-modal.tsx:116
-msgid "Admins change space settings and manage people."
-msgstr "Quản trị viên thay đổi cài đặt không gian và quản lý người dùng."
+#~ msgid "Admins change space settings and manage people."
+#~ msgstr "Quản trị viên thay đổi cài đặt không gian và quản lý người dùng."
 
 #: src/components/doc-editor/labels.ts:54
 msgid "Advanced blocks"
@@ -914,8 +914,8 @@ msgstr "Đã tồn tại tài khoản với địa chỉ email này ở một nh
 #~ msgstr "Địa chỉ đã có tài khoản sẽ tham gia ngay. Mọi địa chỉ khác sẽ được nhà cung cấp danh tính gửi lời mời qua email và xuất hiện ở đây sau khi chấp nhận."
 
 #: src/components/invite-modal.tsx:139
-msgid "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
-msgstr "Địa chỉ đã có tài khoản sẽ tham gia ngay. Địa chỉ khác sẽ nhận lời mời qua email từ nhà cung cấp danh tính và xuất hiện ở đây khi họ đăng nhập."
+#~ msgid "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
+#~ msgstr "Địa chỉ đã có tài khoản sẽ tham gia ngay. Địa chỉ khác sẽ nhận lời mời qua email từ nhà cung cấp danh tính và xuất hiện ở đây khi họ đăng nhập."
 
 #: src/components/settings/panes/agent-access-section.tsx:211
 msgid "An administrator has not turned on agent access."
@@ -1161,7 +1161,6 @@ msgstr "Có thể xem + tải xuống"
 #: src/components/convert-team-folder-dialog.tsx:91
 #: src/components/doc-editor/lossy-edit-modal.tsx:39
 #: src/components/group-list.tsx:394
-#: src/components/link-space-modal.tsx:135
 #: src/components/move-dialog.tsx:129
 #: src/components/new-document-dialog.tsx:169
 #: src/components/new-ext-node-dialog.tsx:86
@@ -1424,12 +1423,12 @@ msgstr "Chuỗi bình luận"
 msgid "Comments"
 msgstr "Bình luận"
 
-#: src/components/people-table.tsx:381
-#: src/components/people-table.tsx:642
+#: src/components/people-table.tsx:312
+#: src/components/people-table.tsx:551
 msgid "Complete handover"
 msgstr "Hoàn tất bàn giao"
 
-#: src/components/people-table.tsx:370
+#: src/components/people-table.tsx:301
 msgid "Complete handover for {leaverName}?"
 msgstr "Hoàn tất bàn giao cho {leaverName}?"
 
@@ -1525,8 +1524,8 @@ msgid "Copy your token now"
 msgstr "Sao chép mã của bạn ngay"
 
 #: src/components/invite-modal.tsx:90
-msgid "Could not add {address}"
-msgstr "Không thể thêm {address}"
+#~ msgid "Could not add {address}"
+#~ msgstr "Không thể thêm {address}"
 
 #: ../../packages/ext-kanban/src/queries.ts:143
 #~ msgid "Could not add the card"
@@ -1641,8 +1640,8 @@ msgid "Could not create the password"
 msgstr "Không thể tạo mật khẩu"
 
 #: src/routes/drive.tsx:277
-msgid "Could not create the space"
-msgstr "Không thể tạo không gian"
+#~ msgid "Could not create the space"
+#~ msgstr "Không thể tạo không gian"
 
 #: src/components/settings/panes/agent-access-section.tsx:51
 msgid "Could not create the token"
@@ -1687,8 +1686,8 @@ msgid "Could not generate a secret"
 msgstr "Không tạo được khóa bí mật"
 
 #: src/components/link-space-modal.tsx:57
-msgid "Could not link {spaceName}"
-msgstr "Không thể liên kết {spaceName}"
+#~ msgid "Could not link {spaceName}"
+#~ msgstr "Không thể liên kết {spaceName}"
 
 #: src/components/nav-apps.tsx:171
 msgid "Could not load items."
@@ -1902,7 +1901,6 @@ msgstr "Không thể tải lên ảnh bìa"
 #: src/components/new-document-dialog.tsx:172
 #: src/components/new-ext-node-dialog.tsx:89
 #: src/components/team-folder-dialog.tsx:90
-#: src/routes/drive.tsx:364
 msgid "Create"
 msgstr "Tạo"
 
@@ -1915,8 +1913,8 @@ msgid "Create a personal token"
 msgstr "Tạo mã truy cập cá nhân"
 
 #: src/routes/drive.tsx:244
-msgid "Create a space"
-msgstr "Tạo không gian"
+#~ msgid "Create a space"
+#~ msgstr "Tạo không gian"
 
 #: src/components/doc-editor/labels.ts:47
 msgid "Create a sub-page inside this page"
@@ -1935,8 +1933,8 @@ msgstr "Tạo nhóm"
 #~ msgstr "Tạo nhãn mới"
 
 #: src/components/space-switcher.tsx:134
-msgid "Create new space"
-msgstr "Tạo không gian mới"
+#~ msgid "Create new space"
+#~ msgstr "Tạo không gian mới"
 
 #: src/components/settings/panes/webdav-section.tsx:170
 msgid "Create password"
@@ -1947,8 +1945,8 @@ msgid "Create public link"
 msgstr "Tạo liên kết công khai"
 
 #: src/routes/drive.tsx:206
-msgid "Create space"
-msgstr "Tạo không gian"
+#~ msgid "Create space"
+#~ msgstr "Tạo không gian"
 
 #: src/components/settings/panes/agent-access-section.tsx:247
 #: src/components/settings/panes/personal-tokens.tsx:163
@@ -1956,8 +1954,8 @@ msgid "Create token"
 msgstr "Tạo mã"
 
 #: src/routes/drive.tsx:201
-msgid "Create your first space to start organizing your files and collaborating with your team."
-msgstr "Tạo không gian đầu tiên để bắt đầu sắp xếp tệp và cộng tác với nhóm của bạn."
+#~ msgid "Create your first space to start organizing your files and collaborating with your team."
+#~ msgstr "Tạo không gian đầu tiên để bắt đầu sắp xếp tệp và cộng tác với nhóm của bạn."
 
 #: src/components/group-list.tsx:358
 msgid "Created \"{created}\""
@@ -1992,16 +1990,16 @@ msgid "Created team folder “{folderName}”"
 msgstr "Đã tạo thư mục nhóm “{folderName}”"
 
 #: src/components/link-space-modal.tsx:74
-msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
-msgstr "Tạo một tổ chức Logto tên “{spaceName}” và dùng nó làm nguồn quyết định ai thuộc không gian này."
+#~ msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
+#~ msgstr "Tạo một tổ chức Logto tên “{spaceName}” và dùng nó làm nguồn quyết định ai thuộc không gian này."
 
 #: src/components/new-document-dialog.tsx:103
 msgid "Creates it in {destination} and opens it in the editor."
 msgstr "Tạo tệp trong {destination} và mở trong trình chỉnh sửa."
 
 #: src/routes/drive.tsx:364
-msgid "Creating…"
-msgstr "Đang tạo…"
+#~ msgid "Creating…"
+#~ msgstr "Đang tạo…"
 
 #: src/components/version-list.tsx:112
 msgid "Current"
@@ -2163,7 +2161,6 @@ msgstr "Giảm dần"
 
 #: src/components/group-list.tsx:382
 #: src/components/settings/panes/space-general.tsx:187
-#: src/routes/drive.tsx:315
 msgid "Description"
 msgstr "Mô tả"
 
@@ -2298,7 +2295,7 @@ msgstr "Kéo để di chuyển, nhấn để mở menu"
 msgid "Drag to reorder, click to open the block menu"
 msgstr "Kéo để sắp xếp lại, nhấn để mở menu khối"
 
-#: src/routes/drive.tsx:48
+#: src/routes/drive.tsx:22
 #: src/routes/drive/$spaceId/index.tsx:114
 #: src/routes/login.tsx:128
 msgid "Drive"
@@ -2373,8 +2370,8 @@ msgid "Email address"
 msgstr "Địa chỉ email"
 
 #: src/components/invite-modal.tsx:129
-msgid "Email address to add"
-msgstr "Địa chỉ email cần thêm"
+#~ msgid "Email address to add"
+#~ msgstr "Địa chỉ email cần thêm"
 
 #: src/components/guest-sign-in.tsx:130
 msgid "Email me a code"
@@ -2437,8 +2434,8 @@ msgid "Empty uses the address the app ships with: {manifestURL}"
 msgstr "Để trống sẽ dùng địa chỉ đi kèm ứng dụng: {manifestURL}"
 
 #: src/routes/drive.tsx:339
-msgid "Enable"
-msgstr "Bật"
+#~ msgid "Enable"
+#~ msgstr "Bật"
 
 #: src/components/nav-apps.tsx:321
 #: src/routes/drive/$spaceId/index.tsx:768
@@ -2553,7 +2550,7 @@ msgstr "Hết hạn"
 msgid "Expires after"
 msgstr "Hết hạn sau"
 
-#: src/components/people-table.tsx:199
+#: src/components/people-table.tsx:161
 #: src/routes/admin.security.tsx:199
 msgid "Export CSV"
 msgstr "Xuất CSV"
@@ -2564,7 +2561,7 @@ msgstr "Xuất CSV"
 msgid "Export with images (.zip)"
 msgstr "Xuất kèm hình ảnh (.zip)"
 
-#: src/components/people-table.tsx:658
+#: src/components/people-table.tsx:567
 #: src/components/share-dialog.tsx:730
 msgid "External"
 msgstr "Bên ngoài"
@@ -2652,8 +2649,8 @@ msgstr "Tệp và thư mục mà người ở các không gian khác đã chia s
 msgid "Files open in an editor right now. Save them before restarting the server so nothing typed since the last save is lost."
 msgstr "Các tệp đang mở trong trình soạn thảo. Hãy lưu trước khi khởi động lại máy chủ để không mất nội dung gõ kể từ lần lưu gần nhất."
 
-#: src/components/people-table.tsx:241
-#: src/components/people-table.tsx:323
+#: src/components/people-table.tsx:203
+#: src/components/people-table.tsx:278
 msgid "Files owned"
 msgstr "Tệp sở hữu"
 
@@ -2666,11 +2663,11 @@ msgstr "Các tệp bạn tải lên hoặc chỉnh sửa trong không gian này 
 msgid "Filter by event kind"
 msgstr "Lọc theo loại sự kiện"
 
-#: src/components/people-table.tsx:216
+#: src/components/people-table.tsx:178
 msgid "Filter by group"
 msgstr "Lọc theo nhóm"
 
-#: src/components/people-table.tsx:208
+#: src/components/people-table.tsx:170
 #: src/routes/admin.users.tsx:159
 msgid "Filter by name or email"
 msgstr "Lọc theo tên hoặc email"
@@ -2688,7 +2685,7 @@ msgstr "Lọc theo tên hoặc email"
 msgid "Filter deleted items"
 msgstr "Lọc các mục đã xoá"
 
-#: src/components/people-table.tsx:209
+#: src/components/people-table.tsx:171
 msgid "Filter people by name or email"
 msgstr "Lọc người theo tên hoặc email"
 
@@ -2752,8 +2749,8 @@ msgid "Forever"
 msgstr "Vĩnh viễn"
 
 #: src/components/people-table.tsx:81
-msgid "Found by the hourly check"
-msgstr "Phát hiện trong lần kiểm tra hằng giờ"
+#~ msgid "Found by the hourly check"
+#~ msgstr "Phát hiện trong lần kiểm tra hằng giờ"
 
 #: src/components/share-dialog.tsx:859
 msgid "From {viaName}"
@@ -2865,16 +2862,16 @@ msgstr "đã xoá thành viên nhóm"
 msgid "group updated"
 msgstr "đã cập nhật nhóm"
 
-#: src/components/people-table.tsx:138
+#: src/components/people-table.tsx:116
 msgid "Group: {groupName}"
 msgstr "Nhóm: {groupName}"
 
-#: src/components/people-table.tsx:135
+#: src/components/people-table.tsx:113
 msgid "Group: All"
 msgstr "Nhóm: Tất cả"
 
 #: src/components/grantee-picker.tsx:119
-#: src/components/people-table.tsx:232
+#: src/components/people-table.tsx:194
 #: src/components/settings/panes.ts:104
 msgid "Groups"
 msgstr "Nhóm"
@@ -2896,7 +2893,7 @@ msgstr "Nhóm quyết định những gì mọi người có thể mở. Hãy c�
 msgid "Guest"
 msgstr "Khách"
 
-#: src/components/people-table.tsx:387
+#: src/components/people-table.tsx:318
 msgid "Handover for {who} is complete"
 msgstr "Đã hoàn tất bàn giao cho {who}"
 
@@ -2947,8 +2944,8 @@ msgid "https://…"
 msgstr "https://…"
 
 #: src/components/link-space-modal.tsx:125
-msgid "I understand they will lose access"
-msgstr "Tôi hiểu họ sẽ mất quyền truy cập"
+#~ msgid "I understand they will lose access"
+#~ msgstr "Tôi hiểu họ sẽ mất quyền truy cập"
 
 #: src/components/settings/panes/space-general.tsx:142
 msgid "Identity"
@@ -3055,8 +3052,8 @@ msgid "invitation sent"
 msgstr "đã gửi lời mời"
 
 #: src/components/invite-modal.tsx:79
-msgid "Invitation sent to {address}"
-msgstr "Đã gửi lời mời tới {address}"
+#~ msgid "Invitation sent to {address}"
+#~ msgstr "Đã gửi lời mời tới {address}"
 
 #: src/components/share-dialog.tsx:310
 msgid "Invitation sent to {invitee}"
@@ -3068,8 +3065,8 @@ msgstr "Mời {inviteEmail}"
 
 #: src/components/invite-modal.tsx:100
 #: src/components/people-table.tsx:191
-msgid "Invite people"
-msgstr "Mời người dùng"
+#~ msgid "Invite people"
+#~ msgstr "Mời người dùng"
 
 #: src/components/share-dialog.tsx:818
 msgid "Invited"
@@ -3149,10 +3146,10 @@ msgid "Its original folder is also in the trash, so it went to the top level."
 msgstr "Thư mục gốc của nó cũng đang ở trong thùng rác, nên mục này được chuyển lên cấp cao nhất."
 
 #: src/components/invite-modal.tsx:114
-msgid "Join as admin"
-msgstr "Tham gia với tư cách quản trị viên"
+#~ msgid "Join as admin"
+#~ msgstr "Tham gia với tư cách quản trị viên"
 
-#: src/components/people-table.tsx:235
+#: src/components/people-table.tsx:197
 msgid "Joined"
 msgstr "Đã tham gia"
 
@@ -3165,8 +3162,8 @@ msgid "Joined {joined} · last seen {lastSeen}"
 msgstr "Đã tham gia {joined} · lần cuối truy cập {lastSeen}"
 
 #: src/components/invite-modal.tsx:103
-msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
-msgstr "Việc tham gia không gian không tự mở quyền truy cập tệp nào — mỗi người chỉ thấy những gì nhóm của họ được cấp. Sau đó hãy thêm họ vào một nhóm ở mục Nhóm trong Cài đặt."
+#~ msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
+#~ msgstr "Việc tham gia không gian không tự mở quyền truy cập tệp nào — mỗi người chỉ thấy những gì nhóm của họ được cấp. Sau đó hãy thêm họ vào một nhóm ở mục Nhóm trong Cài đặt."
 
 #: src/components/invite-modal.tsx:102
 #~ msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the People table afterwards."
@@ -3228,7 +3225,7 @@ msgstr "Đã đổi ngôn ngữ tại đây, nhưng không lưu được vào t�
 msgid "Large section title"
 msgstr "Tiêu đề phần lớn"
 
-#: src/components/people-table.tsx:238
+#: src/components/people-table.tsx:200
 #: src/routes/admin.open-files.tsx:124
 msgid "Last active"
 msgstr "Hoạt động gần nhất"
@@ -3246,10 +3243,10 @@ msgid "Last seen"
 msgstr "Thấy lần cuối"
 
 #: src/routes/drive.tsx:358
-msgid "Leave empty for unlimited. Cannot be changed after creation."
-msgstr "Để trống nếu không giới hạn. Không thể thay đổi sau khi tạo."
+#~ msgid "Leave empty for unlimited. Cannot be changed after creation."
+#~ msgstr "Để trống nếu không giới hạn. Không thể thay đổi sau khi tạo."
 
-#: src/components/people-table.tsx:320
+#: src/components/people-table.tsx:275
 msgid "Left"
 msgstr "Đã rời"
 
@@ -3322,7 +3319,6 @@ msgid "Limits"
 msgstr "Giới hạn"
 
 #: src/components/doc-editor/labels.ts:67
-#: src/components/link-space-modal.tsx:141
 #: src/components/nodes/embed-link-modal.tsx:87
 msgid "Link"
 msgstr "Liên kết"
@@ -3355,8 +3351,8 @@ msgstr "Liên kết hết hạn {expiresOn}"
 
 #: src/components/link-space-modal.tsx:71
 #: src/components/unlinked-space-alert.tsx:36
-msgid "Link to Logto"
-msgstr "Liên kết với Logto"
+#~ msgid "Link to Logto"
+#~ msgstr "Liên kết với Logto"
 
 #: src/components/doc-editor/labels.ts:48
 msgid "Link to page"
@@ -3373,8 +3369,8 @@ msgstr "Được liên kết từ"
 #~ msgstr "Mục liên kết"
 
 #: src/components/link-space-modal.tsx:50
-msgid "Linking {spaceName}"
-msgstr "Đang liên kết {spaceName}"
+#~ msgid "Linking {spaceName}"
+#~ msgstr "Đang liên kết {spaceName}"
 
 #: src/components/doc-editor/labels.ts:75
 #: src/components/folder-actions.tsx:267
@@ -3432,8 +3428,8 @@ msgid "Lowercase letters, numbers and dashes. Leave empty for none."
 msgstr "Chữ thường, số và dấu gạch ngang. Để trống nếu không có."
 
 #: src/routes/drive.tsx:309
-msgid "Lowercase letters, numbers and dashes. Optional."
-msgstr "Chữ thường, số và dấu gạch ngang. Không bắt buộc."
+#~ msgid "Lowercase letters, numbers and dashes. Optional."
+#~ msgstr "Chữ thường, số và dấu gạch ngang. Không bắt buộc."
 
 #: src/routes/admin.settings.tsx:119
 #: src/routes/admin.settings.tsx:1110
@@ -3444,7 +3440,6 @@ msgstr "Thư"
 msgid "Make a copy"
 msgstr "Tạo bản sao"
 
-#: src/components/people-table.tsx:553
 #: src/routes/admin.users.tsx:305
 msgid "Make admin"
 msgstr "Đặt làm quản trị viên"
@@ -3486,13 +3481,12 @@ msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
 
 #: src/components/settings/panes/space-general.tsx:177
-#: src/routes/drive.tsx:306
 msgid "marketing"
 msgstr "tiếp thị"
 
 #: src/routes/drive.tsx:293
-msgid "Marketing"
-msgstr "Tiếp thị"
+#~ msgid "Marketing"
+#~ msgstr "Tiếp thị"
 
 #: src/routes/drive/account/preferences.tsx:36
 #~ msgid "Match the system"
@@ -3519,7 +3513,7 @@ msgid "Medium section title"
 msgstr "Tiêu đề phần vừa"
 
 #: src/components/command-palette.tsx:188
-#: src/components/people-table.tsx:229
+#: src/components/people-table.tsx:191
 #: src/components/preview-panel.tsx:259
 #: src/components/settings/panes/account-profile.tsx:236
 #: src/routes/admin.users.tsx:256
@@ -3660,7 +3654,6 @@ msgstr "Drive của tôi"
 #: src/components/space-node-table.tsx:93
 #: src/components/team-folder-dialog.tsx:74
 #: src/components/trash-panel.tsx:282
-#: src/routes/drive.tsx:286
 #: src/routes/s/$token.tsx:584
 msgid "Name"
 msgstr "Tên"
@@ -3693,7 +3686,7 @@ msgstr "Đặt tên theo nhóm người, không theo thư mục — một nhóm 
 msgid "navigate"
 msgstr "điều hướng"
 
-#: src/components/people-table.tsx:526
+#: src/components/people-table.tsx:453
 #: src/routes/admin.users.tsx:262
 msgid "never"
 msgstr "không bao giờ"
@@ -3749,7 +3742,6 @@ msgid "New markdown document"
 msgstr "Tài liệu markdown mới"
 
 #: src/components/settings/panes/space-general.tsx:208
-#: src/routes/drive.tsx:327
 msgid "New members are admins by default"
 msgstr "Thành viên mới mặc định là quản trị viên"
 
@@ -3906,7 +3898,7 @@ msgstr "Chưa có thông báo nào."
 #~ msgid "No one found"
 #~ msgstr "Không tìm thấy ai"
 
-#: src/components/people-table.tsx:291
+#: src/components/people-table.tsx:246
 msgid "No one matches these filters."
 msgstr "Không có ai khớp với các bộ lọc này."
 
@@ -3932,12 +3924,12 @@ msgid "No users match this filter."
 msgstr "Không có người dùng nào khớp bộ lọc này."
 
 #: src/components/unlinked-space-alert.tsx:41
-msgid "Nobody can be added to this space until an instance administrator links it to an organization."
-msgstr "Chưa thể thêm ai vào không gian này cho đến khi quản trị viên hệ thống liên kết nó với một tổ chức."
+#~ msgid "Nobody can be added to this space until an instance administrator links it to an organization."
+#~ msgstr "Chưa thể thêm ai vào không gian này cho đến khi quản trị viên hệ thống liên kết nó với một tổ chức."
 
 #: src/components/unlinked-space-alert.tsx:27
-msgid "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
-msgstr "Chưa thể thêm ai vào không gian này cho đến khi nó được liên kết. Liên kết sẽ tạo một tổ chức cho không gian và chuyển các thành viên sang đó."
+#~ msgid "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
+#~ msgstr "Chưa thể thêm ai vào không gian này cho đến khi nó được liên kết. Liên kết sẽ tạo một tổ chức cho không gian và chuyển các thành viên sang đó."
 
 #: src/components/no-admin-banner.tsx:27
 msgid "Nobody can change its settings, manage its people or complete a handover until an instance administrator appoints one."
@@ -3984,8 +3976,8 @@ msgid "none failed"
 msgstr "không có lỗi nào"
 
 #: src/components/unlinked-space-alert.tsx:21
-msgid "Not linked to a Logto organization"
-msgstr "Chưa liên kết với tổ chức Logto"
+#~ msgid "Not linked to a Logto organization"
+#~ msgstr "Chưa liên kết với tổ chức Logto"
 
 #: src/components/settings/panes/account-profile.tsx:175
 #: src/components/settings/panes/account-profile.tsx:181
@@ -4043,7 +4035,7 @@ msgstr "Chưa có mục nào gắn sao"
 msgid "Nothing stored yet."
 msgstr "Chưa lưu trữ gì."
 
-#: src/components/people-table.tsx:79
+#: src/components/people-table.tsx:64
 msgid "Noticed when they last signed in"
 msgstr "Phát hiện trong lần đăng nhập gần nhất của họ"
 
@@ -4173,7 +4165,7 @@ msgstr "Mở liên kết"
 #~ msgid "Open office files in"
 #~ msgstr "Mở tệp Office trong"
 
-#: src/routes/drive.tsx:179
+#: src/routes/drive.tsx:148
 msgid "Open Shared from outside"
 msgstr "Mở Được chia sẻ từ bên ngoài"
 
@@ -4347,17 +4339,17 @@ msgstr "Đã tạm dừng"
 msgid "PDF preview of {name}"
 msgstr "Bản xem trước PDF của {name}"
 
-#: src/components/people-table.tsx:303
+#: src/components/people-table.tsx:258
 msgid "Pending handover"
 msgstr "Chờ bàn giao"
 
 #: src/components/grantee-picker.tsx:143
-#: src/components/people-table.tsx:171
+#: src/components/people-table.tsx:146
 #: src/components/preview-panel.tsx:210
 msgid "People"
 msgstr "Mọi người"
 
-#: src/routes/drive.tsx:176
+#: src/routes/drive.tsx:145
 msgid "People outside your organization have shared files with you."
 msgstr "Người ngoài tổ chức của bạn đã chia sẻ tệp với bạn."
 
@@ -4382,7 +4374,7 @@ msgstr "Xoá vĩnh viễn \"{spaceName}\" và toàn bộ nội dung bên trong? 
 msgid "Permissions"
 msgstr "Quyền"
 
-#: src/components/people-table.tsx:317
+#: src/components/people-table.tsx:272
 msgid "Person"
 msgstr "Người"
 
@@ -4630,8 +4622,8 @@ msgstr "Xoá quyền truy cập của {name}"
 #~ msgstr "Gỡ {personName}"
 
 #: src/components/people-table.tsx:346
-msgid "Remove {removingName} from this space?"
-msgstr "Xoá {removingName} khỏi không gian này?"
+#~ msgid "Remove {removingName} from this space?"
+#~ msgstr "Xoá {removingName} khỏi không gian này?"
 
 #: src/components/share-dialog.tsx:1012
 #: src/components/share-dialog.tsx:1035
@@ -4639,21 +4631,21 @@ msgid "Remove access"
 msgstr "Xoá quyền truy cập"
 
 #: src/components/people-table.tsx:549
-msgid "Remove admin rights"
-msgstr "Xoá quyền quản trị"
+#~ msgid "Remove admin rights"
+#~ msgstr "Xoá quyền quản trị"
 
 #: src/components/apps/remove-app-modal.tsx:85
 msgid "Remove app"
 msgstr "Gỡ ứng dụng"
 
-#: src/components/people-table.tsx:574
+#: src/components/people-table.tsx:487
 msgid "Remove from group"
 msgstr "Xoá khỏi nhóm"
 
 #: src/components/people-table.tsx:348
 #: src/components/people-table.tsx:587
-msgid "Remove from space"
-msgstr "Xoá khỏi không gian"
+#~ msgid "Remove from space"
+#~ msgstr "Xoá khỏi không gian"
 
 #: src/components/doc-editor/page-header.tsx:317
 msgid "Remove icon"
@@ -4684,20 +4676,20 @@ msgid "Remove…"
 msgstr "Gỡ…"
 
 #: src/components/people-table.tsx:357
-msgid "Removed {memberEmail}"
-msgstr "Đã xoá {memberEmail}"
+#~ msgid "Removed {memberEmail}"
+#~ msgstr "Đã xoá {memberEmail}"
 
 #: src/components/apps/remove-app-modal.tsx:46
 msgid "Removed {name}"
 msgstr "Đã gỡ {name}"
 
-#: src/components/people-table.tsx:278
+#: src/components/people-table.tsx:234
 msgid "Removed from {groupName}"
 msgstr "Đã xoá khỏi {groupName}"
 
 #: src/components/people-table.tsx:82
-msgid "Removed from this space here"
-msgstr "Được gỡ khỏi không gian này tại đây"
+#~ msgid "Removed from this space here"
+#~ msgstr "Được gỡ khỏi không gian này tại đây"
 
 #: src/components/settings/panes/space-danger.tsx:59
 #~ msgid "Removes “{spaceName}” and everything in it — every file, version, share and member. The blobs are released and cannot be recovered."
@@ -4757,8 +4749,8 @@ msgid "Reply… (@ to mention)"
 msgstr "Trả lời… (@ để nhắc đến)"
 
 #: src/components/people-table.tsx:80
-msgid "Reported by the identity provider"
-msgstr "Do nhà cung cấp danh tính báo về"
+#~ msgid "Reported by the identity provider"
+#~ msgstr "Do nhà cung cấp danh tính báo về"
 
 #: src/components/publish-dialog.tsx:441
 msgid "Republish"
@@ -5032,7 +5024,7 @@ msgstr "Chọn {nodeName}"
 msgid "Select a file or folder to see its details."
 msgstr "Chọn một tệp hoặc thư mục để xem chi tiết."
 
-#: src/components/space-switcher.tsx:87
+#: src/components/space-switcher.tsx:80
 msgid "Select a space"
 msgstr "Chọn một không gian"
 
@@ -5221,7 +5213,7 @@ msgstr "Hiện trong tài liệu"
 msgid "Show older"
 msgstr "Xem cũ hơn"
 
-#: src/components/people-table.tsx:219
+#: src/components/people-table.tsx:181
 msgid "Showing {shown} of {total}"
 msgstr "Hiển thị {shown} trên {total}"
 
@@ -5324,8 +5316,8 @@ msgid "Size (smallest)"
 msgstr "Kích thước (nhỏ nhất)"
 
 #: src/routes/drive.tsx:300
-msgid "Slug"
-msgstr "Slug"
+#~ msgid "Slug"
+#~ msgstr "Slug"
 
 #: src/routes/admin.apps.tsx:35
 #~ msgid "Small apps built into this install. Every app ships switched off: turn one on here to make it available, then space admins can switch it off again for their own space."
@@ -5394,7 +5386,7 @@ msgid "Space settings"
 msgstr "Cài đặt không gian"
 
 #: src/components/command-palette.tsx:178
-#: src/components/space-switcher.tsx:106
+#: src/components/space-switcher.tsx:99
 #: src/routes/admin.users.tsx:122
 #: src/routes/admin.users.tsx:184
 #: src/routes/login.tsx:134
@@ -5402,10 +5394,10 @@ msgid "Spaces"
 msgstr "Không gian"
 
 #: src/routes/drive.tsx:247
-msgid "Spaces are isolated file areas with their own members, permissions and storage."
-msgstr "Không gian là khu vực tệp tách biệt, có thành viên, quyền và bộ nhớ riêng."
+#~ msgid "Spaces are isolated file areas with their own members, permissions and storage."
+#~ msgstr "Không gian là khu vực tệp tách biệt, có thành viên, quyền và bộ nhớ riêng."
 
-#: src/routes/drive.tsx:184
+#: src/routes/drive.tsx:153
 msgid "Spaces follow the organizations you belong to at your identity provider. Ask an administrator to add you to one — it appears here the next time you sign in."
 msgstr "Không gian đi theo các tổ chức bạn thuộc về ở nhà cung cấp danh tính. Hãy nhờ quản trị viên thêm bạn vào một tổ chức — không gian sẽ xuất hiện ở đây trong lần đăng nhập kế tiếp."
 
@@ -5449,7 +5441,6 @@ msgid "Storage & Uploads"
 msgstr "Lưu trữ & Tải lên"
 
 #: src/components/settings/panes/space-general.tsx:279
-#: src/routes/drive.tsx:346
 msgid "Storage quota (GB)"
 msgstr "Hạn mức lưu trữ (GB)"
 
@@ -5477,7 +5468,7 @@ msgstr "Tạm khoá"
 msgid "Suspended"
 msgstr "Đã tạm khoá"
 
-#: src/components/space-switcher.tsx:67
+#: src/components/space-switcher.tsx:60
 msgid "Switch space"
 msgstr "Chuyển không gian"
 
@@ -5597,8 +5588,8 @@ msgstr "Các origin https:// mà trang đã xuất bản được tải script, 
 
 #: src/components/invite-modal.tsx:66
 #: src/components/link-space-modal.tsx:60
-msgid "The identity provider could not be reached. Nothing was changed; try again in a moment."
-msgstr "Không kết nối được với nhà cung cấp danh tính. Chưa có gì thay đổi; hãy thử lại sau giây lát."
+#~ msgid "The identity provider could not be reached. Nothing was changed; try again in a moment."
+#~ msgstr "Không kết nối được với nhà cung cấp danh tính. Chưa có gì thay đổi; hãy thử lại sau giây lát."
 
 #: src/routes/login.tsx:42
 msgid "The identity provider refused to complete the sign-in. Try again."
@@ -5621,8 +5612,8 @@ msgstr "Không đọc được liên kết."
 #~ msgstr "Số thẻ tối đa nên có trong cột này. Đây chỉ là cảnh báo, không phải khoá cứng; để trống nếu không giới hạn."
 
 #: src/components/link-space-modal.tsx:51
-msgid "The organization exists; its members are being added now. The space shows as linked in a moment."
-msgstr "Tổ chức đã được tạo; các thành viên đang được thêm vào. Không gian sẽ hiện là đã liên kết trong giây lát."
+#~ msgid "The organization exists; its members are being added now. The space shows as linked in a moment."
+#~ msgstr "Tổ chức đã được tạo; các thành viên đang được thêm vào. Không gian sẽ hiện là đã liên kết trong giây lát."
 
 #: src/components/publish-dialog.tsx:366
 msgid "The page visitors land on, relative to this folder."
@@ -5648,16 +5639,16 @@ msgid "The server did not answer."
 msgstr "Máy chủ không phản hồi."
 
 #: src/components/people-table.tsx:358
-msgid "Their access ended now. What they left behind waits under Pending handover."
-msgstr "Quyền truy cập của họ đã kết thúc ngay lập tức. Những gì họ để lại đang chờ ở mục Chờ bàn giao."
+#~ msgid "Their access ended now. What they left behind waits under Pending handover."
+#~ msgstr "Quyền truy cập của họ đã kết thúc ngay lập tức. Những gì họ để lại đang chờ ở mục Chờ bàn giao."
 
 #: src/components/people-table.tsx:347
-msgid "Their access ends immediately. Files they own stay here and wait under Pending handover."
-msgstr "Quyền truy cập của họ kết thúc ngay lập tức. Các tệp họ sở hữu vẫn ở đây và chờ trong mục Chờ bàn giao."
+#~ msgid "Their access ends immediately. Files they own stay here and wait under Pending handover."
+#~ msgstr "Quyền truy cập của họ kết thúc ngay lập tức. Các tệp họ sở hữu vẫn ở đây và chờ trong mục Chờ bàn giao."
 
 #: src/components/link-space-modal.tsx:114
-msgid "Their files stay in place and wait for a handover on the People pane."
-msgstr "Tệp của họ vẫn được giữ nguyên và chờ bàn giao ở mục Mọi người."
+#~ msgid "Their files stay in place and wait for a handover on the People pane."
+#~ msgstr "Tệp của họ vẫn được giữ nguyên và chờ bàn giao ở mục Mọi người."
 
 #: src/components/settings/panes/account-general.tsx:168
 msgid "Theme"
@@ -5667,27 +5658,27 @@ msgstr "Giao diện"
 msgid "There is nothing shared here yet."
 msgstr "Chưa có gì được chia sẻ ở đây."
 
-#: src/components/people-table.tsx:306
+#: src/components/people-table.tsx:261
 msgid "These people have left the organization and lost access already. What they created here is still filed under their name until you hand it over."
 msgstr "Những người này đã rời tổ chức và không còn quyền truy cập. Những gì họ tạo ở đây vẫn đứng tên họ cho đến khi bạn bàn giao."
 
 #: src/components/invite-modal.tsx:84
-msgid "They already had an account, so they were added straight away."
-msgstr "Họ đã có tài khoản nên được thêm vào ngay."
+#~ msgid "They already had an account, so they were added straight away."
+#~ msgstr "Họ đã có tài khoản nên được thêm vào ngay."
 
 #: src/components/invite-modal.tsx:61
-msgid "They are already a member of this space."
-msgstr "Họ đã là thành viên của không gian này."
+#~ msgid "They are already a member of this space."
+#~ msgstr "Họ đã là thành viên của không gian này."
 
 #: src/components/invite-modal.tsx:80
-msgid "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
-msgstr "Họ chưa có tài khoản, nên nhà cung cấp danh tính đã gửi cho họ một liên kết đăng nhập qua email. Họ sẽ tham gia không gian này ngay lần đầu đăng nhập bằng địa chỉ đó."
+#~ msgid "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
+#~ msgstr "Họ chưa có tài khoản, nên nhà cung cấp danh tính đã gửi cho họ một liên kết đăng nhập qua email. Họ sẽ tham gia không gian này ngay lần đầu đăng nhập bằng địa chỉ đó."
 
 #: src/components/invite-modal.tsx:79
 #~ msgid "They have no account yet, so the identity provider emailed them one. They join this space as soon as they accept."
 #~ msgstr "Họ chưa có tài khoản nên nhà cung cấp danh tính đã gửi lời mời qua email. Họ sẽ vào không gian này ngay khi chấp nhận."
 
-#: src/components/people-table.tsx:378
+#: src/components/people-table.tsx:309
 msgid "They owned nothing here, so nothing moves into the Archive. This revokes the grants they gave other people and closes the handover. It cannot be undone."
 msgstr "Họ không sở hữu gì ở đây nên không có gì chuyển vào Kho lưu trữ tạm. Thao tác này thu hồi các quyền truy cập họ đã cấp cho người khác và kết thúc việc bàn giao. Không thể hoàn tác."
 
@@ -5703,7 +5694,7 @@ msgstr "Không thể mở {what} này"
 msgid "This account is suspended. Contact an administrator."
 msgstr "Tài khoản này đã bị tạm khoá. Hãy liên hệ quản trị viên."
 
-#: src/components/people-table.tsx:656
+#: src/components/people-table.tsx:565
 msgid "This address is on a different mail domain from yours"
 msgstr "Địa chỉ này thuộc miền thư khác với miền của bạn"
 
@@ -5735,7 +5726,7 @@ msgstr "Ứng dụng này đã bị tắt"
 msgid "This browser can't display PDFs inline."
 msgstr "Trình duyệt này không thể hiển thị PDF trực tiếp."
 
-#: src/components/people-table.tsx:380
+#: src/components/people-table.tsx:311
 msgid "This cannot be undone."
 msgstr "Không thể hoàn tác."
 
@@ -5875,8 +5866,8 @@ msgid "This space has no administrator"
 msgstr "Không gian này không có quản trị viên"
 
 #: src/components/invite-modal.tsx:63
-msgid "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
-msgstr "Không gian này chưa được liên kết với tổ chức nào nên không thể thêm ai vào. Quản trị viên máy chủ phải liên kết trước — không có gì để khắc phục từ màn hình này."
+#~ msgid "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
+#~ msgstr "Không gian này chưa được liên kết với tổ chức nào nên không thể thêm ai vào. Quản trị viên máy chủ phải liên kết trước — không có gì để khắc phục từ màn hình này."
 
 #: src/components/settings/panes/account-general.tsx:55
 msgid "This tab"
@@ -6063,7 +6054,6 @@ msgid "Unknown IP"
 msgstr "IP không xác định"
 
 #: src/components/settings/panes/space-general.tsx:287
-#: src/routes/drive.tsx:355
 msgid "Unlimited"
 msgstr "Không giới hạn"
 
@@ -6359,11 +6349,10 @@ msgid "WebDAV"
 msgstr "WebDAV"
 
 #: src/routes/drive.tsx:198
-msgid "Welcome to pp-hub"
-msgstr "Chào mừng đến với pp-hub"
+#~ msgid "Welcome to pp-hub"
+#~ msgstr "Chào mừng đến với pp-hub"
 
 #: src/components/settings/panes/space-general.tsx:193
-#: src/routes/drive.tsx:321
 msgid "What lives in this space?"
 msgstr "Không gian này chứa những gì?"
 
@@ -6396,8 +6385,8 @@ msgid "When someone outside your spaces shares a file or folder with you, it app
 msgstr "Khi ai đó ngoài các không gian của bạn chia sẻ tệp hoặc thư mục với bạn, nó sẽ xuất hiện ở đây."
 
 #: src/routes/drive.tsx:330
-msgid "When turned on, everyone you invite joins as an admin."
-msgstr "Khi bật, mọi người bạn mời sẽ tham gia với vai trò quản trị viên."
+#~ msgid "When turned on, everyone you invite joins as an admin."
+#~ msgstr "Khi bật, mọi người bạn mời sẽ tham gia với vai trò quản trị viên."
 
 #: src/routes/admin.security.tsx:293
 msgid "Who"
@@ -6435,7 +6424,7 @@ msgstr "Khi chưa có địa chỉ riêng cho nội dung xuất bản (PP_ARTIFA
 msgid "Write a comment… (@ to mention)"
 msgstr "Viết bình luận… (@ để nhắc đến ai đó)"
 
-#: src/components/people-table.tsx:480
+#: src/components/people-table.tsx:407
 #: src/routes/admin.users.tsx:240
 msgid "You"
 msgstr "Bạn"
@@ -6444,7 +6433,7 @@ msgstr "Bạn"
 msgid "You and whoever created the folder become its managers. Everyone else keeps only the access they were given through Share."
 msgstr ""
 
-#: src/routes/drive.tsx:171
+#: src/routes/drive.tsx:140
 msgid "You are not in any space yet"
 msgstr "Bạn chưa thuộc không gian nào"
 

@@ -1,7 +1,6 @@
 // User management API endpoints.
 import { api, ApiError } from "./client";
 import type {
-  AddMemberResult,
   AgentToken,
   AgentTokenPurpose,
   CreatedAgentToken,
@@ -161,44 +160,6 @@ export async function getSpaceMembers(spaceId: string): Promise<SpaceMember[]> {
   const res = await api.get(`api/v1/spaces/${spaceId}/members`);
   if (!res.ok) throw new ApiError(res.status, "Failed to get members");
   return res.json();
-}
-
-/**
- * Adds an address to the space's organization. The identity provider decides
- * what that means: an address it already knows becomes a member immediately
- * (`added`), one it does not gets an organization invitation by mail
- * (`invited`).
- *
- * The failures are worth telling apart, and mapping them to a sentence is the
- * caller's job: 409 they are already in, 422 the space mirrors no
- * organization, 503 the identity provider is unreachable.
- */
-export async function addSpaceMember(
-  spaceId: string,
-  body: { email: string; as_admin: boolean },
-): Promise<AddMemberResult> {
-  const res = await api.post(`api/v1/spaces/${spaceId}/members`, { json: body });
-  if (!res.ok) {
-    const text = await res.text();
-    throw new ApiError(res.status, text || "Failed to add member");
-  }
-  return res.json();
-}
-
-export async function setMemberAdmin(
-  spaceId: string,
-  userId: string,
-  as_admin: boolean,
-): Promise<void> {
-  const res = await api.post(`api/v1/spaces/${spaceId}/members/${userId}/set-admin`, {
-    json: { as_admin },
-  });
-  if (!res.ok) throw new ApiError(res.status, "Failed to update admin status");
-}
-
-export async function removeSpaceMember(spaceId: string, userId: string): Promise<void> {
-  const res = await api.delete(`api/v1/spaces/${spaceId}/members/${userId}`);
-  if (!res.ok) throw new ApiError(res.status, "Failed to remove member");
 }
 
 // ─── Space Departures ────────────────────────────────────────────────────────

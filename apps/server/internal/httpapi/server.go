@@ -59,7 +59,6 @@ type Server struct {
 	collab    collab.Service
 	// officeEditor only calls the isolated Office runner; nil disables edits.
 	officeEditor  officeedit.Engine
-	webhookKey    string
 	externalURL   string
 	onlyOfficeURL string
 	wopiServerURL string
@@ -132,19 +131,15 @@ type Deps struct {
 	Collab collab.Service
 	// OfficeEditor processes Office bytes in the isolated runner; nil leaves
 	// read/edit unavailable while the operation schema remains readable.
-	OfficeEditor officeedit.Engine
-	// LogtoWebhookKey signs /hooks/logto deliveries. Empty disables the
-	// route: an unauthenticated endpoint that mutates membership is worse
-	// than a slower path to the same state.
-	LogtoWebhookKey string
-	ExternalURL     string
-	OnlyOfficeURL   string
-	WopiServerURL   string
-	MaxUploadBytes  int64
-	TrustedProxies  []string
-	SysConfig       *sysconfig.Service
-	Mail            *mail.Sender
-	Notifier        *notify.Notifier
+	OfficeEditor   officeedit.Engine
+	ExternalURL    string
+	OnlyOfficeURL  string
+	WopiServerURL  string
+	MaxUploadBytes int64
+	TrustedProxies []string
+	SysConfig      *sysconfig.Service
+	Mail           *mail.Sender
+	Notifier       *notify.Notifier
 	// Notifications is the process's one notifications service: its broker
 	// holds the open streams, and the mention job delivers through it too.
 	Notifications *notifications.Service
@@ -181,7 +176,6 @@ func NewServer(d Deps) *Server {
 		uploads:        d.Uploads,
 		collab:         d.Collab,
 		officeEditor:   d.OfficeEditor,
-		webhookKey:     d.LogtoWebhookKey,
 		externalURL:    d.ExternalURL,
 		onlyOfficeURL:  d.OnlyOfficeURL,
 		wopiServerURL:  d.WopiServerURL,
@@ -314,11 +308,6 @@ func (s *Server) Router() http.Handler {
 		r.Use(apiLimit.middleware, s.sameOrigin, s.authenticated)
 		s.apiRoutes(r, false)
 	})
-
-	// Outside /api/v1 deliberately: that group is authenticated and
-	// same-origin by construction, and this caller is neither. Its
-	// credential is the HMAC over the body. See handleLogtoWebhook.
-	r.With(apiLimit.middleware).Post("/hooks/logto", s.handleLogtoWebhook)
 
 	// Agents over MCP (M41). Outside /api/v1 for the reason /wopi/ is: the
 	// credential is a bearer token, never the session cookie, so neither
@@ -475,15 +464,12 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 	r.Get("/users/{userID}/avatar", s.handleGetAvatar)
 
 	r.Route("/spaces", func(r chi.Router) {
-		r.Post("/", s.handleCreateSpace)
 		r.Get("/", s.handleListSpaces)
 		r.Route("/{spaceID}", func(r chi.Router) {
 			r.Patch("/", s.handleUpdateSpace)
 			r.Delete("/", s.handleDeleteSpace)
 			r.Get("/departures", s.handleListDepartures)
 			r.Post("/departures/{userID}/complete", s.handleCompleteDeparture)
-			r.Get("/link-preview", s.handleLinkPreview)
-			r.Post("/link", s.handleLinkSpace)
 			r.Get("/avatar", s.handleGetSpaceAvatar)
 			r.Post("/avatar", s.handleUploadSpaceAvatar)
 			r.Delete("/avatar", s.handleClearSpaceAvatar)
@@ -512,13 +498,10 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 					r.Delete("/members/{userID}", s.handleRemoveGroupMember)
 				})
 			})
+			// Who belongs to an organization-mirroring space is the
+			// console's call; this is read-only (spaces_members.go).
 			r.Route("/members", func(r chi.Router) {
 				r.Get("/", s.handleListMembers)
-				r.Post("/", s.handleAddMember)
-				r.Route("/{userID}", func(r chi.Router) {
-					r.Post("/set-admin", s.handleSetMemberAdmin)
-					r.Delete("/", s.handleRemoveMember)
-				})
 			})
 		})
 	})

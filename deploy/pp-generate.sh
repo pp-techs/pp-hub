@@ -91,8 +91,8 @@ pp_set_env "$env" PP_SESSION_KEY "$(b64)"
 pp_set_env "$env" PP_ONLYOFFICE_JWT_SECRET "$(b64)"
 pp_set_env "$env" PP_BOOTSTRAP_ADMIN_EMAIL "$PP_ADMIN_EMAIL"
 pp_set_env "$env" PP_OIDC_ISSUER "https://$AUTH_DOMAIN/oidc"
-pp_set_env "$env" PP_LOGTO_ENDPOINT "https://$AUTH_DOMAIN"
-pp_set_env "$env" PP_LOGTO_API_RESOURCE "https://default.logto.app/api"
+pp_set_env "$env" PP_IDP_ENDPOINT "https://$AUTH_DOMAIN"
+pp_set_env "$env" PP_IDP_API_RESOURCE "https://default.logto.app/api"
 
 # --- a reverse proxy on the same host ---------------------------------------------
 

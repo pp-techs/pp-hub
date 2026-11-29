@@ -257,7 +257,7 @@ Register with Logto, on the sign-in application behind `PP_OIDC_CLIENT_ID`:
 
 That is the login half. Logto is the only identity provider pp-hub supports,
 and the server refuses to start without the rest of the same tenant — an M2M
-application, an organization template, an email connector, a webhook and two
+application, an organization template, an email connector and two
 consent scopes — all of it in
 [Logto: identity and membership](#logto-identity-and-membership).
 
@@ -416,114 +416,80 @@ than hidden because an operator running replicas should know.
 
 ### Logto: identity and membership
 
-Space membership is a projection of a Logto organization, so Logto is not only
-the login provider — it is where "who works here" is decided, where the
-companies themselves are created, renamed and linked, and where the invitation
-email comes from. It is also mandatory: there is no other provider and no mode
-without it. Five things must exist in the Logto tenant before any of it works,
-and each one fails in its own way if it is missing. See
-[logto-org-sync.md](architecture/logto-org-sync.md) for the design; this is
-the checklist. **`deploy/logto/pp-logto-setup.sh` creates all five** (plus
+Space membership is a projection of an identity-provider organization. Logto is
+the login provider and the source of truth for who belongs to each organization,
+their roles, their names, and whether an account may sign in. pp-hub reads that
+and never writes organizations, members or roles back: adding, removing or
+promoting a member is done in Logto, and creating a company is not a pp-hub
+action. A space appears when the first member of an organization signs in. The
+design is in [organization-provisioning.md](architecture/organization-provisioning.md);
+this is the checklist. Logto is mandatory: there is no other provider and no mode
+without it. Three things must exist in the Logto tenant, plus a scope on the sign-in
+application, and each one fails in its own way if it is missing. **`deploy/logto/pp-logto-setup.sh` creates them** (plus
 the sign-in application, the SMTP connector and email sign-up, and — for
 [agent access](#agent-access-mcp) — the `pp-hub MCP` API resource and CIMD)
 through the Management API from one bootstrap machine-to-machine app,
 idempotently, and writes the resulting values into an env file — see
 [self-hosting.md](self-hosting.md#3-configure-logto-for-pp-hub).
 
-1. **A machine-to-machine application**, granted the **Logto Management API**
-   role that carries the `all` permission. This is what reads an
-   organization's name and member list and writes organizations, membership,
-   roles, suspensions and invitations back. Its id and secret are
-   `PP_LOGTO_M2M_CLIENT_ID` / `PP_LOGTO_M2M_CLIENT_SECRET` — **required**: the
-   server refuses to start without them — and pp-hub exchanges them for a token
-   with `client_credentials` against `PP_LOGTO_API_RESOURCE`. Without the `all`
-   permission the exchange succeeds and every call answers 403, so the symptom
-   is membership that never converges rather than a startup error.
-2. **An organization template with the roles `admin` and `member`.** The
-   template is tenant-wide — every organization shares one role set — and the
-   `admin` role is the one pp-hub maps onto a space's automatic `Admin` group.
-   Rename it and set `PP_LOGTO_ORG_ROLE_ADMIN` to match, or nobody is an admin
-   anywhere.
-3. **An email connector, with the `OrganizationInvitation` template filled
-   in.** Adding a member by an address that has no account upstream creates a
-   Logto organization invitation, and Logto sends it. pp-hub mints no token and
-   has no fallback to copy and paste: without the connector, the invitation
-   call fails and `POST /spaces/{id}/members` answers **502** with Logto's
-   refusal for an address that has no upstream account. The template **must render `{{link}}`** —
-   pp-hub fills it with `{PP_EXTERNAL_URL}/auth/login?login_hint=<address>`,
-   and the invitation is accepted when the invitee first signs in with that
-   address verified. Email sign-up must therefore be enabled in the sign-in
-   experience, with email verification on, or the invitee has no way to
-   create the account the invitation is waiting for.
-4. **A webhook subscribed to `Organization.Membership.Updated`,
-   `Organization.Data.Updated`, `Organization.Deleted`, `User.Data.Updated`,
-   `User.SuspensionStatus.Updated` and `User.Deleted`**, pointing at
-   `POST {PP_EXTERNAL_URL}/hooks/logto`. Copy its signing key into
-   `PP_LOGTO_WEBHOOK_KEY`; the handler verifies an HMAC-SHA256 of the raw body
-   against `logto-signature-sha-256` and drops anything that does not match —
-   including every delivery, if the key is unset.
-   The endpoint is deliberately **outside `/api/v1`** — that group is
-   authenticated and same-origin-checked by a router test, and an
-   unauthenticated endpoint inside it would mean loosening the test that
-   protects the whole API. A lost delivery is not a correctness problem: the
-   hourly reconcile and the next sign-in both converge the same way.
-   **Logto refuses to deliver to private or special-use addresses** (its
-   delivery log reads `hostname resolves to a special-use IP address`), so the
-   URL must resolve to a public IP from inside the Logto container. A
-   deployment whose pp-hub domain resolves to a LAN address, and every local
-   development setup, runs without webhooks: changes made in Logto then arrive
-   at the next sign-in or on the hourly sweep.
-5. **Two user-consent scopes on the sign-in application** (the one behind
-   `PP_OIDC_CLIENT_ID`): `urn:logto:scope:organizations` and
-   `urn:logto:scope:organization_roles`. pp-hub always requests them; they put
-   `organizations` and `organization_roles` in the ID token, which is how a
-   returning user's membership is corrected at sign-in. Omit them and sign-in
-   still works, but the token carries no `organizations` claim: the server
-   logs `ID token carries no organizations claim` and skips the sign-in
-   reconcile — the path that heals a lost webhook — rather than reading the
-   absence as "left every organization".
+1. **Optionally, a directory connection** (see below): a machine-to-machine
+   application that lets pp-hub read membership and suspension between
+   sign-ins. Without it pp-hub runs claim-only and still works.
+2. **Organization roles named to match `PP_OIDC_ADMIN_ROLE`** (default
+   `admin`). In Logto the organization template is tenant-wide — every
+   organization shares one role set — and the role with that name is the one
+   pp-hub maps onto a space's automatic `Admin` group. Rename the role without
+   changing the variable and nobody is an admin anywhere.
+3. **An email connector with sign-up and verification.** pp-hub's sign-up,
+   sign-in and password-reset codes go through the SMTP connector. Email sign-up
+   must be enabled with verification on, or a new person cannot create the
+   account that signs them in.
+4. **The organization scopes on the sign-in application** (the one behind
+   `PP_OIDC_CLIENT_ID`), by default `urn:logto:scope:organizations` and
+   `urn:logto:scope:organization_roles` (`PP_OIDC_ORG_SCOPES`). They put the
+   claims named by `PP_OIDC_ORGS_CLAIM` and `PP_OIDC_ROLES_CLAIM` in the ID
+   token, which is how a returning user's membership is corrected at sign-in.
+   Omit them and sign-in still works, but the token carries no organizations
+   claim: the server logs `ID token carries no organizations claim` and skips
+   the sign-in reconcile rather than reading the absence as "left every
+   organization".
 
-`PP_LOGTO_ENDPOINT` and both credentials are required, and the endpoint must be
-an absolute URL; anything less is a startup error naming the missing variable,
-because every membership, space and suspension write goes through the
-Management API and there is no degraded mode to fall back to. The worker never
-talks to Logto and does not need them. `PP_LOGTO_WEBHOOK_KEY` alone may be
-missing: the server warns at startup that `/hooks/logto` refuses every
-delivery, and changes made in Logto are then picked up only at the next
-sign-in or on the hourly sweep.
+Membership needs only the ID token: the organization claims it carries at
+sign-in. `PP_IDP_*` is an **optional directory connection** on top of that.
+Leave all four unset to run claim-only (the server logs it at startup); set
+them and pp-hub also reads the provider between sign-ins, so a space appears
+and a suspension takes effect without waiting for the next sign-in. A
+half-set connection is a startup error naming the missing variable. The worker
+never talks to the provider and needs none of them. How the two modes behave
+is in [organization-provisioning.md](architecture/organization-provisioning.md#claim-only-mode).
 
-| Variable                     | Required             | What it is                                                                                                                                               |
-| ---------------------------- | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `PP_LOGTO_ENDPOINT`          | **yes** (server)     | The Logto **base** URL — `https://<tenant>.logto.app`, not the OIDC issuer, and **no `/oidc` suffix**. Must be absolute                                  |
-| `PP_LOGTO_M2M_CLIENT_ID`     | **yes** (server)     | The M2M application's id                                                                                                                                 |
-| `PP_LOGTO_M2M_CLIENT_SECRET` | **yes** (server)     | Its secret                                                                                                                                               |
-| `PP_LOGTO_API_RESOURCE`      | no — default below   | Management API resource indicator: `https://<tenant-id>.logto.app/api` on Cloud, `https://default.logto.app/api` (the default) on OSS                    |
-| `PP_LOGTO_WEBHOOK_KEY`       | no                   | The webhook's signing key. Unset, every delivery is refused and a warning says so; membership then converges at the next sign-in and on the hourly sweep |
-| `PP_LOGTO_ORG_ROLE_ADMIN`    | no — default `admin` | Which organization role means admin                                                                                                                      |
+The directory speaks the read-only pp-cloud-console API
+(`/api/v1/users/{id}`, `/api/v1/organizations/{id}`), **not** Logto's
+Management API. Against Logto, run claim-only.
 
-Two of these are easy to get subtly wrong, and both fail at the first API call
-rather than at startup:
+| Variable                   | Required          | What it is                                                                                   |
+| -------------------------- | ----------------- | -------------------------------------------------------------------------------------------- |
+| `PP_IDP_ENDPOINT`          | no                | The directory's base URL (the console's `PUBLIC_URL`). Must be absolute                      |
+| `PP_IDP_M2M_CLIENT_ID`     | with the endpoint | A `machine` application with `organizations:read` and `users:read`                           |
+| `PP_IDP_M2M_CLIENT_SECRET` | with the endpoint | Its secret                                                                                   |
+| `PP_IDP_API_RESOURCE`      | with the endpoint | `<PUBLIC_URL>/api/`, character for character what the console serves, or its API answers 401 |
 
-- **`PP_LOGTO_ENDPOINT` is not `PP_OIDC_ISSUER`.** The issuer ends in `/oidc`;
-  this one must not. They point at the same host in the ordinary deployment
-  and are still different values.
-- **`PP_LOGTO_API_RESOURCE` is an identifier, not an address pp-hub fetches.**
-  On Cloud it contains the **tenant id**, which is not the vanity subdomain in
-  your console URL; on self-hosted OSS it is the literal
-  `https://default.logto.app/api` regardless of where Logto actually runs.
-  A wrong value produces a token the Management API rejects.
+Where the claims live is configuration, so providers other than Logto work:
 
-A space and an organization are linked by `spaces.idp_org_id`. Every space
-created in pp-hub creates its organization first, and an organization's first
-member to sign in brings its space into existence, so on a fresh install the
-link is never made by hand. A space that mirrors nothing — one created before
-the sync, or one whose organization was deleted in Logto, which unlinks rather
-than empties it — shows an alert on its People pane, and membership writes
-there answer **422**. An instance admin fixes it with **Link to Logto** on that
-alert: it previews which members can be pushed into a new organization and
-which have no Logto account and will lose access, creates the organization,
-and pushes the members in a background job. Deleting a space keeps its
-organization in Logto; the next sign-in does not recreate the space.
+| Variable                  | Default                                                            | What it is                                                                                         |
+| ------------------------- | ------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------- |
+| `PP_OIDC_ORG_SCOPES`      | `urn:logto:scope:organizations urn:logto:scope:organization_roles` | Scopes requested with sign-in. Set it empty for a provider that needs none or refuses unknown ones |
+| `PP_OIDC_ORGS_CLAIM`      | `organizations`                                                    | Claim holding the organization ids (array of strings), e.g. `groups`                               |
+| `PP_OIDC_ROLES_CLAIM`     | `organization_roles`                                               | Claim holding `<organizationId>:<role>` entries. Absent, nobody administers a space                |
+| `PP_OIDC_ADMIN_ROLE`      | `admin`                                                            | Role name that makes a member the administrator of the space                                       |
+| `PP_OIDC_ORG_NAMES_CLAIM` | `organization_names`                                               | Optional object of organization id to display name; a new space is named after the id otherwise    |
+
+A space and an organization are linked by `spaces.idp_org_id`. A space appears
+when its organization's first member signs in, so the link is never made by
+hand. If its organization is deleted in Logto, the space is unlinked on the next
+check and keeps its members and content, but stops mirroring. Deleting a space
+detaches its organization and leaves it in Logto; the next sign-in does not
+recreate the space.
 
 ### Response headers and the CSP
 
@@ -1260,7 +1226,7 @@ The app itself runs from source; compose provides only what it talks to.
 docker compose -f deploy/compose/compose.dev.yml up -d
 
 cd apps/server
-cp .env.example .env          # once, then fill in PP_OIDC_* and PP_LOGTO_*
+cp .env.example .env          # once, then fill in PP_OIDC_* and PP_IDP_*
 set -a && source .env && set +a
 go run ./cmd/server
 
@@ -1290,28 +1256,23 @@ local database — it is the only way to get an admin console — but your IdP
 has to assert `email_verified` for that address, or the promotion is refused
 and the reason is in the server log.
 
-**The `PP_LOGTO_*` variables are required in development too.** Without
-`PP_LOGTO_ENDPOINT` and the two M2M credentials the server refuses to start,
+**The `PP_IDP_*` variables are required in development too.** Without
+`PP_IDP_ENDPOINT` and the two M2M credentials the server refuses to start,
 naming what is missing. The quickest tenant is `--profile idp` (below): create
 the admin account and one bootstrap M2M application in the console on
 `http://localhost:3002`, then run `deploy/logto/pp-logto-setup.sh` with
 `PP_EXTERNAL_URL=http://localhost:5173`, `SMTP_HOST=host.docker.internal
 SMTP_PORT=1025` (the `mail` profile's Mailpit) and
 `PP_ENV_FILE=apps/server/.env` — the README has the exact command.
-`PP_LOGTO_ENDPOINT` is `http://localhost:3001` — no
-`/oidc` — and `PP_LOGTO_API_RESOURCE` can stay at its default
+`PP_IDP_ENDPOINT` is `http://localhost:3001` — no
+`/oidc` — and `PP_IDP_API_RESOURCE` can stay at its default
 `https://default.logto.app/api`, which is an identifier and not somewhere
-anything connects. Spaces are then created from the app by an instance admin,
-which creates their organizations in Logto; a space left over from an older
-database is linked with **Link to Logto** on its People pane.
+anything connects. Organizations are created in the Logto console; a space appears in the app when
+its first member signs in.
 
-Two development-only wrinkles. **No webhook reaches a development server**:
-Logto Cloud cannot reach `localhost`, and a local Logto refuses to deliver to
-`host.docker.internal` or any other private address. Expose the server through
-a public tunnel and point the webhook at that if you need it;
-without it, a person's own memberships still converge whenever the app lists
-their spaces (`orgsync.RefreshUser`, at most every 15 s), and everybody
-else's at sign-in and on the hourly ticker. And **the two consent scopes are per
+One development-only wrinkle: there is no webhook and no sweep. A change made in
+the Logto console reaches a development server when that person next signs in or
+lists their spaces (`orgsync.RefreshUser`, at most every 15 s). And **the two consent scopes are per
 application**: an app registered before this feature existed has neither, and
 adding them to the wrong one of several dev applications looks exactly like a
 broken reconciler.

@@ -66,7 +66,7 @@ msgstr "(edited)"
 #~ msgstr "(included with edit)"
 
 #. placeholder {0}: groups.length
-#: src/components/people-table.tsx:176
+#: src/components/people-table.tsx:151
 msgid "{0, plural, one {# group} other {# groups}}"
 msgstr "{0, plural, one {# group} other {# groups}}"
 
@@ -82,13 +82,13 @@ msgstr "{0, plural, one {# item} other {# items}} · {totalSize} · deleted item
 
 #. placeholder {0}: stranded.length
 #: src/components/link-space-modal.tsx:100
-msgid "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
-msgstr "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
+#~ msgid "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
+#~ msgstr "{0, plural, one {# member has no Logto account and will lose access:} other {# members have no Logto account and will lose access:}}"
 
 #. placeholder {0}: pushable.length
 #: src/components/link-space-modal.tsx:91
-msgid "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
-msgstr "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
+#~ msgid "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
+#~ msgstr "{0, plural, one {# member joins the organization with their current role.} other {# members join the organization with their current role.}}"
 
 #. placeholder {0}: group.member_count
 #: src/components/group-list.tsx:187
@@ -130,8 +130,8 @@ msgid "{actor} sent you an update on {doc}"
 msgstr "{actor} sent you an update on {doc}"
 
 #: src/components/invite-modal.tsx:83
-msgid "{address} is now a member"
-msgstr "{address} is now a member"
+#~ msgid "{address} is now a member"
+#~ msgstr "{address} is now a member"
 
 #: src/components/trash-panel.tsx:346
 msgid "{buried, plural, one {# item of yours inside} other {# items of yours inside}}"
@@ -321,7 +321,7 @@ msgstr "{nodeName} was deleted by someone else"
 msgid "{others, plural, one {# item inside was created by somebody else. They stop owning it and keep access only through Share.} other {# items inside were created by somebody else. They stop owning them and keep access only through Share.}}"
 msgstr "{others, plural, one {# item inside was created by somebody else. They stop owning it and keep access only through Share.} other {# items inside were created by somebody else. They stop owning them and keep access only through Share.}}"
 
-#: src/components/people-table.tsx:373
+#: src/components/people-table.tsx:304
 msgid "{owned, plural, one {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # file they owned at the top level of this space into its Archive.} other {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # files they owned at the top level of this space into its Archive.}}"
 msgstr "{owned, plural, one {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # file they owned at the top level of this space into its Archive.} other {This revokes every grant they gave other people, moves anything they created inside someone else’s folder to that folder’s owner, and files the # files they owned at the top level of this space into its Archive.}}"
 
@@ -433,7 +433,7 @@ msgstr "{spaceName} · uploaded {when}"
 #~ msgid "{total, plural, one {# card} other {# cards}}"
 #~ msgstr "{total, plural, one {# card} other {# cards}}"
 
-#: src/components/people-table.tsx:174
+#: src/components/people-table.tsx:149
 msgid "{total, plural, one {# member} other {# members}}"
 msgstr "{total, plural, one {# member} other {# members}}"
 
@@ -672,7 +672,7 @@ msgstr "Actions"
 msgid "Actions for {email}"
 msgstr "Actions for {email}"
 
-#: src/components/people-table.tsx:537
+#: src/components/people-table.tsx:464
 msgid "Actions for {memberEmail}"
 msgstr "Actions for {memberEmail}"
 
@@ -691,8 +691,8 @@ msgid "Activity"
 msgstr "Activity"
 
 #: src/components/invite-modal.tsx:135
-msgid "Add"
-msgstr "Add"
+#~ msgid "Add"
+#~ msgstr "Add"
 
 #: src/components/people-table.tsx:516
 #~ msgid "Add {name} to a group"
@@ -769,7 +769,7 @@ msgstr "Add star"
 msgid "Add this URL as a custom connector in Claude or ChatGPT and sign in with your PP Hub account. The agent can do only what you can."
 msgstr "Add this URL as a custom connector in Claude or ChatGPT and sign in with your PP Hub account. The agent can do only what you can."
 
-#: src/components/people-table.tsx:560
+#: src/components/people-table.tsx:473
 msgid "Add to group"
 msgstr "Add to group"
 
@@ -781,7 +781,7 @@ msgstr "Add without preview"
 msgid "Added by {ownerName}"
 msgstr "Added by {ownerName}"
 
-#: src/components/people-table.tsx:268
+#: src/components/people-table.tsx:224
 msgid "Added to {groupName}"
 msgstr "Added to {groupName}"
 
@@ -790,11 +790,11 @@ msgid "Address"
 msgstr "Address"
 
 #: src/components/command-palette.tsx:188
-#: src/components/people-table.tsx:485
+#: src/components/people-table.tsx:412
 #: src/components/preview-panel.tsx:259
 #: src/components/settings/panes/account-profile.tsx:236
-#: src/components/space-switcher.tsx:91
-#: src/components/space-switcher.tsx:124
+#: src/components/space-switcher.tsx:84
+#: src/components/space-switcher.tsx:117
 #: src/routes/admin.users.tsx:252
 msgid "Admin"
 msgstr "Admin"
@@ -830,8 +830,8 @@ msgid "Admins"
 msgstr "Admins"
 
 #: src/components/invite-modal.tsx:116
-msgid "Admins change space settings and manage people."
-msgstr "Admins change space settings and manage people."
+#~ msgid "Admins change space settings and manage people."
+#~ msgstr "Admins change space settings and manage people."
 
 #: src/components/doc-editor/labels.ts:54
 msgid "Advanced blocks"
@@ -914,8 +914,8 @@ msgstr "An account already exists with this email address under a different iden
 #~ msgstr "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once accepted."
 
 #: src/components/invite-modal.tsx:139
-msgid "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
-msgstr "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
+#~ msgid "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
+#~ msgstr "An address that already has an account joins immediately. Any other address is emailed an invitation by the identity provider and appears here once they sign in."
 
 #: src/components/settings/panes/agent-access-section.tsx:211
 msgid "An administrator has not turned on agent access."
@@ -1161,7 +1161,6 @@ msgstr "Can view + download"
 #: src/components/convert-team-folder-dialog.tsx:91
 #: src/components/doc-editor/lossy-edit-modal.tsx:39
 #: src/components/group-list.tsx:394
-#: src/components/link-space-modal.tsx:135
 #: src/components/move-dialog.tsx:129
 #: src/components/new-document-dialog.tsx:169
 #: src/components/new-ext-node-dialog.tsx:86
@@ -1424,12 +1423,12 @@ msgstr "Comment thread"
 msgid "Comments"
 msgstr "Comments"
 
-#: src/components/people-table.tsx:381
-#: src/components/people-table.tsx:642
+#: src/components/people-table.tsx:312
+#: src/components/people-table.tsx:551
 msgid "Complete handover"
 msgstr "Complete handover"
 
-#: src/components/people-table.tsx:370
+#: src/components/people-table.tsx:301
 msgid "Complete handover for {leaverName}?"
 msgstr "Complete handover for {leaverName}?"
 
@@ -1525,8 +1524,8 @@ msgid "Copy your token now"
 msgstr "Copy your token now"
 
 #: src/components/invite-modal.tsx:90
-msgid "Could not add {address}"
-msgstr "Could not add {address}"
+#~ msgid "Could not add {address}"
+#~ msgstr "Could not add {address}"
 
 #: ../../packages/ext-kanban/src/queries.ts:143
 #~ msgid "Could not add the card"
@@ -1641,8 +1640,8 @@ msgid "Could not create the password"
 msgstr "Could not create the password"
 
 #: src/routes/drive.tsx:277
-msgid "Could not create the space"
-msgstr "Could not create the space"
+#~ msgid "Could not create the space"
+#~ msgstr "Could not create the space"
 
 #: src/components/settings/panes/agent-access-section.tsx:51
 msgid "Could not create the token"
@@ -1687,8 +1686,8 @@ msgid "Could not generate a secret"
 msgstr "Could not generate a secret"
 
 #: src/components/link-space-modal.tsx:57
-msgid "Could not link {spaceName}"
-msgstr "Could not link {spaceName}"
+#~ msgid "Could not link {spaceName}"
+#~ msgstr "Could not link {spaceName}"
 
 #: src/components/nav-apps.tsx:171
 msgid "Could not load items."
@@ -1902,7 +1901,6 @@ msgstr "Could not upload the cover"
 #: src/components/new-document-dialog.tsx:172
 #: src/components/new-ext-node-dialog.tsx:89
 #: src/components/team-folder-dialog.tsx:90
-#: src/routes/drive.tsx:364
 msgid "Create"
 msgstr "Create"
 
@@ -1915,8 +1913,8 @@ msgid "Create a personal token"
 msgstr "Create a personal token"
 
 #: src/routes/drive.tsx:244
-msgid "Create a space"
-msgstr "Create a space"
+#~ msgid "Create a space"
+#~ msgstr "Create a space"
 
 #: src/components/doc-editor/labels.ts:47
 msgid "Create a sub-page inside this page"
@@ -1935,8 +1933,8 @@ msgstr "Create group"
 #~ msgstr "Create new label"
 
 #: src/components/space-switcher.tsx:134
-msgid "Create new space"
-msgstr "Create new space"
+#~ msgid "Create new space"
+#~ msgstr "Create new space"
 
 #: src/components/settings/panes/webdav-section.tsx:170
 msgid "Create password"
@@ -1947,8 +1945,8 @@ msgid "Create public link"
 msgstr "Create public link"
 
 #: src/routes/drive.tsx:206
-msgid "Create space"
-msgstr "Create space"
+#~ msgid "Create space"
+#~ msgstr "Create space"
 
 #: src/components/settings/panes/agent-access-section.tsx:247
 #: src/components/settings/panes/personal-tokens.tsx:163
@@ -1956,8 +1954,8 @@ msgid "Create token"
 msgstr "Create token"
 
 #: src/routes/drive.tsx:201
-msgid "Create your first space to start organizing your files and collaborating with your team."
-msgstr "Create your first space to start organizing your files and collaborating with your team."
+#~ msgid "Create your first space to start organizing your files and collaborating with your team."
+#~ msgstr "Create your first space to start organizing your files and collaborating with your team."
 
 #: src/components/group-list.tsx:358
 msgid "Created \"{created}\""
@@ -1992,16 +1990,16 @@ msgid "Created team folder “{folderName}”"
 msgstr "Created team folder “{folderName}”"
 
 #: src/components/link-space-modal.tsx:74
-msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
-msgstr "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
+#~ msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
+#~ msgstr "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
 
 #: src/components/new-document-dialog.tsx:103
 msgid "Creates it in {destination} and opens it in the editor."
 msgstr "Creates it in {destination} and opens it in the editor."
 
 #: src/routes/drive.tsx:364
-msgid "Creating…"
-msgstr "Creating…"
+#~ msgid "Creating…"
+#~ msgstr "Creating…"
 
 #: src/components/version-list.tsx:112
 msgid "Current"
@@ -2163,7 +2161,6 @@ msgstr "Descending"
 
 #: src/components/group-list.tsx:382
 #: src/components/settings/panes/space-general.tsx:187
-#: src/routes/drive.tsx:315
 msgid "Description"
 msgstr "Description"
 
@@ -2298,7 +2295,7 @@ msgstr "Drag to move, click to open menu"
 msgid "Drag to reorder, click to open the block menu"
 msgstr "Drag to reorder, click to open the block menu"
 
-#: src/routes/drive.tsx:48
+#: src/routes/drive.tsx:22
 #: src/routes/drive/$spaceId/index.tsx:114
 #: src/routes/login.tsx:128
 msgid "Drive"
@@ -2373,8 +2370,8 @@ msgid "Email address"
 msgstr "Email address"
 
 #: src/components/invite-modal.tsx:129
-msgid "Email address to add"
-msgstr "Email address to add"
+#~ msgid "Email address to add"
+#~ msgstr "Email address to add"
 
 #: src/components/guest-sign-in.tsx:130
 msgid "Email me a code"
@@ -2437,8 +2434,8 @@ msgid "Empty uses the address the app ships with: {manifestURL}"
 msgstr "Empty uses the address the app ships with: {manifestURL}"
 
 #: src/routes/drive.tsx:339
-msgid "Enable"
-msgstr "Enable"
+#~ msgid "Enable"
+#~ msgstr "Enable"
 
 #: src/components/nav-apps.tsx:321
 #: src/routes/drive/$spaceId/index.tsx:768
@@ -2553,7 +2550,7 @@ msgstr "Expiration"
 msgid "Expires after"
 msgstr "Expires after"
 
-#: src/components/people-table.tsx:199
+#: src/components/people-table.tsx:161
 #: src/routes/admin.security.tsx:199
 msgid "Export CSV"
 msgstr "Export CSV"
@@ -2564,7 +2561,7 @@ msgstr "Export CSV"
 msgid "Export with images (.zip)"
 msgstr "Export with images (.zip)"
 
-#: src/components/people-table.tsx:658
+#: src/components/people-table.tsx:567
 #: src/components/share-dialog.tsx:730
 msgid "External"
 msgstr "External"
@@ -2652,8 +2649,8 @@ msgstr "Files and folders people in other spaces have shared with you."
 msgid "Files open in an editor right now. Save them before restarting the server so nothing typed since the last save is lost."
 msgstr "Files open in an editor right now. Save them before restarting the server so nothing typed since the last save is lost."
 
-#: src/components/people-table.tsx:241
-#: src/components/people-table.tsx:323
+#: src/components/people-table.tsx:203
+#: src/components/people-table.tsx:278
 msgid "Files owned"
 msgstr "Files owned"
 
@@ -2666,11 +2663,11 @@ msgstr "Files you upload or edit in this space show up here."
 msgid "Filter by event kind"
 msgstr "Filter by event kind"
 
-#: src/components/people-table.tsx:216
+#: src/components/people-table.tsx:178
 msgid "Filter by group"
 msgstr "Filter by group"
 
-#: src/components/people-table.tsx:208
+#: src/components/people-table.tsx:170
 #: src/routes/admin.users.tsx:159
 msgid "Filter by name or email"
 msgstr "Filter by name or email"
@@ -2688,7 +2685,7 @@ msgstr "Filter by name or email"
 msgid "Filter deleted items"
 msgstr "Filter deleted items"
 
-#: src/components/people-table.tsx:209
+#: src/components/people-table.tsx:171
 msgid "Filter people by name or email"
 msgstr "Filter people by name or email"
 
@@ -2752,8 +2749,8 @@ msgid "Forever"
 msgstr "Forever"
 
 #: src/components/people-table.tsx:81
-msgid "Found by the hourly check"
-msgstr "Found by the hourly check"
+#~ msgid "Found by the hourly check"
+#~ msgstr "Found by the hourly check"
 
 #: src/components/share-dialog.tsx:859
 msgid "From {viaName}"
@@ -2865,16 +2862,16 @@ msgstr "group member removed"
 msgid "group updated"
 msgstr "group updated"
 
-#: src/components/people-table.tsx:138
+#: src/components/people-table.tsx:116
 msgid "Group: {groupName}"
 msgstr "Group: {groupName}"
 
-#: src/components/people-table.tsx:135
+#: src/components/people-table.tsx:113
 msgid "Group: All"
 msgstr "Group: All"
 
 #: src/components/grantee-picker.tsx:119
-#: src/components/people-table.tsx:232
+#: src/components/people-table.tsx:194
 #: src/components/settings/panes.ts:104
 msgid "Groups"
 msgstr "Groups"
@@ -2896,7 +2893,7 @@ msgstr "Groups decide what people can open. Give a group a file or folder from t
 msgid "Guest"
 msgstr "Guest"
 
-#: src/components/people-table.tsx:387
+#: src/components/people-table.tsx:318
 msgid "Handover for {who} is complete"
 msgstr "Handover for {who} is complete"
 
@@ -2947,8 +2944,8 @@ msgid "https://…"
 msgstr "https://…"
 
 #: src/components/link-space-modal.tsx:125
-msgid "I understand they will lose access"
-msgstr "I understand they will lose access"
+#~ msgid "I understand they will lose access"
+#~ msgstr "I understand they will lose access"
 
 #: src/components/settings/panes/space-general.tsx:142
 msgid "Identity"
@@ -3055,8 +3052,8 @@ msgid "invitation sent"
 msgstr "invitation sent"
 
 #: src/components/invite-modal.tsx:79
-msgid "Invitation sent to {address}"
-msgstr "Invitation sent to {address}"
+#~ msgid "Invitation sent to {address}"
+#~ msgstr "Invitation sent to {address}"
 
 #: src/components/share-dialog.tsx:310
 msgid "Invitation sent to {invitee}"
@@ -3068,8 +3065,8 @@ msgstr "Invite {inviteEmail}"
 
 #: src/components/invite-modal.tsx:100
 #: src/components/people-table.tsx:191
-msgid "Invite people"
-msgstr "Invite people"
+#~ msgid "Invite people"
+#~ msgstr "Invite people"
 
 #: src/components/share-dialog.tsx:818
 msgid "Invited"
@@ -3149,10 +3146,10 @@ msgid "Its original folder is also in the trash, so it went to the top level."
 msgstr "Its original folder is also in the trash, so it went to the top level."
 
 #: src/components/invite-modal.tsx:114
-msgid "Join as admin"
-msgstr "Join as admin"
+#~ msgid "Join as admin"
+#~ msgstr "Join as admin"
 
-#: src/components/people-table.tsx:235
+#: src/components/people-table.tsx:197
 msgid "Joined"
 msgstr "Joined"
 
@@ -3165,8 +3162,8 @@ msgid "Joined {joined} · last seen {lastSeen}"
 msgstr "Joined {joined} · last seen {lastSeen}"
 
 #: src/components/invite-modal.tsx:103
-msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
-msgstr "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
+#~ msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
+#~ msgstr "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the Groups pane of Settings afterwards."
 
 #: src/components/invite-modal.tsx:102
 #~ msgid "Joining the space opens no files on its own — what someone can see is what their groups have been given. Add them to a group on the People table afterwards."
@@ -3228,7 +3225,7 @@ msgstr "Language changed here, but could not be saved to your account."
 msgid "Large section title"
 msgstr "Large section title"
 
-#: src/components/people-table.tsx:238
+#: src/components/people-table.tsx:200
 #: src/routes/admin.open-files.tsx:124
 msgid "Last active"
 msgstr "Last active"
@@ -3246,10 +3243,10 @@ msgid "Last seen"
 msgstr "Last seen"
 
 #: src/routes/drive.tsx:358
-msgid "Leave empty for unlimited. Cannot be changed after creation."
-msgstr "Leave empty for unlimited. Cannot be changed after creation."
+#~ msgid "Leave empty for unlimited. Cannot be changed after creation."
+#~ msgstr "Leave empty for unlimited. Cannot be changed after creation."
 
-#: src/components/people-table.tsx:320
+#: src/components/people-table.tsx:275
 msgid "Left"
 msgstr "Left"
 
@@ -3322,7 +3319,6 @@ msgid "Limits"
 msgstr "Limits"
 
 #: src/components/doc-editor/labels.ts:67
-#: src/components/link-space-modal.tsx:141
 #: src/components/nodes/embed-link-modal.tsx:87
 msgid "Link"
 msgstr "Link"
@@ -3355,8 +3351,8 @@ msgstr "Link expires {expiresOn}"
 
 #: src/components/link-space-modal.tsx:71
 #: src/components/unlinked-space-alert.tsx:36
-msgid "Link to Logto"
-msgstr "Link to Logto"
+#~ msgid "Link to Logto"
+#~ msgstr "Link to Logto"
 
 #: src/components/doc-editor/labels.ts:48
 msgid "Link to page"
@@ -3373,8 +3369,8 @@ msgstr "Linked from"
 #~ msgstr "Linked items"
 
 #: src/components/link-space-modal.tsx:50
-msgid "Linking {spaceName}"
-msgstr "Linking {spaceName}"
+#~ msgid "Linking {spaceName}"
+#~ msgstr "Linking {spaceName}"
 
 #: src/components/doc-editor/labels.ts:75
 #: src/components/folder-actions.tsx:267
@@ -3432,8 +3428,8 @@ msgid "Lowercase letters, numbers and dashes. Leave empty for none."
 msgstr "Lowercase letters, numbers and dashes. Leave empty for none."
 
 #: src/routes/drive.tsx:309
-msgid "Lowercase letters, numbers and dashes. Optional."
-msgstr "Lowercase letters, numbers and dashes. Optional."
+#~ msgid "Lowercase letters, numbers and dashes. Optional."
+#~ msgstr "Lowercase letters, numbers and dashes. Optional."
 
 #: src/routes/admin.settings.tsx:119
 #: src/routes/admin.settings.tsx:1110
@@ -3444,7 +3440,6 @@ msgstr "Mail"
 msgid "Make a copy"
 msgstr "Make a copy"
 
-#: src/components/people-table.tsx:553
 #: src/routes/admin.users.tsx:305
 msgid "Make admin"
 msgstr "Make admin"
@@ -3486,13 +3481,12 @@ msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
 
 #: src/components/settings/panes/space-general.tsx:177
-#: src/routes/drive.tsx:306
 msgid "marketing"
 msgstr "marketing"
 
 #: src/routes/drive.tsx:293
-msgid "Marketing"
-msgstr "Marketing"
+#~ msgid "Marketing"
+#~ msgstr "Marketing"
 
 #: src/routes/drive/account/preferences.tsx:36
 #~ msgid "Match the system"
@@ -3519,7 +3513,7 @@ msgid "Medium section title"
 msgstr "Medium section title"
 
 #: src/components/command-palette.tsx:188
-#: src/components/people-table.tsx:229
+#: src/components/people-table.tsx:191
 #: src/components/preview-panel.tsx:259
 #: src/components/settings/panes/account-profile.tsx:236
 #: src/routes/admin.users.tsx:256
@@ -3660,7 +3654,6 @@ msgstr "My Drive"
 #: src/components/space-node-table.tsx:93
 #: src/components/team-folder-dialog.tsx:74
 #: src/components/trash-panel.tsx:282
-#: src/routes/drive.tsx:286
 #: src/routes/s/$token.tsx:584
 msgid "Name"
 msgstr "Name"
@@ -3693,7 +3686,7 @@ msgstr "Name it after the people, not the folder — one group usually opens sev
 msgid "navigate"
 msgstr "navigate"
 
-#: src/components/people-table.tsx:526
+#: src/components/people-table.tsx:453
 #: src/routes/admin.users.tsx:262
 msgid "never"
 msgstr "never"
@@ -3749,7 +3742,6 @@ msgid "New markdown document"
 msgstr "New markdown document"
 
 #: src/components/settings/panes/space-general.tsx:208
-#: src/routes/drive.tsx:327
 msgid "New members are admins by default"
 msgstr "New members are admins by default"
 
@@ -3906,7 +3898,7 @@ msgstr "No notifications yet."
 #~ msgid "No one found"
 #~ msgstr "No one found"
 
-#: src/components/people-table.tsx:291
+#: src/components/people-table.tsx:246
 msgid "No one matches these filters."
 msgstr "No one matches these filters."
 
@@ -3932,12 +3924,12 @@ msgid "No users match this filter."
 msgstr "No users match this filter."
 
 #: src/components/unlinked-space-alert.tsx:41
-msgid "Nobody can be added to this space until an instance administrator links it to an organization."
-msgstr "Nobody can be added to this space until an instance administrator links it to an organization."
+#~ msgid "Nobody can be added to this space until an instance administrator links it to an organization."
+#~ msgstr "Nobody can be added to this space until an instance administrator links it to an organization."
 
 #: src/components/unlinked-space-alert.tsx:27
-msgid "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
-msgstr "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
+#~ msgid "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
+#~ msgstr "Nobody can be added to this space until it is linked. Linking creates an organization for it and moves its members there."
 
 #: src/components/no-admin-banner.tsx:27
 msgid "Nobody can change its settings, manage its people or complete a handover until an instance administrator appoints one."
@@ -3984,8 +3976,8 @@ msgid "none failed"
 msgstr "none failed"
 
 #: src/components/unlinked-space-alert.tsx:21
-msgid "Not linked to a Logto organization"
-msgstr "Not linked to a Logto organization"
+#~ msgid "Not linked to a Logto organization"
+#~ msgstr "Not linked to a Logto organization"
 
 #: src/components/settings/panes/account-profile.tsx:175
 #: src/components/settings/panes/account-profile.tsx:181
@@ -4043,7 +4035,7 @@ msgstr "Nothing starred"
 msgid "Nothing stored yet."
 msgstr "Nothing stored yet."
 
-#: src/components/people-table.tsx:79
+#: src/components/people-table.tsx:64
 msgid "Noticed when they last signed in"
 msgstr "Noticed when they last signed in"
 
@@ -4173,7 +4165,7 @@ msgstr "Open link"
 #~ msgid "Open office files in"
 #~ msgstr "Open office files in"
 
-#: src/routes/drive.tsx:179
+#: src/routes/drive.tsx:148
 msgid "Open Shared from outside"
 msgstr "Open Shared from outside"
 
@@ -4347,17 +4339,17 @@ msgstr "Paused"
 msgid "PDF preview of {name}"
 msgstr "PDF preview of {name}"
 
-#: src/components/people-table.tsx:303
+#: src/components/people-table.tsx:258
 msgid "Pending handover"
 msgstr "Pending handover"
 
 #: src/components/grantee-picker.tsx:143
-#: src/components/people-table.tsx:171
+#: src/components/people-table.tsx:146
 #: src/components/preview-panel.tsx:210
 msgid "People"
 msgstr "People"
 
-#: src/routes/drive.tsx:176
+#: src/routes/drive.tsx:145
 msgid "People outside your organization have shared files with you."
 msgstr "People outside your organization have shared files with you."
 
@@ -4382,7 +4374,7 @@ msgstr "Permanently delete \"{spaceName}\" and all of its contents? This cannot 
 msgid "Permissions"
 msgstr "Permissions"
 
-#: src/components/people-table.tsx:317
+#: src/components/people-table.tsx:272
 msgid "Person"
 msgstr "Person"
 
@@ -4630,8 +4622,8 @@ msgstr "Remove {name}'s access"
 #~ msgstr "Remove {personName}"
 
 #: src/components/people-table.tsx:346
-msgid "Remove {removingName} from this space?"
-msgstr "Remove {removingName} from this space?"
+#~ msgid "Remove {removingName} from this space?"
+#~ msgstr "Remove {removingName} from this space?"
 
 #: src/components/share-dialog.tsx:1012
 #: src/components/share-dialog.tsx:1035
@@ -4639,21 +4631,21 @@ msgid "Remove access"
 msgstr "Remove access"
 
 #: src/components/people-table.tsx:549
-msgid "Remove admin rights"
-msgstr "Remove admin rights"
+#~ msgid "Remove admin rights"
+#~ msgstr "Remove admin rights"
 
 #: src/components/apps/remove-app-modal.tsx:85
 msgid "Remove app"
 msgstr "Remove app"
 
-#: src/components/people-table.tsx:574
+#: src/components/people-table.tsx:487
 msgid "Remove from group"
 msgstr "Remove from group"
 
 #: src/components/people-table.tsx:348
 #: src/components/people-table.tsx:587
-msgid "Remove from space"
-msgstr "Remove from space"
+#~ msgid "Remove from space"
+#~ msgstr "Remove from space"
 
 #: src/components/doc-editor/page-header.tsx:317
 msgid "Remove icon"
@@ -4684,20 +4676,20 @@ msgid "Remove…"
 msgstr "Remove…"
 
 #: src/components/people-table.tsx:357
-msgid "Removed {memberEmail}"
-msgstr "Removed {memberEmail}"
+#~ msgid "Removed {memberEmail}"
+#~ msgstr "Removed {memberEmail}"
 
 #: src/components/apps/remove-app-modal.tsx:46
 msgid "Removed {name}"
 msgstr "Removed {name}"
 
-#: src/components/people-table.tsx:278
+#: src/components/people-table.tsx:234
 msgid "Removed from {groupName}"
 msgstr "Removed from {groupName}"
 
 #: src/components/people-table.tsx:82
-msgid "Removed from this space here"
-msgstr "Removed from this space here"
+#~ msgid "Removed from this space here"
+#~ msgstr "Removed from this space here"
 
 #: src/components/settings/panes/space-danger.tsx:59
 #~ msgid "Removes “{spaceName}” and everything in it — every file, version, share and member. The blobs are released and cannot be recovered."
@@ -4757,8 +4749,8 @@ msgid "Reply… (@ to mention)"
 msgstr "Reply… (@ to mention)"
 
 #: src/components/people-table.tsx:80
-msgid "Reported by the identity provider"
-msgstr "Reported by the identity provider"
+#~ msgid "Reported by the identity provider"
+#~ msgstr "Reported by the identity provider"
 
 #: src/components/publish-dialog.tsx:441
 msgid "Republish"
@@ -5032,7 +5024,7 @@ msgstr "Select {nodeName}"
 msgid "Select a file or folder to see its details."
 msgstr "Select a file or folder to see its details."
 
-#: src/components/space-switcher.tsx:87
+#: src/components/space-switcher.tsx:80
 msgid "Select a space"
 msgstr "Select a space"
 
@@ -5221,7 +5213,7 @@ msgstr "Show in document"
 msgid "Show older"
 msgstr "Show older"
 
-#: src/components/people-table.tsx:219
+#: src/components/people-table.tsx:181
 msgid "Showing {shown} of {total}"
 msgstr "Showing {shown} of {total}"
 
@@ -5324,8 +5316,8 @@ msgid "Size (smallest)"
 msgstr "Size (smallest)"
 
 #: src/routes/drive.tsx:300
-msgid "Slug"
-msgstr "Slug"
+#~ msgid "Slug"
+#~ msgstr "Slug"
 
 #: src/routes/admin.apps.tsx:35
 #~ msgid "Small apps built into this install. Every app ships switched off: turn one on here to make it available, then space admins can switch it off again for their own space."
@@ -5394,7 +5386,7 @@ msgid "Space settings"
 msgstr "Space settings"
 
 #: src/components/command-palette.tsx:178
-#: src/components/space-switcher.tsx:106
+#: src/components/space-switcher.tsx:99
 #: src/routes/admin.users.tsx:122
 #: src/routes/admin.users.tsx:184
 #: src/routes/login.tsx:134
@@ -5402,10 +5394,10 @@ msgid "Spaces"
 msgstr "Spaces"
 
 #: src/routes/drive.tsx:247
-msgid "Spaces are isolated file areas with their own members, permissions and storage."
-msgstr "Spaces are isolated file areas with their own members, permissions and storage."
+#~ msgid "Spaces are isolated file areas with their own members, permissions and storage."
+#~ msgstr "Spaces are isolated file areas with their own members, permissions and storage."
 
-#: src/routes/drive.tsx:184
+#: src/routes/drive.tsx:153
 msgid "Spaces follow the organizations you belong to at your identity provider. Ask an administrator to add you to one — it appears here the next time you sign in."
 msgstr "Spaces follow the organizations you belong to at your identity provider. Ask an administrator to add you to one — it appears here the next time you sign in."
 
@@ -5449,7 +5441,6 @@ msgid "Storage & Uploads"
 msgstr "Storage & Uploads"
 
 #: src/components/settings/panes/space-general.tsx:279
-#: src/routes/drive.tsx:346
 msgid "Storage quota (GB)"
 msgstr "Storage quota (GB)"
 
@@ -5477,7 +5468,7 @@ msgstr "Suspend"
 msgid "Suspended"
 msgstr "Suspended"
 
-#: src/components/space-switcher.tsx:67
+#: src/components/space-switcher.tsx:60
 msgid "Switch space"
 msgstr "Switch space"
 
@@ -5597,8 +5588,8 @@ msgstr "The https:// origins published pages may load scripts, styles, images an
 
 #: src/components/invite-modal.tsx:66
 #: src/components/link-space-modal.tsx:60
-msgid "The identity provider could not be reached. Nothing was changed; try again in a moment."
-msgstr "The identity provider could not be reached. Nothing was changed; try again in a moment."
+#~ msgid "The identity provider could not be reached. Nothing was changed; try again in a moment."
+#~ msgstr "The identity provider could not be reached. Nothing was changed; try again in a moment."
 
 #: src/routes/login.tsx:42
 msgid "The identity provider refused to complete the sign-in. Try again."
@@ -5621,8 +5612,8 @@ msgstr "The link could not be read."
 #~ msgstr "The most cards this column should hold. It is a warning, not a lock; leave it empty for no limit."
 
 #: src/components/link-space-modal.tsx:51
-msgid "The organization exists; its members are being added now. The space shows as linked in a moment."
-msgstr "The organization exists; its members are being added now. The space shows as linked in a moment."
+#~ msgid "The organization exists; its members are being added now. The space shows as linked in a moment."
+#~ msgstr "The organization exists; its members are being added now. The space shows as linked in a moment."
 
 #: src/components/publish-dialog.tsx:366
 msgid "The page visitors land on, relative to this folder."
@@ -5648,16 +5639,16 @@ msgid "The server did not answer."
 msgstr "The server did not answer."
 
 #: src/components/people-table.tsx:358
-msgid "Their access ended now. What they left behind waits under Pending handover."
-msgstr "Their access ended now. What they left behind waits under Pending handover."
+#~ msgid "Their access ended now. What they left behind waits under Pending handover."
+#~ msgstr "Their access ended now. What they left behind waits under Pending handover."
 
 #: src/components/people-table.tsx:347
-msgid "Their access ends immediately. Files they own stay here and wait under Pending handover."
-msgstr "Their access ends immediately. Files they own stay here and wait under Pending handover."
+#~ msgid "Their access ends immediately. Files they own stay here and wait under Pending handover."
+#~ msgstr "Their access ends immediately. Files they own stay here and wait under Pending handover."
 
 #: src/components/link-space-modal.tsx:114
-msgid "Their files stay in place and wait for a handover on the People pane."
-msgstr "Their files stay in place and wait for a handover on the People pane."
+#~ msgid "Their files stay in place and wait for a handover on the People pane."
+#~ msgstr "Their files stay in place and wait for a handover on the People pane."
 
 #: src/components/settings/panes/account-general.tsx:168
 msgid "Theme"
@@ -5667,27 +5658,27 @@ msgstr "Theme"
 msgid "There is nothing shared here yet."
 msgstr "There is nothing shared here yet."
 
-#: src/components/people-table.tsx:306
+#: src/components/people-table.tsx:261
 msgid "These people have left the organization and lost access already. What they created here is still filed under their name until you hand it over."
 msgstr "These people have left the organization and lost access already. What they created here is still filed under their name until you hand it over."
 
 #: src/components/invite-modal.tsx:84
-msgid "They already had an account, so they were added straight away."
-msgstr "They already had an account, so they were added straight away."
+#~ msgid "They already had an account, so they were added straight away."
+#~ msgstr "They already had an account, so they were added straight away."
 
 #: src/components/invite-modal.tsx:61
-msgid "They are already a member of this space."
-msgstr "They are already a member of this space."
+#~ msgid "They are already a member of this space."
+#~ msgstr "They are already a member of this space."
 
 #: src/components/invite-modal.tsx:80
-msgid "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
-msgstr "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
+#~ msgid "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
+#~ msgstr "They have no account yet, so the identity provider emailed them a sign-in link. They join this space the first time they sign in with that address."
 
 #: src/components/invite-modal.tsx:79
 #~ msgid "They have no account yet, so the identity provider emailed them one. They join this space as soon as they accept."
 #~ msgstr "They have no account yet, so the identity provider emailed them one. They join this space as soon as they accept."
 
-#: src/components/people-table.tsx:378
+#: src/components/people-table.tsx:309
 msgid "They owned nothing here, so nothing moves into the Archive. This revokes the grants they gave other people and closes the handover. It cannot be undone."
 msgstr "They owned nothing here, so nothing moves into the Archive. This revokes the grants they gave other people and closes the handover. It cannot be undone."
 
@@ -5703,7 +5694,7 @@ msgstr "This {what} could not be opened"
 msgid "This account is suspended. Contact an administrator."
 msgstr "This account is suspended. Contact an administrator."
 
-#: src/components/people-table.tsx:656
+#: src/components/people-table.tsx:565
 msgid "This address is on a different mail domain from yours"
 msgstr "This address is on a different mail domain from yours"
 
@@ -5735,7 +5726,7 @@ msgstr "This app is turned off"
 msgid "This browser can't display PDFs inline."
 msgstr "This browser can't display PDFs inline."
 
-#: src/components/people-table.tsx:380
+#: src/components/people-table.tsx:311
 msgid "This cannot be undone."
 msgstr "This cannot be undone."
 
@@ -5875,8 +5866,8 @@ msgid "This space has no administrator"
 msgstr "This space has no administrator"
 
 #: src/components/invite-modal.tsx:63
-msgid "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
-msgstr "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
+#~ msgid "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
+#~ msgstr "This space is not linked to an organization yet, so nobody can be added to it. An instance administrator has to link it first — there is nothing to fix from this screen."
 
 #: src/components/settings/panes/account-general.tsx:55
 msgid "This tab"
@@ -6063,7 +6054,6 @@ msgid "Unknown IP"
 msgstr "Unknown IP"
 
 #: src/components/settings/panes/space-general.tsx:287
-#: src/routes/drive.tsx:355
 msgid "Unlimited"
 msgstr "Unlimited"
 
@@ -6359,11 +6349,10 @@ msgid "WebDAV"
 msgstr "WebDAV"
 
 #: src/routes/drive.tsx:198
-msgid "Welcome to pp-hub"
-msgstr "Welcome to pp-hub"
+#~ msgid "Welcome to pp-hub"
+#~ msgstr "Welcome to pp-hub"
 
 #: src/components/settings/panes/space-general.tsx:193
-#: src/routes/drive.tsx:321
 msgid "What lives in this space?"
 msgstr "What lives in this space?"
 
@@ -6396,8 +6385,8 @@ msgid "When someone outside your spaces shares a file or folder with you, it app
 msgstr "When someone outside your spaces shares a file or folder with you, it appears here."
 
 #: src/routes/drive.tsx:330
-msgid "When turned on, everyone you invite joins as an admin."
-msgstr "When turned on, everyone you invite joins as an admin."
+#~ msgid "When turned on, everyone you invite joins as an admin."
+#~ msgstr "When turned on, everyone you invite joins as an admin."
 
 #: src/routes/admin.security.tsx:293
 msgid "Who"
@@ -6435,7 +6424,7 @@ msgstr "Without a separate address for published content (PP_ARTIFACT_URL on the
 msgid "Write a comment… (@ to mention)"
 msgstr "Write a comment… (@ to mention)"
 
-#: src/components/people-table.tsx:480
+#: src/components/people-table.tsx:407
 #: src/routes/admin.users.tsx:240
 msgid "You"
 msgstr "You"
@@ -6444,7 +6433,7 @@ msgstr "You"
 msgid "You and whoever created the folder become its managers. Everyone else keeps only the access they were given through Share."
 msgstr "You and whoever created the folder become its managers. Everyone else keeps only the access they were given through Share."
 
-#: src/routes/drive.tsx:171
+#: src/routes/drive.tsx:140
 msgid "You are not in any space yet"
 msgstr "You are not in any space yet"
 
