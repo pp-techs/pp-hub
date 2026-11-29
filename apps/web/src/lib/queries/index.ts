@@ -7,7 +7,7 @@ export { keys } from "./keys";
 export { useMe, requireAuth, fetchMe, signOut } from "./auth";
 
 // Spaces
-export { useSpaces, useSpace, fetchSpaces, refetchSpaces, useCreateSpace } from "./spaces";
+export { useSpaces, useSpace, fetchSpaces, refetchSpaces } from "./spaces";
 
 // Groups and folder grants
 export {
@@ -100,8 +100,6 @@ export {
   useDeleteSpace,
   useUploadSpaceAvatar,
   useClearSpaceAvatar,
-  useLinkPreview,
-  useLinkSpace,
   adminStatsOptions,
   useAdminStats,
   useUpdateAdminUser,
@@ -158,9 +156,6 @@ export {
   useSecurityEvents,
   SECURITY_PAGE_SIZE,
   useSpaceMembers,
-  useAddSpaceMember,
-  useSetMemberAdmin,
-  useRemoveSpaceMember,
   useSpaceDepartures,
   useCompleteDeparture,
 } from "./users";

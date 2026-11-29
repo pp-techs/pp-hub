@@ -18,7 +18,7 @@ type departureDTO struct {
 	DisplayName string `json:"display_name"`
 	AvatarURL   string `json:"avatar_url"`
 	DetectedAt  string `json:"detected_at"`
-	// Source is how pp-hub found out: signin, webhook, reconcile or admin.
+	// Source is how pp-hub found out (orgsync.SourceSignin, the only one today).
 	// It is on the wire because "removed by an admin here" and "vanished
 	// from the directory" read very differently to the person confirming.
 	Source string `json:"source"`
@@ -70,8 +70,9 @@ func (s *Server) handleListDepartures(w http.ResponseWriter, r *http.Request) {
 //
 // Grants go, nested ownership climbs to the surrounding folder's creator, and
 // top-level subtrees the departed member owned move into the space's Archive.
-// None of it is reversible, which is exactly why no webhook may trigger it
-// and why the route is a POST an administrator has to make on purpose.
+// None of it is reversible, which is exactly why no sign-in or refresh may
+// trigger it and why the route is a POST an administrator has to make on
+// purpose.
 func (s *Server) handleCompleteDeparture(w http.ResponseWriter, r *http.Request) {
 	u := caller(r)
 	spaceID, err := uuidParam(r, "spaceID")

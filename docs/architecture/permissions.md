@@ -41,7 +41,7 @@ grants, ownership, quota, the Archive and the departure teardown. Admin is the
 one crossing point: the organization role `admin` maps onto membership of the
 automatic `Admin` group, and nothing else about the permission system reaches
 upstream. See [Organization Sync](#organization-sync) and
-[logto-org-sync.md](logto-org-sync.md).
+[organization-provisioning.md](organization-provisioning.md).
 
 A consequence worth stating in the model rather than the details: **a space is
 allowed to have no admin at all.** Membership can be edited in the Logto
@@ -1105,7 +1105,7 @@ pp-hub decides membership.
   every surface.
 
 The full design, including the failure modes and the reasoning behind each
-choice, is [logto-org-sync.md](logto-org-sync.md).
+choice, is [organization-provisioning.md](organization-provisioning.md).
 
 ## Group Membership Invariants
 

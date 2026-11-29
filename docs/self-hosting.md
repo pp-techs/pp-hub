@@ -1,7 +1,7 @@
 # Self-hosting pp-hub
 
 This guide takes a server with Docker to a working pp-hub: people sign in,
-spaces exist, invitations arrive by email. It takes about 30 minutes, most of
+spaces exist, people sign up by email. It takes about 30 minutes, most of
 it waiting for DNS and the first image pull.
 
 Two scripts do the fiddly parts:
@@ -9,7 +9,7 @@ Two scripts do the fiddly parts:
 | Script                           | What it does                                                                                             |
 | -------------------------------- | -------------------------------------------------------------------------------------------------------- |
 | `deploy/pp-generate.sh`          | Writes both compose stacks and their environments with fresh secrets, plus an HTTPS reverse-proxy config |
-| `deploy/logto/pp-logto-setup.sh` | Configures Logto for pp-hub — apps, roles, email, sign-up, webhook — and fills in pp-hub's settings      |
+| `deploy/logto/pp-logto-setup.sh` | Configures Logto for pp-hub — apps, roles, email, sign-up, MCP — and fills in pp-hub's settings          |
 
 Want the reasons behind each setting? [deployment.md](deployment.md) is the
 reference; this page is the path.
@@ -22,7 +22,7 @@ flowchart LR
   U -->|office.example.com| O[Document editor]
   U -->|auth.example.com| L[Logto sign-in]
   A[Admin] -->|auth-admin.example.com| LC[Logto console]
-  W <-->|accounts, organizations,<br/>invitations, webhook| L
+  W <-->|accounts, organizations| L
 ```
 
 Two Docker Compose stacks:
@@ -51,7 +51,7 @@ two compose files paste in as they are.
   | `auth-admin.example.com` | Logto admin console | `logto` → 3002    |
 
 - **An SMTP account** (your mail provider, SendGrid, Mailgun, SES…). Logto
-  sends sign-up codes and invitations through it; without it nobody new can
+  sends sign-up and sign-in codes through it; without it nobody new can
   join.
 - This repository, with `sh`, `openssl`, `curl` and `jq` wherever you run the
   scripts — the server or your own machine.
@@ -131,16 +131,14 @@ It creates, or brings back in line if they already exist:
   manage organizations, members and accounts;
 - the organization roles **admin** and **member**;
 - an **SMTP** email connector with pp-hub's emails: sign-up, sign-in and
-  password-reset codes, and the invitation email with its sign-in link;
-- **email sign-up with verification** — invited people create their own
-  account with the address they were invited on;
-- a **webhook** to `https://drive.example.com/hooks/logto`, so changes made in
-  Logto reach pp-hub within seconds;
+  password-reset codes;
+- **email sign-up with verification** — people create their own account with
+  an address they can prove;
 - a **pp-hub MCP** API resource for `https://drive.example.com/mcp/`, and
   **client ID metadata documents** switched on, so AI agents can sign in
   (see the optional step after first sign-in).
 
-and writes the resulting IDs, secrets and webhook key into `pphub.env`. It is
+and writes the resulting IDs and secrets into `pphub.env`. It is
 safe to run again — after changing the SMTP password, say. You can delete the
 `bootstrap` application afterwards.
 
@@ -168,11 +166,10 @@ its log, so a typo shows up here rather than later.
 
 1. Open `https://drive.example.com` → **Create account** with the
    `PP_ADMIN_EMAIL` address, and enter the code that arrives by email.
-2. You are the instance administrator. **Create a space** from the space
-   switcher — this also creates its organization in Logto.
-3. Open the space's **Settings → Members → Invite people** and add an email
-   address. Someone without an account gets an invitation email; they create
-   their account with that address and land in the space.
+2. You are the instance administrator. Create an organization in the Logto
+   console and add yourself to it; its space appears in pp-hub when you sign in.
+3. Add people to that organization in the Logto console. Each one sees the space
+   after their first sign-in.
 
 Access to files comes from groups, not from membership: add people to a group
 and share folders with it (**Settings → Groups**, then **Share** on a folder).
@@ -239,11 +236,9 @@ become `http://server:8081`.
 `up -d`; its schema is migrated on start. Re-run `pp-logto-setup.sh`
 afterwards to confirm the configuration still applies.
 
-**People and companies are managed in two places, deliberately.** Invite,
-remove, promote and suspend from pp-hub and the change goes to Logto first.
-Do the same in the Logto console and pp-hub follows within seconds (webhook)
-or at the latest within an hour (sweep). A space created before it was linked
-to Logto shows **Link to Logto** on its People pane.
+**People and companies are managed in Logto.** Membership, roles and suspension
+change in the Logto console, not in pp-hub. pp-hub reads them at a person's next
+sign-in or space listing, so a change takes effect then.
 
 **Backups.** `deploy/backup/pp-backup.sh` covers pp-hub (see
 [deployment.md](deployment.md#operational-notes)). Logto's database is
@@ -252,18 +247,18 @@ service, on the same schedule.
 
 ## When something is off
 
-| Symptom                                                           | Likely cause                                                                                                                                                                                                    |
-| ----------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| pp-hub server restarts, log says `PP_LOGTO_… are required`        | `pphub.env` was used before the setup script filled it in                                                                                                                                                       |
-| Sign-in bounces back to `/login?error=…`                          | `PP_EXTERNAL_URL` does not match the domain in the browser, or the Logto redirect URI does — re-run the setup script with the right `PP_EXTERNAL_URL`                                                           |
-| Every save answers 403 `cross-origin request refused`             | Same: `PP_EXTERNAL_URL` must be exactly the address people type, `https://` included                                                                                                                            |
-| Invite answers 502 `connector.invalid_config` or no email arrives | SMTP settings; re-run the setup script with corrected `SMTP_*`, then send a test from the Logto console (**Connectors → SMTP**)                                                                                 |
-| Changes in the Logto console take up to an hour to show           | The webhook is not delivered. Logto refuses private or special-use addresses, so `drive.example.com` must resolve to a public IP from the Logto container. Delivery logs: Logto console → **Webhooks → pp-hub** |
-| Image pull fails with `denied`                                    | `PP_IMAGE_TAG` names a tag that was never published, or you pull from a private mirror without `docker login ghcr.io`                                                                                           |
-| Uploads fail on a proxy other than Caddy                          | Its request-body limit is below 64 MiB, the largest upload chunk; see [deployment.md](deployment.md#a-reverse-proxy-on-the-same-host)                                                                           |
-| Claude or ChatGPT says it couldn't reach the MCP server           | **Agent access** is off in Admin → Settings (both `/mcp/` and `/.well-known/oauth-protected-resource` then answer 404), or the proxy in front does not pass those two paths to pp-hub                           |
-| Connecting an agent fails at the Logto sign-in                    | CIMD is not enabled — re-run the setup script and read its warnings (a 422 means one of the `SSRF_*` variables is set on Logto) — or Logto is not reachable from the internet, or cannot fetch outbound HTTPS   |
-| The agent gets 403 `sign in to pp-hub once…`                      | That person has a Logto account but has never signed in to pp-hub; one sign-in in the browser creates their account                                                                                             |
+| Symptom                                                  | Likely cause                                                                                                                                                                                                  |
+| -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pp-hub server restarts, log says `PP_IDP_… are required` | `pphub.env` was used before the setup script filled it in                                                                                                                                                     |
+| Sign-in bounces back to `/login?error=…`                 | `PP_EXTERNAL_URL` does not match the domain in the browser, or the Logto redirect URI does — re-run the setup script with the right `PP_EXTERNAL_URL`                                                         |
+| Every save answers 403 `cross-origin request refused`    | Same: `PP_EXTERNAL_URL` must be exactly the address people type, `https://` included                                                                                                                          |
+| No sign-up or sign-in code email arrives                 | SMTP settings; re-run the setup script with corrected `SMTP_*`, then send a test from the Logto console (**Connectors → SMTP**)                                                                               |
+| A Logto console change has not reached pp-hub            | pp-hub reads the console at sign-in and on space listing, not on a timer. Have the person sign in again or reload their spaces                                                                                |
+| Image pull fails with `denied`                           | `PP_IMAGE_TAG` names a tag that was never published, or you pull from a private mirror without `docker login ghcr.io`                                                                                         |
+| Uploads fail on a proxy other than Caddy                 | Its request-body limit is below 64 MiB, the largest upload chunk; see [deployment.md](deployment.md#a-reverse-proxy-on-the-same-host)                                                                         |
+| Claude or ChatGPT says it couldn't reach the MCP server  | **Agent access** is off in Admin → Settings (both `/mcp/` and `/.well-known/oauth-protected-resource` then answer 404), or the proxy in front does not pass those two paths to pp-hub                         |
+| Connecting an agent fails at the Logto sign-in           | CIMD is not enabled — re-run the setup script and read its warnings (a 422 means one of the `SSRF_*` variables is set on Logto) — or Logto is not reachable from the internet, or cannot fetch outbound HTTPS |
+| The agent gets 403 `sign in to pp-hub once…`             | That person has a Logto account but has never signed in to pp-hub; one sign-in in the browser creates their account                                                                                           |
 
 ## Using Logto Cloud instead
 
@@ -271,6 +266,6 @@ Skip step 2. Create a tenant at [cloud.logto.io](https://cloud.logto.io),
 create the `bootstrap` machine-to-machine app there the same way, then run
 step 3 with `LOGTO_ENDPOINT=https://<tenant-id>.logto.app` and
 `LOGTO_API_RESOURCE=https://<tenant-id>.logto.app/api`. The setup script
-writes the tenant's address into `PP_OIDC_ISSUER` and `PP_LOGTO_ENDPOINT`;
+writes the tenant's address into `PP_OIDC_ISSUER` and `PP_IDP_ENDPOINT`;
 start only the pp-hub stack, and drop the two Logto domains from the
 `Caddyfile`.

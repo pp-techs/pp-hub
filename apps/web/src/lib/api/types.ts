@@ -69,13 +69,6 @@ export interface UserProfile {
    */
   gender: string;
   is_admin: boolean;
-  /**
-   * Whether "new space" is an action this account has at all. False for an
-   * ordinary member once the identity provider's organizations own
-   * membership: a space is a company, and companies are created there, not
-   * here. Hide the control rather than letting it answer 403.
-   */
-  can_create_spaces: boolean;
   created_at: string;
   last_seen?: string;
   preferences: UserPreferences;
@@ -158,28 +151,11 @@ export interface Space {
   allow_public_links: boolean;
 }
 
-/** A space member as the link preview names them. */
-export interface SpaceMemberRef {
-  user_id: string;
-  email: string;
-  name: string;
-}
-
-/**
- * What linking an unlinked space to a new Logto organization does to its
- * members: `pushable` join the organization with their current role,
- * `stranded` have no account in the Logto tenant and become departures.
- */
-export interface LinkPreview {
-  pushable: SpaceMemberRef[];
-  stranded: SpaceMemberRef[];
-}
-
 /**
  * Where pp-hub learned that somebody had left the organization. Mirrors
  * `space_departures.source`.
  */
-export type DepartureSource = "signin" | "webhook" | "reconcile" | "admin";
+export type DepartureSource = "signin";
 
 /**
  * Somebody removed from the space's organization whose content has not been
@@ -202,20 +178,6 @@ export interface SpaceDeparture {
   source: DepartureSource;
   /** Live files they created in this space, still waiting to be handed over. */
   files_owned: number;
-}
-
-/**
- * The answer to adding a member by email. `added` means the address already
- * had an account upstream and is a member now; `invited` means the identity
- * provider emailed them an organization invitation, accepted for them the
- * first time they sign in with that address.
- */
-export interface AddMemberResult {
-  status: "added" | "invited";
-  /** Set on `added`. */
-  user_id?: string;
-  /** Set on `invited`. */
-  email?: string;
 }
 
 export interface AdminStats {

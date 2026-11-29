@@ -141,7 +141,7 @@ pp-hub/
 │           ├── auth/               # ✅ OIDC (PKCE + nonce) + DB-backed sessions (go-oidc)
 │           ├── gc/                 # ✅ blob reclaim + trash retention sweeps
 │           ├── config/             # ✅ env config; DeriveKey issues purpose-bound subkeys
-│           ├── httpapi/            # ✅ chi routes (/healthz, /auth/*, /api/v1/*, /wopi/*, /s/*, /p/*, /hooks/logto; web.go serves the SPA when PP_WEB_DIR is set; WopiRouter on its own :8081 listener; the artifact router by /a prefix or, with PP_ARTIFACT_URL, by Host)
+│           ├── httpapi/            # ✅ chi routes (/healthz, /auth/*, /api/v1/*, /wopi/*, /s/*, /p/*; web.go serves the SPA when PP_WEB_DIR is set; WopiRouter on its own :8081 listener; the artifact router by /a prefix or, with PP_ARTIFACT_URL, by Host)
 │           │   ├── server.go       # the router, and the middleware that makes it safe by group
 │           │   ├── csrf.go         # sameOrigin: every mutation, before authentication; socketOrigin: the collab upgrade
 │           │   ├── collab.go       # GET /nodes/{id}/collab, the /collab/{room} socket, /nodes/{id}/attachments/{hash}
@@ -159,7 +159,6 @@ pp-hub/
 │           │   ├── security_events.go # GET /admin/security-events (+ filters) and its CSV /export
 │           │   ├── users.go        # user profile CRUD
 │           │   ├── groups.go       # groups API + the folder-grant endpoints
-│           │   ├── webhooks.go     # POST /hooks/logto — HMAC over the raw body, then enqueue an org or user reconcile
 │           │   ├── mcp.go          # M41: /mcp/ (bearer-only, mcpBearer) + /.well-known/oauth-protected-resource
 │           │   ├── agent.go        # M41: agentAPI — tool calls dispatched in process through apiRoutes (innerRequest, shared with /dav)
 │           │   ├── agent_text.go   # M41: GET/PUT /nodes/{id}/text and GET /nodes/{id}/file, mounted only on the agent router

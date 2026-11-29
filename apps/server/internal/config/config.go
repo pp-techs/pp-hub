@@ -49,9 +49,8 @@ type Config struct {
 	OIDCClientSecret string
 	// OIDCPhoneScope asks the IdP for the `phone` scope, so the phone_number
 	// claim reaches the profile. Opt-in because a provider may refuse a scope
-	// it has not been told this client may have — Logto does, for a
-	// third-party application whose Permissions omit it — and a refused scope
-	// fails every sign-in rather than just leaving the phone blank.
+	// it has not been told this client may have, and a refused scope fails
+	// every sign-in rather than just leaving the phone blank.
 	OIDCPhoneScope bool
 	ExternalURL    string // public base URL of this server
 	// SecretKey is the master secret. Nothing signs with it directly — every
@@ -122,11 +121,13 @@ type Config struct {
 	// unset every request appears to come from the proxy, so one caller can
 	// spend the whole instance's budget.
 	TrustedProxies []string
-	// Logto is the identity provider and the source of truth for who belongs
-	// to which company. cmd/server refuses to start without it
-	// (LogtoSettings.Validate); the worker never talks to Logto and does not
-	// need it.
-	Logto LogtoSettings
+	// OrgClaims says where the ID token carries organization membership.
+	OrgClaims OrgClaimSettings
+	// Identity is the optional directory connection (see IdentitySettings):
+	// read between sign-ins to keep membership and suspension current. All
+	// unset runs claim-only; cmd/server refuses a half-set one
+	// (IdentitySettings.Validate); the worker never talks to it.
+	Identity IdentitySettings
 	// SMTP configures the outgoing mail relay. Environment variables are the
 	// fallback; an admin override in /admin/settings replaces them.
 	SMTP mail.Settings
@@ -166,7 +167,23 @@ func Load() (*Config, error) {
 	if err != nil {
 		return nil, err
 	}
-	logtoResource := env("PP_LOGTO_API_RESOURCE", "https://default.logto.app/api")
+	// The console serves its API at "<PUBLIC_URL>/api/", so that is the
+	// audience unless the operator says otherwise.
+	idpEndpoint := strings.TrimRight(strings.TrimSpace(os.Getenv("PP_IDP_ENDPOINT")), "/")
+	idpResource := env("PP_IDP_API_RESOURCE", "") // see IdentitySettings.APIResource
+	if idpResource == "" && idpEndpoint != "" {
+		idpResource = idpEndpoint + "/api/"
+	}
+	orgClaims := OrgClaimSettings{
+		Scopes:    []string{"urn:logto:scope:organizations", "urn:logto:scope:organization_roles"},
+		Orgs:      env("PP_OIDC_ORGS_CLAIM", "organizations"),
+		Roles:     env("PP_OIDC_ROLES_CLAIM", "organization_roles"),
+		Names:     env("PP_OIDC_ORG_NAMES_CLAIM", "organization_names"),
+		AdminRole: env("PP_OIDC_ADMIN_ROLE", "admin"),
+	}
+	if v, set := os.LookupEnv("PP_OIDC_ORG_SCOPES"); set {
+		orgClaims.Scopes = strings.Fields(v)
+	}
 	c := &Config{
 		Addr:             env("PP_ADDR", ":8080"),
 		WopiAddr:         env("PP_WOPI_ADDR", ":8081"),
@@ -204,13 +221,12 @@ func Load() (*Config, error) {
 		MetricsAddr:            env("PP_METRICS_ADDR", ":9091"),
 		BootstrapAdminEmail:    strings.ToLower(strings.TrimSpace(os.Getenv("PP_BOOTSTRAP_ADMIN_EMAIL"))),
 		AuditRetention:         time.Duration(daysEnv("PP_AUDIT_RETENTION_DAYS", 365)) * 24 * time.Hour,
-		Logto: LogtoSettings{
-			Endpoint:     strings.TrimRight(strings.TrimSpace(os.Getenv("PP_LOGTO_ENDPOINT")), "/"),
-			ClientID:     strings.TrimSpace(os.Getenv("PP_LOGTO_M2M_CLIENT_ID")),
-			ClientSecret: os.Getenv("PP_LOGTO_M2M_CLIENT_SECRET"),
-			APIResource:  logtoResource,
-			WebhookKey:   os.Getenv("PP_LOGTO_WEBHOOK_KEY"),
-			AdminRole:    env("PP_LOGTO_ORG_ROLE_ADMIN", "admin"),
+		OrgClaims:              orgClaims,
+		Identity: IdentitySettings{
+			Endpoint:     idpEndpoint,
+			ClientID:     strings.TrimSpace(os.Getenv("PP_IDP_M2M_CLIENT_ID")),
+			ClientSecret: os.Getenv("PP_IDP_M2M_CLIENT_SECRET"),
+			APIResource:  idpResource,
 		},
 		SMTP: mail.Settings{
 			Host:     strings.TrimSpace(os.Getenv("PP_SMTP_HOST")),
@@ -329,56 +345,75 @@ func (c *Config) validateBlobBackend() error {
 	}
 }
 
-// LogtoSettings is everything needed to read and write the Logto tenant:
-// accounts, organizations, membership and invitations.
-type LogtoSettings struct {
-	// Endpoint is Logto's base URL — *not* the OIDC issuer, which carries a
-	// /oidc suffix. The Management API and the token endpoint both hang off
-	// this.
+// IdentitySettings is the optional directory connection: a read-only API on
+// the identity provider that keeps membership and suspension current between
+// sign-ins. Endpoint is the provider's base URL (for pp-cloud-console its
+// PUBLIC_URL), APIResource is "<PUBLIC_URL>/api/", and ClientID/ClientSecret
+// are a `machine` application there holding the organizations:read and
+// users:read scopes (read-only: pp-hub never writes membership, roles or
+// suspensions back — see docs/architecture/organization-provisioning.md).
+//
+// All unset is valid and means claim-only mode: the organization claims in
+// the ID token at sign-in are all pp-hub knows, so a change at the provider
+// reaches pp-hub at that person's next sign-in.
+type IdentitySettings struct {
+	// Endpoint is the provider's base URL. The OAuth token endpoint and every
+	// API call hang off this.
 	Endpoint string
-	// ClientID / ClientSecret are a machine-to-machine application holding
-	// the Logto Management API's `all` permission.
+	// ClientID / ClientSecret are a `machine` application at the provider
+	// holding organizations:read and users:read.
 	ClientID     string
 	ClientSecret string
-	// APIResource is the audience the M2M token is minted for. It differs
-	// between Cloud (https://<tenant-id>.logto.app/api) and the open-source
-	// build (https://default.logto.app/api), and a wrong value produces a
-	// token Logto accepts and then refuses to authorize — so it is
-	// configuration, not a constant.
+	// APIResource is the audience the M2M token is minted for:
+	// "<PUBLIC_URL>/api/".
 	APIResource string
-	// WebhookKey signs the delivery bodies. Empty disables the endpoint
-	// outright rather than accepting unsigned ones: an unauthenticated route
-	// that mutates membership is worse than no route.
-	WebhookKey string
-	// AdminRole is the organization role that maps onto the space's Admin
-	// group. Configurable because the role name lives in the operator's
-	// organization template, not here.
-	AdminRole string
 }
 
-// Validate refuses to start the server without a usable Logto tenant.
-//
-// Logto is the only identity provider pp-hub supports, and the Management
-// API is how every membership, suspension and invitation is written and how
-// anybody who is not signing in is kept current. There is no degraded mode
-// to fall back to, so a missing piece is a startup error rather than a
-// surprise at the first change an admin attempts.
-func (l LogtoSettings) Validate() error {
+// Enabled reports whether any part of the directory connection is set. Half
+// a connection is not claim-only mode, it is a mistake, which Validate names.
+func (l IdentitySettings) Enabled() bool {
+	return l.Endpoint != "" || l.ClientID != "" || l.ClientSecret != ""
+}
+
+// Validate refuses a half-configured directory. Fully unset is claim-only
+// mode and passes.
+func (l IdentitySettings) Validate() error {
+	if !l.Enabled() {
+		return nil
+	}
 	if l.Endpoint == "" {
-		return fmt.Errorf("PP_LOGTO_ENDPOINT is required: Logto is the identity provider and the source of membership")
+		return fmt.Errorf("PP_IDP_ENDPOINT is required when PP_IDP_M2M_CLIENT_ID or PP_IDP_M2M_CLIENT_SECRET is set; " +
+			"unset all three to run claim-only")
 	}
 	if !strings.HasPrefix(l.Endpoint, "http://") && !strings.HasPrefix(l.Endpoint, "https://") {
-		return fmt.Errorf("PP_LOGTO_ENDPOINT must be an absolute URL, got %q", l.Endpoint)
+		return fmt.Errorf("PP_IDP_ENDPOINT must be an absolute URL, got %q", l.Endpoint)
 	}
 	if l.ClientID == "" || l.ClientSecret == "" {
-		return fmt.Errorf("PP_LOGTO_M2M_CLIENT_ID and PP_LOGTO_M2M_CLIENT_SECRET are required: " +
-			"a machine-to-machine application with the Management API `all` permission")
-	}
-	if l.WebhookKey == "" {
-		slog.Warn("PP_LOGTO_WEBHOOK_KEY unset: /hooks/logto refuses every delivery",
-			"effect", "changes made in Logto are only picked up at the next sign-in or hourly sweep")
+		return fmt.Errorf("PP_IDP_M2M_CLIENT_ID and PP_IDP_M2M_CLIENT_SECRET are required with PP_IDP_ENDPOINT: " +
+			"a machine-to-machine application with organizations:read and users:read; unset all three to run claim-only")
 	}
 	return nil
+}
+
+// OrgClaimSettings says where pp-hub finds organization membership in the ID
+// token, so any OIDC provider that can emit these claims works. The defaults
+// are the Logto / pp-cloud-console names.
+type OrgClaimSettings struct {
+	// Scopes are requested with the sign-in. A provider that refuses a scope
+	// it does not know fails every sign-in, so a provider that needs none
+	// sets PP_OIDC_ORG_SCOPES to the empty string.
+	Scopes []string
+	// Orgs names a claim holding the organization ids (an array of strings).
+	Orgs string
+	// Roles names a claim holding "<organizationId>:<roleName>" entries.
+	// Optional in effect: without it everybody is a plain member.
+	Roles string
+	// Names names a claim holding an object of organization id to display
+	// name. Optional: a new space is named after the organization id.
+	Names string
+	// AdminRole is the role name that makes a member the administrator of
+	// the space mirroring their organization.
+	AdminRole string
 }
 
 // daysEnv reads a day count. Unlike bytesEnv this falls back rather than

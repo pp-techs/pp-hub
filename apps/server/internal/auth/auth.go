@@ -96,8 +96,8 @@ type Service struct {
 	// deployment that is meant to be https is exactly the case the flag has to
 	// survive.
 	secure bool
-	// orgs accepts invitations and applies the organization claims to local
-	// membership. Set by SetReconciler before the server starts serving.
+	// orgs applies the organization claims to local membership. Set by
+	// SetReconciler before the server starts serving.
 	orgs Reconciler
 	// onSignIn provisions personal spaces and adopts pending shares. Nil in
 	// tests that do not exercise them.
@@ -108,14 +108,13 @@ type Service struct {
 }
 
 // scopes are what the authorization request asks for: the three every
-// provider serves, Logto's two organization scopes — which put
-// `organizations` and `organization_roles` in the ID token — and `phone`
+// provider serves, whatever organization scopes the deployment configured
+// (Logto's two by default, none for a provider that needs none) and `phone`
 // (OIDC Core §5.4) only when PP_OIDC_PHONE_SCOPE=1, because Logto refuses it
 // for a third-party application until its Permissions include it, and a
 // refused scope fails the whole sign-in.
 func scopes(cfg *config.Config) []string {
-	s := []string{oidc.ScopeOpenID, "profile", "email",
-		"urn:logto:scope:organizations", "urn:logto:scope:organization_roles"}
+	s := append([]string{oidc.ScopeOpenID, "profile", "email"}, cfg.OrgClaims.Scopes...)
 	if cfg.OIDCPhoneScope {
 		s = append(s, "phone")
 	}
@@ -123,11 +122,9 @@ func scopes(cfg *config.Config) []string {
 }
 
 // Reconciler applies the organization claims in an ID token to local
-// membership, after accepting whatever invitations are waiting for the
-// person signing in. Implemented by orgsync.Service; an interface here only
-// so the dependency is stated where it is used.
+// membership. Implemented by orgsync.Service; an interface here only so the
+// dependency is stated where it is used.
 type Reconciler interface {
-	AcceptInvitations(ctx context.Context, user store.User, email string) (orgsync.Claims, error)
 	ReconcileUser(ctx context.Context, user store.User, claims orgsync.Claims) error
 }
 
@@ -377,35 +374,17 @@ func (s *Service) SetSignInHook(h SignInHook) { s.onSignIn = h }
 // already in because a *different* space could not be updated, and the
 // hourly sweep will converge it anyway.
 func (s *Service) reconcileOrgs(r *http.Request, user store.User, claims idClaims) {
-	orgClaims := orgsync.Claims{
-		Organizations:     claims.Organizations,
-		OrganizationRoles: claims.OrganizationRoles,
-	}
-	var accepted orgsync.Claims
-	// Only a verified address may redeem an invitation made out to it.
-	if bool(claims.EmailVerified) {
-		var err error
-		accepted, err = s.orgs.AcceptInvitations(r.Context(), user, claims.Email)
-		if err != nil {
-			slog.ErrorContext(r.Context(), "organization invitations at sign-in", "user", user.Email, "err", err)
-		}
-		// The ID token predates the acceptance; without the merge the new
-		// membership would read as a departure.
-		orgClaims = orgClaims.With(accepted)
-	}
-	// An absent `organizations` claim is not the same as an empty one. Empty
-	// is Logto saying "no organizations", and leaving every linked space is
-	// the right reading of it. Absent means the sign-in application was not
-	// granted the organization scopes — a deployment mistake — and reading
-	// that as "left everything" would evict every member at their next
-	// sign-in.
-	if claims.Organizations == nil && len(accepted.Organizations) == 0 {
-		slog.WarnContext(r.Context(), "ID token carries no organizations claim; membership left to the sweep",
+	// An absent organizations claim is not the same as an empty one; see
+	// parseOrgClaims. Absent is a deployment mistake, and reading it as
+	// "left everything" would evict every member at their next sign-in.
+	if claims.Orgs == nil {
+		slog.WarnContext(r.Context(), "ID token carries no organizations claim; membership left to the next refresh",
 			"user", user.Email,
-			"advice", "grant urn:logto:scope:organizations and urn:logto:scope:organization_roles to the sign-in application")
+			"advice", "make the identity provider put the claim named by PP_OIDC_ORGS_CLAIM in the ID token, "+
+				"or request the scopes it needs with PP_OIDC_ORG_SCOPES")
 		return
 	}
-	if err := s.orgs.ReconcileUser(r.Context(), user, orgClaims); err != nil {
+	if err := s.orgs.ReconcileUser(r.Context(), user, *claims.Orgs); err != nil {
 		slog.ErrorContext(r.Context(), "organization reconcile at sign-in", "user", user.Email, "err", err)
 	}
 }
@@ -495,12 +474,18 @@ func (s *Service) failLogin(w http.ResponseWriter, r *http.Request, code, msg st
 }
 
 // claims reads the profile fields, falling back to the userinfo endpoint for
-// providers that keep them out of the ID token.
+// providers that keep them out of the ID token. The organization claims are
+// read under the configured names.
 func (s *Service) claims(ctx context.Context, idToken *oidc.IDToken, token *oauth2.Token) (idClaims, error) {
 	var claims idClaims
 	if err := idToken.Claims(&claims); err != nil {
 		return claims, err
 	}
+	var raw map[string]json.RawMessage
+	if err := idToken.Claims(&raw); err != nil {
+		return claims, err
+	}
+	claims.Orgs = parseOrgClaims(raw, s.cfg.OrgClaims)
 	if claims.Email != "" {
 		return claims, nil
 	}
@@ -511,6 +496,12 @@ func (s *Service) claims(ctx context.Context, idToken *oidc.IDToken, token *oaut
 	}
 	if err := info.Claims(&claims); err != nil {
 		slog.WarnContext(ctx, "userinfo claims", "err", err)
+	}
+	if claims.Orgs == nil {
+		var infoRaw map[string]json.RawMessage
+		if err := info.Claims(&infoRaw); err == nil {
+			claims.Orgs = parseOrgClaims(infoRaw, s.cfg.OrgClaims)
+		}
 	}
 	return claims, nil
 }
@@ -525,11 +516,10 @@ type idClaims struct {
 	Picture     string `json:"picture"`
 	PhoneNumber string `json:"phone_number"`
 	Gender      string `json:"gender"`
-	// Organization claims, present only when the two urn:logto:scope:*
-	// scopes were granted. Absent decodes to nil and empty to a non-nil
-	// empty slice; reconcileOrgs tells the two apart.
-	Organizations     []string `json:"organizations"`
-	OrganizationRoles []string `json:"organization_roles"`
+	// Orgs is the organization claims under the configured names, nil when
+	// the organizations claim is absent; see parseOrgClaims. Not a JSON
+	// field: the names are configuration, so claims() fills it.
+	Orgs *orgsync.Claims `json:"-"`
 }
 
 // boolish is a bool that also accepts "true"/"false".

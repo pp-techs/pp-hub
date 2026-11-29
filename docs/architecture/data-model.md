@@ -17,7 +17,7 @@ whose only call sites pass the literal `"default"`
 request-scoped tenant, no `PP_TENANT*` variable and no row-level security.
 Multi-tenancy is a project nobody has started; a space is the unit the product
 actually models, and an organization links to that — see
-[logto-org-sync.md](logto-org-sync.md).
+[organization-provisioning.md](organization-provisioning.md).
 
 ## Users Table
 
@@ -322,11 +322,11 @@ space_members(space_id, user_id, created_at)
   -- by the orgsync reconciler. It stays a table rather than a call upstream
   -- because ten SQL sites join it to scope a query and thirteen Go guards
   -- read it; per-request consultation of an external service would rewrite
-  -- every one of them. See logto-org-sync.md.
+  -- every one of them. See organization-provisioning.md.
 
 space_departures(space_id, user_id,             -- both ON DELETE CASCADE
                  detected_at,                   -- when a sync path first missed them
-                 source,                        -- signin | webhook | reconcile | admin
+                 source,                        -- signin (the only source written today)
                  resolved_at, resolved_by)      -- who confirmed the teardown, and when
   PRIMARY KEY (space_id, user_id)
   INDEX (space_id) WHERE resolved_at IS NULL    -- space_departures_pending

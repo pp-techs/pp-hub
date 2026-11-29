@@ -63,7 +63,7 @@ func run() error {
 	}
 	defer closeDeps()
 	cfg, queries, blobs := deps.Cfg, deps.Queries, deps.Blobs
-	if err := cfg.Logto.Validate(); err != nil {
+	if err := cfg.Identity.Validate(); err != nil {
 		return err
 	}
 
@@ -278,16 +278,22 @@ func run() error {
 			}
 		}
 	}()
-	// Membership is a projection of Logto organizations. The sign-in path
-	// needs this before the first callback lands, and the worker drains the
-	// reconcile jobs the webhook enqueues.
-	orgSvc := orgsync.NewService(queries, spacesSvc, usersSvc,
-		orgsync.NewClient(cfg.Logto), cfg.OIDCIssuerExt, cfg.ExternalURL)
+	// Membership is a projection of the identity provider's organizations,
+	// read from the ID token at sign-in and, when a directory is configured,
+	// from the provider itself when a person lists their spaces. There is no
+	// background sync: the provider is only asked where it is already being
+	// asked something. Without a directory the token is all there is.
+	var directory orgsync.Directory
+	if cfg.Identity.Enabled() {
+		directory = orgsync.NewClient(cfg.Identity)
+	} else {
+		slog.Info("no PP_IDP_ENDPOINT: running claim-only, membership changes reach pp-hub at the next sign-in")
+	}
+	orgSvc := orgsync.NewService(queries, spacesSvc, directory, cfg.OIDCIssuerExt, cfg.OrgClaims.AdminRole)
 	authSvc.SetReconciler(orgSvc)
 	// Personal spaces and invitations to addresses with no account: both
 	// happen at sign-in, once membership is current.
 	authSvc.SetSignInHook(personal.New(queries, spacesSvc, shareSvc, syscfg, auditSvc).OnSignIn)
-	go orgSvc.Run(ctx)
 
 	// The block editor's rooms (M39). Started below, once the listener is
 	// bound: starting clears the locks a previous process's rooms left.
@@ -310,36 +316,35 @@ func run() error {
 		officeEditor = officeedit.NewClient(cfg.OfficeAgentSocket)
 	}
 	api := httpapi.NewServer(httpapi.Deps{
-		Auth:            authSvc,
-		Spaces:          spacesSvc,
-		FS:              fsSvc,
-		Share:           shareSvc,
-		Wopi:            wopiSvc,
-		Preview:         previewWorker,
-		Users:           usersSvc,
-		Store:           queries,
-		Pool:            deps.Pool,
-		Blobs:           blobs,
-		OrgSync:         orgSvc,
-		Uploads:         uploadsSvc,
-		Collab:          collabHub,
-		OfficeEditor:    officeEditor,
-		LogtoWebhookKey: cfg.Logto.WebhookKey,
-		ExternalURL:     cfg.ExternalURL,
-		OnlyOfficeURL:   cfg.OnlyOfficeURL,
-		WopiServerURL:   cfg.WopiServerURL,
-		MaxUploadBytes:  cfg.MaxUploadBytes,
-		TrustedProxies:  cfg.TrustedProxies,
-		SysConfig:       syscfg,
-		Mail:            mailer,
-		Notifier:        notifier,
-		Notifications:   notificationsSvc,
-		Metrics:         metrics.HTTP,
-		Ext:             extHost,
-		Web:             web,
-		Publish:         publishSvc,
-		OfficeDropper:   officeDropper,
-		OfficeSaver:     officeSaver,
+		Auth:           authSvc,
+		Spaces:         spacesSvc,
+		FS:             fsSvc,
+		Share:          shareSvc,
+		Wopi:           wopiSvc,
+		Preview:        previewWorker,
+		Users:          usersSvc,
+		Store:          queries,
+		Pool:           deps.Pool,
+		Blobs:          blobs,
+		OrgSync:        orgSvc,
+		Uploads:        uploadsSvc,
+		Collab:         collabHub,
+		OfficeEditor:   officeEditor,
+		ExternalURL:    cfg.ExternalURL,
+		OnlyOfficeURL:  cfg.OnlyOfficeURL,
+		WopiServerURL:  cfg.WopiServerURL,
+		MaxUploadBytes: cfg.MaxUploadBytes,
+		TrustedProxies: cfg.TrustedProxies,
+		SysConfig:      syscfg,
+		Mail:           mailer,
+		Notifier:       notifier,
+		Notifications:  notificationsSvc,
+		Metrics:        metrics.HTTP,
+		Ext:            extHost,
+		Web:            web,
+		Publish:        publishSvc,
+		OfficeDropper:  officeDropper,
+		OfficeSaver:    officeSaver,
 	})
 	srv := &http.Server{
 		Addr:              cfg.Addr,

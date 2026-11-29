@@ -38,8 +38,10 @@ func (s *Server) handleUpdateSpace(w http.ResponseWriter, r *http.Request) {
 	// A personal space's owner is its admin, but not of everything an
 	// organization's admins decide: the quota is the instance's, a slug and
 	// a default role name nobody, and external sharing is what a personal
-	// space is for. Re-sending a field unchanged is fine — the settings form
-	// PATCHes back what it read.
+	// space is for. An organization-mirroring space's name is the
+	// console's: it is read from there, not written back (see
+	// docs/architecture/organization-provisioning.md). Re-sending a field
+	// unchanged is fine — the settings form PATCHes back what it read.
 	if spaces.IsPersonal(space) &&
 		((body.Slug != nil && strings.TrimSpace(strings.ToLower(*body.Slug)) != space.Slug) ||
 			(body.DefaultAsAdmin != nil && *body.DefaultAsAdmin != space.DefaultAsAdmin) ||
@@ -47,6 +49,11 @@ func (s *Server) handleUpdateSpace(w http.ResponseWriter, r *http.Request) {
 			(body.ExternalSharing != nil && *body.ExternalSharing != space.ExternalSharing)) {
 		writeProblem(w, http.StatusConflict, "Conflict",
 			"a personal space's slug, default role, quota and external sharing are not settings its owner changes")
+		return
+	}
+	if space.IdpOrgID.Valid && body.Name != nil && strings.TrimSpace(*body.Name) != space.Name {
+		writeProblem(w, http.StatusConflict, "Conflict",
+			"this space's name is the organization's; rename it in the console")
 		return
 	}
 	next := store.UpdateSpaceSettingsParams{
@@ -101,14 +108,6 @@ func (s *Server) handleUpdateSpace(w http.ResponseWriter, r *http.Request) {
 	}
 	if body.ExternalSharing != nil {
 		next.ExternalSharing = *body.ExternalSharing
-	}
-	// The name is the organization's: rename it upstream first, or the next
-	// reconcile would put the old one back.
-	if next.Name != space.Name {
-		if err := s.orgs.Rename(r.Context(), space, next.Name); err != nil {
-			s.identityProviderError(w, r, err, "the space name")
-			return
-		}
 	}
 	updated, err := s.store.UpdateSpaceSettings(r.Context(), next)
 	if err != nil {
@@ -190,92 +189,6 @@ func (s *Server) handleDeleteSpace(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
-}
-
-type linkPreviewDTO struct {
-	// Pushable members join the new organization with their current role.
-	Pushable []spaceMemberRefDTO `json:"pushable"`
-	// Stranded members have no account in the Logto tenant; linking turns
-	// each of them into a departure.
-	Stranded []spaceMemberRefDTO `json:"stranded"`
-}
-
-type spaceMemberRefDTO struct {
-	UserID string `json:"user_id"`
-	Email  string `json:"email"`
-	Name   string `json:"name"`
-}
-
-func memberRefs(users []store.User) []spaceMemberRefDTO {
-	out := make([]spaceMemberRefDTO, 0, len(users))
-	for _, u := range users {
-		out = append(out, spaceMemberRefDTO{UserID: uuidString(u.ID), Email: u.Email, Name: u.Name})
-	}
-	return out
-}
-
-// linkTarget resolves the space for the two link routes, which belong to an
-// instance administrator: linking creates a company upstream.
-func (s *Server) linkTarget(w http.ResponseWriter, r *http.Request) (store.Space, bool) {
-	if s.requireAdmin(w, r) == nil {
-		return store.Space{}, false
-	}
-	spaceID, err := uuidParam(r, "spaceID")
-	if err != nil {
-		writeProblem(w, http.StatusBadRequest, "Bad Request", "invalid space id")
-		return store.Space{}, false
-	}
-	space, err := s.spaces.Get(r.Context(), spaceID)
-	if err != nil {
-		s.spaceError(w, r, err)
-		return store.Space{}, false
-	}
-	// The check constraint would refuse the link after Logto had already
-	// created the organization; refuse before anything leaves this server.
-	if s.refusePersonal(w, space) {
-		return store.Space{}, false
-	}
-	return space, true
-}
-
-// handleLinkPreview says what linking an unlinked space would do to its
-// members, before anybody commits to it.
-func (s *Server) handleLinkPreview(w http.ResponseWriter, r *http.Request) {
-	space, ok := s.linkTarget(w, r)
-	if !ok {
-		return
-	}
-	pushable, stranded, err := s.orgs.LinkPreview(r.Context(), space)
-	if err != nil {
-		Error(w, r, err)
-		return
-	}
-	writeJSON(w, http.StatusOK, linkPreviewDTO{Pushable: memberRefs(pushable), Stranded: memberRefs(stranded)})
-}
-
-// handleLinkSpace creates an organization for an unlinked space and queues
-// the push of its members; the space reads as linked once that has run.
-// Members with no Logto account must be acknowledged with confirm_stranded.
-func (s *Server) handleLinkSpace(w http.ResponseWriter, r *http.Request) {
-	space, ok := s.linkTarget(w, r)
-	if !ok {
-		return
-	}
-	var body struct {
-		ConfirmStranded bool `json:"confirm_stranded"`
-	}
-	if r.ContentLength != 0 {
-		if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
-			writeProblem(w, http.StatusBadRequest, "Bad Request", "invalid body")
-			return
-		}
-	}
-	orgID, err := s.orgs.Link(r.Context(), space, body.ConfirmStranded)
-	if err != nil {
-		s.spaceError(w, r, err)
-		return
-	}
-	writeJSON(w, http.StatusAccepted, map[string]string{"status": "linking", "idp_org_id": orgID})
 }
 
 func uuidString(id pgtype.UUID) string {

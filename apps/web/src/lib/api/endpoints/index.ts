@@ -33,7 +33,6 @@ import type {
   Share,
   UsageCategory,
   ShareInfo,
-  LinkPreview,
   NodePerson,
   PathEntry,
   OpenFile,
@@ -58,16 +57,6 @@ export async function getSpaces(): Promise<Space[]> {
   const res = await api.get("api/v1/spaces");
   if (!res.ok) throw new ApiError(res.status, await res.text());
   return res.json() as Promise<Space[]>;
-}
-
-/** Everything but the name is optional and falls back to the space defaults. */
-export async function createSpace(
-  name: string,
-  settings: Omit<SpaceSettings, "name" | "trash_retention_days"> = {},
-): Promise<Space> {
-  const res = await api.post("api/v1/spaces", { json: { name, ...settings } });
-  if (!res.ok) throw new ApiError(res.status, await res.text());
-  return res.json() as Promise<Space>;
 }
 
 export interface SpaceSettings {
@@ -111,26 +100,6 @@ export async function uploadSpaceAvatar(
 /** Removes the picture; the space falls back to its initials everywhere. */
 export async function clearSpaceAvatar(spaceId: string): Promise<void> {
   const res = await api.delete(`api/v1/spaces/${spaceId}/avatar`);
-  if (!res.ok) throw new ApiError(res.status, await res.text());
-}
-
-/** What linking this unlinked space would do to its members. Instance admin only. */
-export async function getLinkPreview(spaceId: string): Promise<LinkPreview> {
-  const res = await api.get(`api/v1/spaces/${spaceId}/link-preview`);
-  if (!res.ok) throw new ApiError(res.status, await res.text());
-  return res.json() as Promise<LinkPreview>;
-}
-
-/**
- * Creates a Logto organization for this space and queues the push of its
- * members; the space reads as linked once that has run. `confirmStranded`
- * acknowledges members with no Logto account, who become departures — the
- * server answers 409 without it when there are any.
- */
-export async function linkSpace(spaceId: string, confirmStranded: boolean): Promise<void> {
-  const res = await api.post(`api/v1/spaces/${spaceId}/link`, {
-    json: { confirm_stranded: confirmStranded },
-  });
   if (!res.ok) throw new ApiError(res.status, await res.text());
 }
 

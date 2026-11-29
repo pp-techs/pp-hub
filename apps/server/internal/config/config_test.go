@@ -86,17 +86,16 @@ func TestDeriveKeyFollowsTheMaster(t *testing.T) {
 	}
 }
 
-// Logto is the only identity provider, so a server without every piece of it
-// must refuse to start. The alternative is discovering it at the first
-// membership change or suspension an admin attempts — the least convenient
-// moment, and the hardest to attribute to a missing variable.
-func TestLogtoRefusesAnIncompleteTenant(t *testing.T) {
-	cases := map[string]LogtoSettings{
-		"unset":                        {},
-		"endpoint only":                {Endpoint: "https://tenant.logto.app"},
-		"endpoint without secret":      {Endpoint: "https://tenant.logto.app", ClientID: "m2m"},
+// A half-set directory connection is a mistake, not claim-only mode. The
+// alternative is discovering it at the first membership refresh or suspension
+// an admin attempts — the least convenient moment, and the hardest to
+// attribute to a missing variable.
+func TestIdentityRefusesAnIncompleteDirectory(t *testing.T) {
+	cases := map[string]IdentitySettings{
+		"endpoint only":                {Endpoint: "https://idp.example"},
+		"endpoint without secret":      {Endpoint: "https://idp.example", ClientID: "m2m"},
 		"credentials without endpoint": {ClientID: "m2m", ClientSecret: "s"},
-		"endpoint is not a URL":        {Endpoint: "tenant.logto.app", ClientID: "m2m", ClientSecret: "s"},
+		"endpoint is not a URL":        {Endpoint: "idp.example", ClientID: "m2m", ClientSecret: "s"},
 	}
 	for name, l := range cases {
 		if err := l.Validate(); err == nil {
@@ -105,18 +104,30 @@ func TestLogtoRefusesAnIncompleteTenant(t *testing.T) {
 	}
 }
 
-// A missing webhook key warns but does not refuse: the hourly sweep and the
-// next sign-in still converge.
-func TestLogtoAcceptsAFullyConfiguredTenantWithoutAWebhookKey(t *testing.T) {
-	l := LogtoSettings{
-		Endpoint:     "https://tenant.logto.app",
-		ClientID:     "m2m",
-		ClientSecret: "secret",
-		APIResource:  "https://tenant.logto.app/api",
-		AdminRole:    "admin",
+// Nothing set is claim-only mode: any OIDC provider that sends the
+// organization claims works with no management credentials at all.
+func TestIdentityUnsetIsClaimOnly(t *testing.T) {
+	l := IdentitySettings{}
+	if l.Enabled() {
+		t.Error("an empty connection reported itself enabled")
 	}
 	if err := l.Validate(); err != nil {
-		t.Fatalf("valid tenant rejected: %v", err)
+		t.Fatalf("claim-only rejected: %v", err)
+	}
+}
+
+func TestIdentityAcceptsAFullyConfiguredDirectory(t *testing.T) {
+	l := IdentitySettings{
+		Endpoint:     "https://idp.example",
+		ClientID:     "m2m",
+		ClientSecret: "secret",
+		APIResource:  "https://idp.example/api/",
+	}
+	if !l.Enabled() {
+		t.Fatal("a full connection did not report itself enabled")
+	}
+	if err := l.Validate(); err != nil {
+		t.Fatalf("valid directory rejected: %v", err)
 	}
 }
 

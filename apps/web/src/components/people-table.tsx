@@ -3,17 +3,7 @@ import { toast } from "sonner";
 import { Plural, Trans, useLingui } from "@lingui/react/macro";
 import { msg, plural } from "@lingui/core/macro";
 import type { MessageDescriptor } from "@lingui/core";
-import {
-  Download,
-  Lock,
-  MoreHorizontal,
-  ShieldCheck,
-  ShieldOff,
-  UserMinus,
-  UserPlus,
-  UserRoundX,
-  Users,
-} from "lucide-react";
+import { Download, Lock, MoreHorizontal, UserPlus, UserRoundX, Users } from "lucide-react";
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Badge } from "@workspace/ui/components/badge";
@@ -21,7 +11,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -53,13 +42,9 @@ import {
   useGroups,
   useMe,
   useRemoveGroupMember,
-  useRemoveSpaceMember,
-  useSetMemberAdmin,
   useSpaceDepartures,
   useSpaceMembers,
 } from "@/lib/queries";
-import { InviteModal } from "@/components/invite-modal";
-import { UnlinkedSpaceAlert } from "@/components/unlinked-space-alert";
 import { ConfirmDialog } from "@/components/confirm-dialog";
 
 // eslint-disable-next-line lingui/no-unlocalized-strings -- sentinel for "no group filter", not copy
@@ -77,9 +62,6 @@ const ALL_GROUPS = "all";
  */
 const DEPARTURE_SOURCE: Record<DepartureSource, MessageDescriptor> = {
   signin: msg`Noticed when they last signed in`,
-  webhook: msg`Reported by the identity provider`,
-  reconcile: msg`Found by the hourly check`,
-  admin: msg`Removed from this space here`,
 };
 
 interface PeopleTableProps {
@@ -118,16 +100,12 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
   const { byUser } = useGroupMemberships(spaceId, groups);
   const { data: me } = useMe();
 
-  const setAdmin = useSetMemberAdmin();
-  const removeMember = useRemoveSpaceMember();
   const completeHandover = useCompleteDeparture(spaceId);
   const addToGroup = useAddGroupMember(spaceId);
   const removeFromGroup = useRemoveGroupMember(spaceId);
 
   const [query, setQuery] = useState("");
   const [handover, setHandover] = useState<SpaceDeparture | null>(null);
-  const [removing, setRemoving] = useState<SpaceMember | null>(null);
-
   // Not memoised: the labels are translated per render so they follow a
   // language switch, and a three- or ten-item map costs nothing next to the
   // table itself.
@@ -159,12 +137,9 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
   const leaver = handover;
   const leaverName = leaver ? leaver.display_name || leaver.name || leaver.email : "";
   const owned = leaver?.files_owned ?? 0;
-  const removingName = removing ? removing.display_name || removing.name || removing.email : "";
-
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        {!space.idp_org_id && <UnlinkedSpaceAlert space={space} />}
         <div className="flex flex-wrap items-start justify-between gap-2">
           <div className="flex flex-col gap-0.5">
             <h2 className="font-heading text-sm font-medium">
@@ -178,19 +153,6 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
-            {isAdmin && (
-              <Button
-                disabled={!space.idp_org_id}
-                onClick={() =>
-                  void InviteModal.show({
-                    spaceId,
-                    defaultAsAdmin: space.default_as_admin ?? false,
-                  })
-                }
-              >
-                <UserPlus data-icon="inline-start" /> <Trans>Invite people</Trans>
-              </Button>
-            )}
             <Button
               variant="outline"
               disabled={total === 0}
@@ -254,12 +216,6 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
                 isSelf={member.user_id === me?.id}
                 external={isExternal(member.email, me?.email)}
                 canManage={isAdmin}
-                onAdminToggle={(as_admin) =>
-                  setAdmin.mutate(
-                    { spaceId, userId: member.user_id, as_admin },
-                    { onError: (e) => toast.error(e.message) },
-                  )
-                }
                 onAddToGroup={(group) => {
                   const groupName = group.name;
                   addToGroup.mutate(
@@ -281,7 +237,6 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
                   );
                 }}
                 onOpenGroup={(group) => onGroupFilterChange(group.id)}
-                onRemove={() => setRemoving(member)}
               />
             ))}
 
@@ -339,30 +294,6 @@ export function PeopleTable({ space, groupFilter, onGroupFilterChange }: PeopleT
           </Table>
         </section>
       )}
-
-      <ConfirmDialog
-        open={!!removing}
-        onOpenChange={(open) => !open && setRemoving(null)}
-        title={t`Remove ${removingName} from this space?`}
-        description={t`Their access ends immediately. Files they own stay here and wait under Pending handover.`}
-        confirmLabel={t`Remove from space`}
-        confirmVariant="destructive"
-        onConfirm={() => {
-          if (!removing) return;
-          const memberEmail = removing.email;
-          removeMember.mutate(
-            { spaceId, userId: removing.user_id },
-            {
-              onSuccess: () =>
-                toast.success(t`Removed ${memberEmail}`, {
-                  description: t`Their access ended now. What they left behind waits under Pending handover.`,
-                }),
-              onError: (e) => toast.error(e.message),
-            },
-          );
-          setRemoving(null);
-        }}
-      />
 
       <ConfirmDialog
         open={!!leaver}
@@ -433,11 +364,9 @@ interface MemberRowProps {
   isSelf: boolean;
   external: boolean;
   canManage: boolean;
-  onAdminToggle: (as_admin: boolean) => void;
   onAddToGroup: (group: Group) => void;
   onRemoveFromGroup: (group: Group) => void;
   onOpenGroup: (group: Group) => void;
-  onRemove: () => void;
 }
 
 function MemberRow({
@@ -447,11 +376,9 @@ function MemberRow({
   isSelf,
   external,
   canManage,
-  onAdminToggle,
   onAddToGroup,
   onRemoveFromGroup,
   onOpenGroup,
-  onRemove,
 }: MemberRowProps) {
   const { t } = useLingui();
   const f = useFormatters();
@@ -540,20 +467,6 @@ function MemberRow({
               <MoreHorizontal />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-56">
-              {/* Admin is membership of the automatic Admin group, so this item
-                  and that group are the same fact — which is why the group
-                  itself is read-only in the drawer. */}
-              <DropdownMenuItem disabled={isSelf} onClick={() => onAdminToggle(!member.is_admin)}>
-                {member.is_admin ? (
-                  <>
-                    <ShieldOff /> <Trans>Remove admin rights</Trans>
-                  </>
-                ) : (
-                  <>
-                    <ShieldCheck /> <Trans>Make admin</Trans>
-                  </>
-                )}
-              </DropdownMenuItem>
               {joinable.length > 0 && (
                 <DropdownMenuSub>
                   <DropdownMenuSubTrigger>
@@ -582,10 +495,6 @@ function MemberRow({
                   </DropdownMenuSubContent>
                 </DropdownMenuSub>
               )}
-              <DropdownMenuSeparator />
-              <DropdownMenuItem variant="destructive" disabled={isSelf} onClick={onRemove}>
-                <UserMinus /> <Trans>Remove from space</Trans>
-              </DropdownMenuItem>
             </DropdownMenuContent>
           </DropdownMenu>
         </TableCell>

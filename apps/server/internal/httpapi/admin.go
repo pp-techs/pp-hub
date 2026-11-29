@@ -3,17 +3,13 @@ package httpapi
 import (
 	"context"
 	"encoding/json"
-	"errors"
-	"log/slog"
 	"net/http"
 	"time"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/audit"
 	"github.com/nhatbui/pp-hub/apps/server/internal/mail"
-	"github.com/nhatbui/pp-hub/apps/server/internal/orgsync"
 	"github.com/nhatbui/pp-hub/apps/server/internal/store"
 	"github.com/nhatbui/pp-hub/apps/server/internal/sysconfig"
 )
@@ -81,8 +77,7 @@ func (s *Server) handleAdminUpdateUser(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var body struct {
-		IsAdmin   *bool `json:"is_admin"`
-		Suspended *bool `json:"suspended"`
+		IsAdmin *bool `json:"is_admin"`
 	}
 	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
 		writeProblem(w, http.StatusBadRequest, "Bad Request", "invalid body")
@@ -105,60 +100,6 @@ func (s *Server) handleAdminUpdateUser(w http.ResponseWriter, r *http.Request) {
 		kind := audit.KindAdminRevoked
 		if *body.IsAdmin {
 			kind = audit.KindAdminGranted
-		}
-		s.audit.Record(r, audit.Event{
-			Kind:    kind,
-			UserID:  userID,
-			Subject: admin.Email,
-			Detail:  map[string]any{"by": admin.ID.String()},
-		})
-	}
-
-	if body.Suspended != nil {
-		if isSelf && *body.Suspended {
-			writeProblem(w, http.StatusBadRequest, "Bad Request", "you cannot suspend yourself")
-			return
-		}
-		target, err := s.store.GetUser(r.Context(), userID)
-		if err != nil {
-			writeProblem(w, http.StatusNotFound, "Not Found", "user not found")
-			return
-		}
-		// Logto decides who may use pp-hub, so the suspension goes there
-		// first; a local-only one would be undone by the next account sweep.
-		// An account Logto never issued has nothing upstream to change.
-		if err := s.orgs.SetSuspended(r.Context(), target, *body.Suspended); err != nil && !errors.Is(err, orgsync.ErrNoIdentity) {
-			s.identityProviderError(w, r, err, "suspension")
-			return
-		}
-		var at pgtype.Timestamptz
-		if *body.Suspended {
-			at = pgtype.Timestamptz{Time: time.Now(), Valid: true}
-		}
-		if err := s.store.SetUserSuspended(r.Context(), store.SetUserSuspendedParams{
-			ID: userID, SuspendedAt: at,
-		}); err != nil {
-			Error(w, r, err)
-			return
-		}
-		kind := audit.KindUnsuspended
-		if *body.Suspended {
-			kind = audit.KindSuspended
-			// The per-request suspension check already locks them out, but
-			// leaving the rows behind means the account's Sessions tab keeps
-			// listing devices that can no longer do anything, and an
-			// un-suspension silently restores every one of them. Ending them
-			// is what "suspended" should mean.
-			if n, err := s.store.DeleteUserSessions(r.Context(), userID); err != nil {
-				slog.ErrorContext(r.Context(), "revoke sessions on suspend", "user", userID.String(), "err", err)
-			} else if n > 0 {
-				s.audit.Record(r, audit.Event{
-					Kind:    audit.KindSessionsRevoked,
-					UserID:  userID,
-					Subject: admin.Email,
-					Detail:  map[string]any{"revoked": n, "reason": "suspended"},
-				})
-			}
 		}
 		s.audit.Record(r, audit.Event{
 			Kind:    kind,

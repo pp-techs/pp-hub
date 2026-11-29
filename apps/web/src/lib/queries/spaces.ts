@@ -1,8 +1,8 @@
 // Space-related hooks.
 
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import type { QueryClient } from "@tanstack/react-query";
-import { createSpace, getSpaces, type SpaceSettings } from "@/lib/api";
+import { getSpaces } from "@/lib/api";
 import { keys } from "./keys";
 
 /**
@@ -42,16 +42,4 @@ export function fetchSpaces(qc: QueryClient) {
  */
 export function refetchSpaces(qc: QueryClient) {
   return qc.fetchQuery({ queryKey: keys.spaces, queryFn: getSpaces, staleTime: 0 });
-}
-
-export function useCreateSpace() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: ({
-      name,
-      ...settings
-    }: { name: string } & Omit<SpaceSettings, "name" | "trash_retention_days">) =>
-      createSpace(name, settings),
-    onSuccess: () => qc.invalidateQueries({ queryKey: keys.spaces }),
-  });
 }

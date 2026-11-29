@@ -14,8 +14,8 @@ import (
 	"strings"
 
 	"github.com/go-chi/chi/v5"
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/activity"
 	"github.com/nhatbui/pp-hub/apps/server/internal/audit"
@@ -264,71 +264,11 @@ func nodeToDTOMeta(n store.NodeWithMeta) nodeDTO {
 
 // --- Spaces handlers ---
 
-// canCreateSpaces reports whether this caller may create a space.
-//
-// A space is a company, and companies are Logto organizations: creating one
-// here creates the organization upstream (handleCreateSpace), which is an
-// instance administrator's act, not a member's. It is also on the profile
-// DTO, so the client hides the action rather than offering a 403.
-func (s *Server) canCreateSpaces(u *store.User) bool {
-	return u.IsAdmin
-}
-
-// handleCreateSpace creates a company: a Logto organization, with the caller
-// seated in it as admin, mirrored as a space (orgsync.CreateSpace).
-//
-// It is an instance administrator's action. A member who could mint a space
-// would have made themselves the admin of a company, which is exactly the
-// authority the organization role is supposed to decide.
-func (s *Server) handleCreateSpace(w http.ResponseWriter, r *http.Request) {
-	u := caller(r)
-	if !s.canCreateSpaces(u) {
-		writeProblem(w, http.StatusForbidden, "Forbidden",
-			"spaces are identity-provider organizations; ask an administrator to create one")
-		return
-	}
-	var body struct {
-		Name           string `json:"name"`
-		Slug           string `json:"slug"`
-		Description    string `json:"description"`
-		DefaultAsAdmin bool   `json:"default_as_admin"`
-		QuotaBytes     int64  `json:"quota_bytes"`
-	}
-	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || strings.TrimSpace(body.Name) == "" {
-		writeProblem(w, http.StatusBadRequest, "Bad Request", "name is required")
-		return
-	}
-	sp, err := s.orgs.CreateSpace(r.Context(), *u, strings.TrimSpace(body.Name))
-	if err != nil {
-		s.identityProviderError(w, r, err, "spaces")
-		return
-	}
-	// Creation takes the same optional settings the settings screen edits.
-	quota := body.QuotaBytes
-	if quota <= 0 && s.sysconfig != nil {
-		quota = s.sysconfig.DefaultSpaceQuotaBytes("default")
-	}
-	if body.Slug != "" || body.Description != "" || body.DefaultAsAdmin || quota > 0 {
-		settings, problem := spaceSettingsFrom(sp, body.Slug, body.Description, body.DefaultAsAdmin, quota)
-		if problem != "" {
-			writeProblem(w, http.StatusBadRequest, "Bad Request", problem)
-			return
-		}
-		if updated, err := s.store.UpdateSpaceSettings(r.Context(), settings); err == nil {
-			sp = updated
-		} else if isUniqueViolation(err) {
-			writeProblem(w, http.StatusConflict, "Conflict", "that slug is already taken")
-			return
-		} else {
-			Error(w, r, err)
-			return
-		}
-	}
-	s.activity.Record(r.Context(), activity.Event{
-		SpaceID: sp.ID, ActorID: u.ID, Kind: activity.KindCreated, NodeName: sp.Name,
-	})
-	writeJSON(w, http.StatusCreated, spaceToDTO(sp, true, 1)) // creator is the space's only admin
-}
+// A space mirroring an organization is created only by ReconcileUser, when
+// an organization's first member signs in with its claims — never from a
+// request here. The console decides which organizations exist; pp-hub has
+// no "create a company" action to offer, the same way Gmail has no "create
+// a Workspace domain" button.
 
 func (s *Server) handleListSpaces(w http.ResponseWriter, r *http.Request) {
 	u := caller(r)
@@ -339,11 +279,17 @@ func (s *Server) handleListSpaces(w http.ResponseWriter, r *http.Request) {
 		writeJSON(w, http.StatusOK, []spaceDTO{})
 		return
 	}
-	// Membership comes from Logto. Sign-in and webhooks converge it, but an
+	// Membership comes from the console. Sign-in converges it, but an
 	// organization created or joined since the session began must not wait
-	// for a sign-out: ask Logto directly (throttled per account). A failure
-	// costs freshness, not the list.
+	// for a sign-out: ask the console directly (throttled per account). A
+	// failure costs freshness, not the list. The same call checks the account
+	// may still sign in, so a suspension made in the console ends the session
+	// here.
 	if err := s.orgs.RefreshUser(r.Context(), *u); err != nil {
+		if errors.Is(err, orgsync.ErrSuspended) {
+			writeProblem(w, http.StatusForbidden, "Forbidden", "this account is suspended")
+			return
+		}
 		slog.WarnContext(r.Context(), "organization refresh on listing", "user", u.Email, "err", err)
 	}
 	// Sign-in provisions personal spaces; this catches a session that began
@@ -1532,30 +1478,30 @@ func (s *Server) spaceError(w http.ResponseWriter, r *http.Request, err error) {
 		writeProblem(w, http.StatusConflict, "Conflict", err.Error())
 	case errors.Is(err, orgsync.ErrNotLinked):
 		writeProblem(w, http.StatusUnprocessableEntity, "Unprocessable Entity",
-			"this space mirrors no identity-provider organization yet; an instance administrator can link it")
-	case errors.Is(err, orgsync.ErrAlreadyLinked), errors.Is(err, orgsync.ErrStrandedMembers):
-		writeProblem(w, http.StatusConflict, "Conflict", err.Error())
+			"this space mirrors no organization")
 	default:
-		s.identityProviderError(w, r, err, "membership")
+		s.identityProviderError(w, r, err, "this space's organization")
 	}
 }
 
-// identityProviderError maps a failed write to Logto onto a status the admin
-// can act on; what names the thing that could not be changed.
+// identityProviderError maps a failed console lookup onto a status the
+// caller can act on. pp-hub only ever reads the console (see
+// docs/architecture/organization-provisioning.md), so every case here is a
+// lookup that could not be answered, never a rejected write.
 func (s *Server) identityProviderError(w http.ResponseWriter, r *http.Request, err error, what string) {
 	switch {
 	case errors.Is(err, orgsync.ErrNoIdentity):
 		writeProblem(w, http.StatusUnprocessableEntity, "Unprocessable Entity",
-			"this account was not issued by the identity provider, so "+what+" cannot be changed there")
+			"this account was not issued by the identity provider, so "+what+" cannot be read there")
 	case errors.Is(err, orgsync.ErrUnreachable):
 		writeProblem(w, http.StatusServiceUnavailable, "Service Unavailable",
-			"the identity provider is unreachable, so "+what+" cannot be changed right now")
+			"the identity provider is unreachable, so "+what+" cannot be read right now")
 	case orgsync.Status(err) != 0:
-		// Upstream said no. Its status is the honest one to relay — a flat
-		// 500 would send an operator looking through this server's logs for
-		// a fault that is in their Logto tenant.
+		// The console said no. Its status is the honest one to relay — a
+		// flat 500 would send an operator looking through this server's
+		// logs for a fault that is in the console.
 		writeProblem(w, http.StatusBadGateway, "Bad Gateway",
-			"the identity provider rejected the change: "+err.Error())
+			"the identity provider rejected the lookup: "+err.Error())
 	default:
 		Error(w, r, err)
 	}

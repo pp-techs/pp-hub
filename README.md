@@ -24,7 +24,7 @@ scripts do the setup:
 
 ```sh
 ./deploy/pp-generate.sh             # compose files, environments with secrets, Caddy config
-./deploy/logto/pp-logto-setup.sh    # Logto apps, roles, email, sign-up, webhook
+./deploy/logto/pp-logto-setup.sh    # Logto apps, roles, email, sign-up
 ```
 
 Follow **[docs/self-hosting.md](docs/self-hosting.md)** — about 30 minutes

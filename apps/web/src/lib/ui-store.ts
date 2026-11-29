@@ -60,8 +60,6 @@ interface UiState {
   rememberDir: (node: Pick<Node, "id" | "name" | "parent_id">) => void;
   setLastSpaceId: (id: string) => void;
   clearLastSpaceId: (id: string) => void;
-  newSpaceOpen: boolean;
-  setNewSpaceOpen: (v: boolean) => void;
   /**
    * Cut/copied nodes awaiting a Paste. Ephemeral by nature and deliberately
    * outside `partialize`: a clipboard that survives a reload offers to move
@@ -121,8 +119,6 @@ export const useUiStore = create<UiState>()(
       },
       setLastSpaceId: (id) => set({ lastSpaceId: id }),
       clearLastSpaceId: (id) => set((s) => (s.lastSpaceId === id ? { lastSpaceId: null } : s)),
-      newSpaceOpen: false,
-      setNewSpaceOpen: (v) => set({ newSpaceOpen: v }),
       clipboard: null,
       setClipboard: (c) => set({ clipboard: c }),
       clearClipboard: () => set({ clipboard: null }),

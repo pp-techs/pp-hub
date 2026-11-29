@@ -46,7 +46,6 @@ var clientRoutes = []string{
 	"GET /api/v1/usage",
 	"GET /api/v1/shared",
 
-	"POST /api/v1/spaces/",
 	"GET /api/v1/spaces/",
 	"PATCH /api/v1/spaces/{spaceID}/",
 	"DELETE /api/v1/spaces/{spaceID}/",
@@ -81,9 +80,6 @@ var clientRoutes = []string{
 	"DELETE /api/v1/uploads/{uploadID}/",
 
 	"GET /api/v1/spaces/{spaceID}/members/",
-	"POST /api/v1/spaces/{spaceID}/members/",
-	"POST /api/v1/spaces/{spaceID}/members/{userID}/set-admin",
-	"DELETE /api/v1/spaces/{spaceID}/members/{userID}/",
 	"GET /api/v1/spaces/{spaceID}/departures",
 	"POST /api/v1/spaces/{spaceID}/departures/{userID}/complete",
 
