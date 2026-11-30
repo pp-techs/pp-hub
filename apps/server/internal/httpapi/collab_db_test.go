@@ -7,7 +7,6 @@ import (
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
-	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -1124,26 +1123,15 @@ func TestCollabRestoreReseedsMeta(t *testing.T) {
 	}
 }
 
-type fakeDropper struct {
-	dropped []string
-	err     error
-}
-
-func (d *fakeDropper) Drop(ctx context.Context, key string) error {
-	if d.err != nil {
-		return d.err
-	}
-	d.dropped = append(d.dropped, key)
-	return nil
-}
-
-func TestRestoreOfficeDocumentDropsSessionAndClearsLock(t *testing.T) {
+// An open OnlyOffice session holds edits in the Document Server's memory. A
+// restore under its lock must be refused and leave the session and the current
+// version alone; once the editor is closed the same restore goes through.
+func TestRestoreRefusedWhileOfficeEditorOpen(t *testing.T) {
 	rig := newCollabRig(t, collab.Config{})
 	ctx := context.Background()
 	f := rig.fixture(t, "restore-office", "# Draft\n")
 	office := rig.putMarkdown(t, f.space, f.owner, "report.docx", "v1 content")
 	v1 := rig.versions(t, office)[0]
-
 	rig.putVersion(t, office, f.owner, "v2 content")
 
 	officeLock := "wopi_restore_test_123"
@@ -1151,53 +1139,26 @@ func TestRestoreOfficeDocumentDropsSessionAndClearsLock(t *testing.T) {
 		t.Fatalf("lock office: %v", err)
 	}
 
-	dropper := &fakeDropper{}
-	rig.srv.officeDropper = dropper
-
-	// 1. Invalid version ID must return 404 and not drop the session or clear the lock.
-	bogusVersion := "00000000-0000-0000-0000-000000000001"
-	badRes := rig.do(t, f.owner, http.MethodPost,
-		"/api/v1/nodes/"+uuidString(office.ID)+"/versions/"+bogusVersion+"/restore", nil)
-	if badRes.code != http.StatusNotFound {
-		t.Errorf("restore with bogus version returned %d, want 404", badRes.code)
-	}
-	if len(dropper.dropped) != 0 {
-		t.Errorf("office dropper called on invalid version: %v", dropper.dropped)
+	restorePath := "/api/v1/nodes/" + uuidString(office.ID) + "/versions/" + uuidString(v1.ID) + "/restore"
+	res := rig.do(t, f.owner, http.MethodPost, restorePath, nil)
+	if res.code != http.StatusConflict {
+		t.Fatalf("restore under office lock: %d %s, want 409", res.code, res.body)
 	}
 	if lock, _ := rig.srv.wopi.CurrentLock(ctx, office.ID); lock != officeLock {
-		t.Errorf("lock cleared on invalid version: %q, want %q", lock, officeLock)
+		t.Errorf("office lock after refused restore: %q, want %q", lock, officeLock)
+	}
+	if cur, err := rig.q.GetCurrentVersion(ctx, office.ID); err != nil || cur.ID == v1.ID {
+		t.Errorf("refused restore moved the current version (%v, err %v)", cur.ID, err)
 	}
 
-	// 2. Failing dropper must return 409 and not clear the lock.
-	dropper.err = errors.New("command service timeout")
-	failRes := rig.do(t, f.owner, http.MethodPost,
-		"/api/v1/nodes/"+uuidString(office.ID)+"/versions/"+uuidString(v1.ID)+"/restore", nil)
-	if failRes.code != http.StatusConflict {
-		t.Errorf("restore with failing dropper returned %d, want 409", failRes.code)
+	if err := rig.srv.wopi.Unlock(ctx, office.ID, officeLock); err != nil {
+		t.Fatalf("close office editor: %v", err)
 	}
-	if lock, _ := rig.srv.wopi.CurrentLock(ctx, office.ID); lock != officeLock {
-		t.Errorf("lock cleared when dropper failed: %q, want %q", lock, officeLock)
-	}
-	dropper.err = nil
-
-	// 3. Successful drop and restore.
-	res := rig.do(t, f.owner, http.MethodPost,
-		"/api/v1/nodes/"+uuidString(office.ID)+"/versions/"+uuidString(v1.ID)+"/restore", nil)
+	res = rig.do(t, f.owner, http.MethodPost, restorePath, nil)
 	if res.code != http.StatusOK {
-		t.Fatalf("restore under office lock: %d %s", res.code, res.body)
+		t.Fatalf("restore after editor closed: %d %s", res.code, res.body)
 	}
-
-	if len(dropper.dropped) != 1 || dropper.dropped[0] != officeLock {
-		t.Errorf("office dropper saw %v, want [%s]", dropper.dropped, officeLock)
-	}
-
-	lock, err := rig.srv.wopi.CurrentLock(ctx, office.ID)
-	if err != nil || lock != "" {
-		t.Errorf("lock after restore: %q (err %v), want empty", lock, err)
-	}
-
-	cur, err := rig.q.GetCurrentVersion(ctx, office.ID)
-	if err != nil || cur.ID != v1.ID {
+	if cur, err := rig.q.GetCurrentVersion(ctx, office.ID); err != nil || cur.ID != v1.ID {
 		t.Errorf("current version after restore = %v (%v), want %v", cur.ID, err, v1.ID)
 	}
 }

@@ -213,10 +213,9 @@ func run() error {
 	}
 	// The HTTP edge takes these as interfaces; a nil *Forcesaver stored in one
 	// would read as present and panic on first use, so they stay nil without it.
-	var officeDropper office.SessionDropper
 	var officeSaver office.SessionSaver
 	if officeForcesaver != nil {
-		officeDropper, officeSaver = officeForcesaver, officeForcesaver
+		officeSaver = officeForcesaver
 	}
 	mailer := mail.New(syscfg.SMTP)
 	notifier := notify.New(queries, mailer, syscfg, cfg.ExternalURL)
@@ -343,7 +342,6 @@ func run() error {
 		Ext:            extHost,
 		Web:            web,
 		Publish:        publishSvc,
-		OfficeDropper:  officeDropper,
 		OfficeSaver:    officeSaver,
 	})
 	srv := &http.Server{

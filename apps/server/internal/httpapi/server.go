@@ -104,10 +104,9 @@ type Server struct {
 	// publishing. artifactHost is PP_ARTIFACT_URL's host when one is
 	// configured; Router hands that host, or else this origin's /a/, to the
 	// artifact router and nothing else (artifact.go).
-	publish       *publish.Service
-	artifactHost  string
-	officeDropper office.SessionDropper
-	officeSaver   office.SessionSaver
+	publish      *publish.Service
+	artifactHost string
+	officeSaver  office.SessionSaver
 }
 
 // Deps is what the HTTP edge needs. A struct rather than a parameter list
@@ -152,9 +151,8 @@ type Deps struct {
 	Web *WebApp
 	// Publish is the publishing model; nil disables publishing and the
 	// artifact host.
-	Publish       *publish.Service
-	OfficeDropper office.SessionDropper
-	OfficeSaver   office.SessionSaver
+	Publish     *publish.Service
+	OfficeSaver office.SessionSaver
 }
 
 func NewServer(d Deps) *Server {
@@ -190,7 +188,6 @@ func NewServer(d Deps) *Server {
 		ext:            d.Ext,
 		web:            d.Web,
 		publish:        d.Publish,
-		officeDropper:  d.OfficeDropper,
 		officeSaver:    d.OfficeSaver,
 	}
 	if d.Ext != nil {

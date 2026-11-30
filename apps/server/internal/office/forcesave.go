@@ -46,11 +46,6 @@ type SessionSaver interface {
 	Save(ctx context.Context, key string) (bool, error)
 }
 
-// SessionDropper can terminate an open OnlyOffice editing session.
-type SessionDropper interface {
-	Drop(ctx context.Context, key string) error
-}
-
 // Forcesaver periodically forces open OnlyOffice documents to be saved.
 type Forcesaver struct {
 	// URL is the Document Server as reachable from this process.
@@ -131,13 +126,6 @@ func (f *Forcesaver) Once(ctx context.Context) (int, error) {
 // is queued; the PutFile that makes it a version follows.
 func (f *Forcesaver) Save(ctx context.Context, key string) (bool, error) {
 	return f.command(ctx, "forcesave", key)
-}
-
-// Drop tells the Document Server to terminate a co-authoring session for key.
-// It reports nil if the session was dropped or was already closed.
-func (f *Forcesaver) Drop(ctx context.Context, key string) error {
-	_, err := f.command(ctx, "drop", key)
-	return err
 }
 
 func (f *Forcesaver) command(ctx context.Context, c, key string) (bool, error) {
