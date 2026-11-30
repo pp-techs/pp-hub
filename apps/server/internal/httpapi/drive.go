@@ -1253,31 +1253,16 @@ func (s *Server) handleRestoreVersion(w http.ResponseWriter, r *http.Request) {
 		Error(w, r, err)
 		return
 	}
-	if lockToken != "" {
-		if collab.IsLockToken(lockToken) {
-			// A block document open in a room is restored through it: the room
-			// writes back what it has not saved, then reseeds from the restored
-			// version, so every peer sees it live.
-		} else if strings.HasPrefix(lockToken, "wopi_") {
-			// An office document open in OnlyOffice: drop the session and clear
-			// the lock so the restored version takes effect immediately.
-			if s.officeDropper != nil {
-				if err := s.officeDropper.Drop(r.Context(), lockToken); err != nil {
-					slog.WarnContext(r.Context(), "office drop session", "err", err, "lock", lockToken)
-					writeProblem(w, http.StatusConflict, http.StatusText(http.StatusConflict),
-						"could not drop active editor session")
-					return
-				}
-			}
-			if err := s.wopi.ForceUnlock(r.Context(), node.ID); err != nil {
-				slog.WarnContext(r.Context(), "wopi force unlock", "err", err, "node_id", node.ID)
-			}
-		} else {
-			// Other locks (WebDAV, etc.): refuse with conflict as before.
-			writeProblem(w, http.StatusConflict, http.StatusText(http.StatusConflict),
-				"this file is open in the editor; close it or wait for the lock to expire")
-			return
-		}
+	// A block document open in a room is restored through the room: it writes
+	// back what it has not saved, then reseeds from the restored version, so
+	// every peer sees it live. Any other lock, an office session included,
+	// refuses the restore. Dropping an OnlyOffice session would discard edits
+	// the Document Server holds only in memory, and its pending save would then
+	// fail against the cleared lock and leave a stale cache copy to reopen.
+	if lockToken != "" && !collab.IsLockToken(lockToken) {
+		writeProblem(w, http.StatusConflict, http.StatusText(http.StatusConflict),
+			"this file is open in the editor; close it or wait for the lock to expire")
+		return
 	}
 	restore := func(ctx context.Context) error { return s.fs.RestoreVersion(ctx, node.ID, versionID) }
 	if err := s.collab.Reseed(r.Context(), node.ID, restore); err != nil {

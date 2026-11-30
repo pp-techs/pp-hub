@@ -176,6 +176,11 @@ Two things now narrow it:
 A server crash or an OOM kill of the Document Server still loses up to one
 interval.
 
+**Restoring a version is refused while an office editor holds the file** (409, the
+file stays open). Dropping the session would discard edits that exist only in the
+Document Server's memory, and its pending save would then fail against the cleared
+lock, leaving a stale cache copy to reopen. Close the editor first, then restore.
+
 ## Conversion API
 
 `cmd/worker` uses `POST {PP_ONLYOFFICE_INTERNAL_URL}/converter` to turn office
