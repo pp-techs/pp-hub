@@ -3,9 +3,13 @@ package auth
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
+
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/config"
 	"github.com/nhatbui/pp-hub/apps/server/internal/orgsync"
@@ -219,5 +223,52 @@ func TestOrganizationClaimToleratesMissingOptionalClaims(t *testing.T) {
 	}
 	if len(c.Orgs.OrganizationRoles) != 0 || c.Orgs.OrganizationNames != nil {
 		t.Errorf("absent optional claims produced %+v", c.Orgs)
+	}
+}
+
+type suspensionReconciler struct {
+	recordingReconciler
+	suspended bool
+	err       error
+}
+
+func (f *suspensionReconciler) CheckSuspension(context.Context, store.User) (bool, error) {
+	return f.suspended, f.err
+}
+
+// A suspension is a mirror of the identity provider, and the only thing that
+// clears it elsewhere needs a session a suspended person cannot have. Sign-in
+// must therefore re-ask the provider, or a lifted suspension refuses that
+// person for good — and anything short of a clear "may sign in" must still
+// refuse.
+func TestSuspendedSignInIsRecheckedUpstream(t *testing.T) {
+	req := httptest.NewRequest(http.MethodGet, "/auth/callback", nil)
+	marked := func() store.User {
+		return store.User{SuspendedAt: pgtype.Timestamptz{Time: time.Now(), Valid: true}}
+	}
+	cases := []struct {
+		name string
+		orgs Reconciler
+		want bool
+	}{
+		{"provider says active", &suspensionReconciler{suspended: false}, true},
+		{"provider says still suspended", &suspensionReconciler{suspended: true}, false},
+		{"provider unreachable", &suspensionReconciler{err: errors.New("down")}, false},
+		{"claim-only has nobody to ask", &suspensionReconciler{err: orgsync.ErrNoDirectory}, false},
+		{"reconciler cannot check", &recordingReconciler{}, false},
+		{"no reconciler", nil, false},
+	}
+	for _, c := range cases {
+		u := marked()
+		got := (&Service{orgs: c.orgs}).reactivatedUpstream(req, &u)
+		if got != c.want {
+			t.Errorf("%s: reactivated = %v, want %v", c.name, got, c.want)
+		}
+		if got && u.SuspendedAt.Valid {
+			t.Errorf("%s: reactivated but the suspension mark was kept", c.name)
+		}
+		if !got && !u.SuspendedAt.Valid {
+			t.Errorf("%s: refused but the suspension mark was cleared", c.name)
+		}
 	}
 }
