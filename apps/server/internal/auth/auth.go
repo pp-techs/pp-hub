@@ -128,6 +128,40 @@ type Reconciler interface {
 	ReconcileUser(ctx context.Context, user store.User, claims orgsync.Claims) error
 }
 
+// suspensionChecker is what sign-in needs from the directory to learn that a
+// suspension has been lifted. Implemented by orgsync.Service.
+type suspensionChecker interface {
+	CheckSuspension(ctx context.Context, user store.User) (suspended bool, err error)
+}
+
+// reactivatedUpstream asks the identity provider again about an account pp-hub
+// has marked suspended, and clears the mark when the provider says it may sign
+// in. The mark only ever mirrors the provider (orgsync is its sole writer), and
+// the only other place that clears it runs for a signed-in person — which a
+// suspended one cannot be — so without this a lifted suspension would refuse
+// that person here for good.
+//
+// It fails closed: no directory (claim-only), an unreachable one, or an answer
+// of "still suspended" all leave the sign-in refused.
+func (s *Service) reactivatedUpstream(r *http.Request, user *store.User) bool {
+	checker, ok := s.orgs.(suspensionChecker)
+	if !ok {
+		return false
+	}
+	suspended, err := checker.CheckSuspension(r.Context(), *user)
+	if err != nil {
+		if !errors.Is(err, orgsync.ErrNoDirectory) && !errors.Is(err, orgsync.ErrNoIdentity) {
+			slog.WarnContext(r.Context(), "suspension recheck at sign-in; refusing it", "user", user.Email, "err", err)
+		}
+		return false
+	}
+	if suspended {
+		return false
+	}
+	user.SuspendedAt = pgtype.Timestamptz{}
+	return true
+}
+
 func NewService(ctx context.Context, cfg *config.Config, queries *store.Queries, profiles *users.Service) (*Service, error) {
 	discoveryCtx := ctx
 	if cfg.OIDCIssuer != cfg.OIDCIssuerExt {
@@ -302,7 +336,7 @@ func (s *Service) HandleCallback(w http.ResponseWriter, r *http.Request) {
 		s.failLogin(w, r, "internal", "resolve user", err)
 		return
 	}
-	if user.SuspendedAt.Valid {
+	if user.SuspendedAt.Valid && !s.reactivatedUpstream(r, &user) {
 		s.failLogin(w, r, "suspended", "this account is suspended", nil)
 		return
 	}
