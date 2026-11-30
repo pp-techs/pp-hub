@@ -1,5 +1,12 @@
 # @pp-hub/release
 
+## 2.0.1
+
+### Patch Changes
+
+- 5cc70de: Restoring an older version of an office document is refused while someone has it open in the editor. Before, the restore dropped the editor session and cleared its lock; unsaved edits were lost and the editor reopened a stale backup copy. Close the editor, then restore.
+- 67f89d4: With a directory connection (`PP_IDP_*`), a person whose account was suspended and then reactivated at the identity provider can sign in to pp-hub again. Before, pp-hub kept refusing them with "suspended" until an admin cleared it by hand, because the only code that lifted the mark needed a signed-in session. Claim-only installs are unaffected: they never mark accounts suspended.
+
 ## 2.0.0
 
 ### Major Changes

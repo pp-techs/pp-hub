@@ -11,6 +11,12 @@ Versions up to and including 0.14.1 predate this changelog; see the
 
 <!-- `bun run version-packages` adds each release's section from its changesets; edit it in the Version Packages PR. -->
 
+## [2.0.1] — 2026-11-30
+
+Restoring an older version of an office document is refused while someone has it open in the editor. Before, the restore dropped the editor session and cleared its lock; unsaved edits were lost and the editor reopened a stale backup copy. Close the editor, then restore.
+
+With a directory connection (`PP_IDP_*`), a person whose account was suspended and then reactivated at the identity provider can sign in to pp-hub again. Before, pp-hub kept refusing them with "suspended" until an admin cleared it by hand, because the only code that lifted the mark needed a signed-in session. Claim-only installs are unaffected: they never mark accounts suspended.
+
 ## [2.0.0] — 2026-11-29
 
 pp-hub no longer depends on Logto, or on any one identity provider. Membership comes from claims in the ID token, so any OIDC provider that can send them works. **Upgrading needs operator action.**
