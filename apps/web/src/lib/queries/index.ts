@@ -37,6 +37,7 @@ export {
   useCreateDocument,
   useCreateTeamFolder,
   useConvertToTeamFolder,
+  useConvertToPPOffice,
   useRenameNode,
   useDeleteNode,
   useMoveNode,
@@ -79,6 +80,7 @@ export {
 export { collabOptions } from "./collab";
 export { nodeDocumentOptions, useNodeDocument, useShareDocument } from "./documents";
 export { useMarkdownTemplates } from "./templates";
+export { isSessionRefused, usePPOfficeEnabled, usePPOfficeSession } from "./pp-office";
 
 // Pages (M43)
 export {

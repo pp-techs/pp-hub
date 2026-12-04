@@ -277,7 +277,7 @@ msgstr "Đã truyền {loadedSize}"
 msgid "{MIN_QUERY_LENGTH, plural, one {Type at least # character to search.} other {Type at least # characters to search.}}"
 msgstr "{MIN_QUERY_LENGTH, plural, one {Nhập ít nhất # ký tự để tìm kiếm.} other {Nhập ít nhất # ký tự để tìm kiếm.}}"
 
-#: src/lib/queries/nodes.ts:259
+#: src/lib/queries/nodes.ts:265
 msgid "{moved, plural, one {Moved # item} other {Moved # items}}"
 msgstr "{moved, plural, one {Đã di chuyển # mục} other {Đã di chuyển # mục}}"
 
@@ -289,7 +289,7 @@ msgstr "{moved, plural, one {Đã di chuyển # mục} other {Đã di chuyển #
 msgid "{n, plural, one {# suspended} other {# suspended}}"
 msgstr "{n, plural, one {# đã tạm khoá} other {# đã tạm khoá}}"
 
-#: src/components/folder-actions.tsx:276
+#: src/components/folder-actions.tsx:300
 msgid "{n, plural, one {Paste # item} other {Paste # items}}"
 msgstr "{n, plural, one {Dán # mục} other {Dán # mục}}"
 
@@ -761,7 +761,7 @@ msgstr "Thêm người hoặc nhóm…"
 msgid "Add someone to this group…"
 msgstr "Thêm người vào nhóm này…"
 
-#: src/components/node-actions.tsx:225
+#: src/components/node-actions.tsx:248
 msgid "Add star"
 msgstr "Gắn sao"
 
@@ -1064,6 +1064,7 @@ msgstr "Đã cập nhật ảnh đại diện"
 
 #: src/components/admin-sidebar.tsx:109
 #: src/routes/drive/$spaceId/route.tsx:57
+#: src/routes/office.$nodeId.tsx:39
 #: src/routes/open.$nodeId.tsx:79
 msgid "Back to Drive"
 msgstr "Quay lại Drive"
@@ -1080,7 +1081,7 @@ msgstr "Khối cơ bản"
 msgid "Bio"
 msgstr "Giới thiệu"
 
-#: src/components/new-document-dialog.tsx:79
+#: src/components/new-document-dialog.tsx:85
 msgid "Blank"
 msgstr "Trống"
 
@@ -1162,9 +1163,10 @@ msgstr "Có thể xem + tải xuống"
 #: src/components/doc-editor/lossy-edit-modal.tsx:39
 #: src/components/group-list.tsx:394
 #: src/components/move-dialog.tsx:129
-#: src/components/new-document-dialog.tsx:169
+#: src/components/new-document-dialog.tsx:181
 #: src/components/new-ext-node-dialog.tsx:86
 #: src/components/nodes/embed-link-modal.tsx:116
+#: src/components/pp-office-convert-dialog.tsx:52
 #: src/components/publish-dialog.tsx:448
 #: src/components/publish-dialog.tsx:475
 #: src/components/settings/panes/account-security.tsx:48
@@ -1423,6 +1425,10 @@ msgstr "Chuỗi bình luận"
 msgid "Comments"
 msgstr "Bình luận"
 
+#: src/components/pp-office-frame.tsx:40
+#~ msgid "comments only"
+#~ msgstr "chỉ bình luận"
+
 #: src/components/people-table.tsx:312
 #: src/components/people-table.tsx:551
 msgid "Complete handover"
@@ -1470,22 +1476,35 @@ msgid "Continue with the identity provider your administrator configured."
 msgstr "Tiếp tục với nhà cung cấp danh tính do quản trị viên của bạn thiết lập."
 
 #: src/components/convert-team-folder-dialog.tsx:109
+#: src/components/pp-office-convert-dialog.tsx:77
 msgid "Convert"
 msgstr ""
+
+#: src/components/pp-office-convert-dialog.tsx:40
+msgid "Convert to PP Office"
+msgstr "Chuyển sang PP Office"
+
+#: src/components/node-actions.tsx:207
+msgid "Convert to PP Office…"
+msgstr "Chuyển sang PP Office…"
 
 #: src/components/convert-team-folder-dialog.tsx:51
 msgid "Convert to team folder"
 msgstr ""
 
-#: src/components/node-actions.tsx:293
+#: src/components/node-actions.tsx:316
 msgid "Convert to team folder…"
 msgstr ""
+
+#: src/components/pp-office-convert-dialog.tsx:64
+msgid "Converted, but some content was left out"
+msgstr "Đã chuyển, nhưng một số nội dung bị bỏ lại"
 
 #: src/components/apps/app-backend-modal.tsx:64
 msgid "Copied"
 msgstr "Đã sao chép"
 
-#: src/components/drive-write.tsx:164
+#: src/components/drive-write.tsx:168
 msgid "Copied {done, plural, one {# item} other {# items}} to {destination}"
 msgstr "Đã sao chép {done, plural, one {# mục} other {# mục}} vào {destination}"
 
@@ -1494,7 +1513,7 @@ msgid "Copied as “{copyName}”"
 msgstr "Đã sao chép thành “{copyName}”"
 
 #: src/components/block-handle.tsx:216
-#: src/components/node-actions.tsx:322
+#: src/components/node-actions.tsx:345
 #: src/components/publish-dialog.tsx:295
 #: src/components/settings/panes/agent-access-section.tsx:105
 #: src/components/settings/panes/agent-access-section.tsx:204
@@ -1560,6 +1579,10 @@ msgstr "Không thể thay đổi trang"
 msgid "Could not check who else has contributed to this folder, so it cannot be converted yet. Close this and try again."
 msgstr ""
 
+#: src/components/pp-office-convert-dialog.tsx:73
+msgid "Could not convert “{fileName}”"
+msgstr "Không chuyển được “{fileName}”"
+
 #: src/components/convert-team-folder-dialog.tsx:105
 msgid "Could not convert to a team folder"
 msgstr ""
@@ -1603,7 +1626,7 @@ msgstr "Không thể sao chép mã"
 msgid "Could not copy the username"
 msgstr "Không thể sao chép tên người dùng"
 
-#: src/components/drive-write.tsx:209
+#: src/components/drive-write.tsx:213
 msgid "Could not create “{name}”"
 msgstr "Không thể tạo “{name}”"
 
@@ -1611,7 +1634,7 @@ msgstr "Không thể tạo “{name}”"
 msgid "Could not create “{nodeName}”"
 msgstr "Không thể tạo “{nodeName}”"
 
-#: src/components/drive-write.tsx:270
+#: src/components/drive-write.tsx:275
 msgid "Could not create folder"
 msgstr "Không thể tạo thư mục"
 
@@ -1619,7 +1642,7 @@ msgstr "Không thể tạo thư mục"
 msgid "Could not create link"
 msgstr "Không thể tạo liên kết"
 
-#: src/components/drive-write.tsx:188
+#: src/components/drive-write.tsx:192
 msgid "Could not create team folder"
 msgstr "Không thể tạo thư mục nhóm"
 
@@ -1709,7 +1732,7 @@ msgstr "Không thể tải các phiên của bạn."
 msgid "Could not load your tokens."
 msgstr "Không thể tải các mã của bạn."
 
-#: src/lib/queries/nodes.ts:254
+#: src/lib/queries/nodes.ts:260
 msgid "Could not move “{nodeName}”"
 msgstr "Không thể di chuyển “{nodeName}”"
 
@@ -1742,7 +1765,7 @@ msgstr "Không thể mở tài liệu"
 msgid "Could not open this site. Try again."
 msgstr "Không mở được trang này. Hãy thử lại."
 
-#: src/components/drive-write.tsx:152
+#: src/components/drive-write.tsx:156
 msgid "Could not paste “{nodeName}”"
 msgstr "Không thể dán “{nodeName}”"
 
@@ -1897,14 +1920,14 @@ msgstr "Không thể cập nhật ảnh đại diện"
 msgid "Could not upload the cover"
 msgstr "Không thể tải lên ảnh bìa"
 
-#: src/components/drive-write.tsx:283
-#: src/components/new-document-dialog.tsx:172
+#: src/components/drive-write.tsx:288
+#: src/components/new-document-dialog.tsx:184
 #: src/components/new-ext-node-dialog.tsx:89
 #: src/components/team-folder-dialog.tsx:90
 msgid "Create"
 msgstr "Tạo"
 
-#: src/components/drive-write.tsx:257
+#: src/components/drive-write.tsx:262
 msgid "Create a folder in {destination}."
 msgstr "Tạo thư mục trong {destination}."
 
@@ -1965,11 +1988,11 @@ msgstr "Đã tạo \"{created}\""
 msgid "Created “{createdName}”"
 msgstr "Đã tạo “{createdName}”"
 
-#: src/components/drive-write.tsx:268
+#: src/components/drive-write.tsx:273
 msgid "Created “{createdName}” in {destination}"
 msgstr "Đã tạo “{createdName}” trong {destination}"
 
-#: src/components/drive-write.tsx:207
+#: src/components/drive-write.tsx:211
 msgid "Created “{createdName}” in {label}"
 msgstr "Đã tạo “{createdName}” trong {label}"
 
@@ -1985,7 +2008,7 @@ msgstr "tạo {created} · hết hạn {expires} · chưa từng dùng"
 msgid "Created {owned, plural, one {# item} other {# items}} in here — those stay theirs."
 msgstr "Đã tạo {owned, plural, one {# mục} other {# mục}} ở đây — những mục đó vẫn thuộc về họ."
 
-#: src/components/drive-write.tsx:184
+#: src/components/drive-write.tsx:188
 msgid "Created team folder “{folderName}”"
 msgstr "Đã tạo thư mục nhóm “{folderName}”"
 
@@ -1993,7 +2016,7 @@ msgstr "Đã tạo thư mục nhóm “{folderName}”"
 #~ msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
 #~ msgstr "Tạo một tổ chức Logto tên “{spaceName}” và dùng nó làm nguồn quyết định ai thuộc không gian này."
 
-#: src/components/new-document-dialog.tsx:103
+#: src/components/new-document-dialog.tsx:115
 msgid "Creates it in {destination} and opens it in the editor."
 msgstr "Tạo tệp trong {destination} và mở trong trình chỉnh sửa."
 
@@ -2009,7 +2032,7 @@ msgstr "Hiện tại"
 msgid "Current access"
 msgstr "Quyền truy cập hiện tại"
 
-#: src/components/node-actions.tsx:312
+#: src/components/node-actions.tsx:335
 msgid "Cut"
 msgstr "Cắt"
 
@@ -2251,12 +2274,12 @@ msgstr "Xong"
 msgid "download"
 msgstr "tải xuống"
 
-#: src/components/editor-header.tsx:156
-#: src/components/editor-header.tsx:211
-#: src/components/editor-header.tsx:218
-#: src/components/editor-header.tsx:245
-#: src/components/editor-header.tsx:254
-#: src/components/node-actions.tsx:172
+#: src/components/editor-header.tsx:158
+#: src/components/editor-header.tsx:213
+#: src/components/editor-header.tsx:220
+#: src/components/editor-header.tsx:247
+#: src/components/editor-header.tsx:256
+#: src/components/node-actions.tsx:175
 #: src/components/preview-modal.tsx:137
 #: src/components/preview-panel.tsx:351
 #: src/components/selection-bar.tsx:69
@@ -2274,7 +2297,7 @@ msgstr "Tải xuống {nodeName}"
 msgid "Download all"
 msgstr "Tải xuống tất cả"
 
-#: src/components/node-actions.tsx:208
+#: src/components/node-actions.tsx:231
 #: src/components/selection-bar.tsx:69
 msgid "Download as .zip"
 msgstr "Tải xuống dạng .zip"
@@ -2333,7 +2356,7 @@ msgstr "chỉnh sửa"
 
 #: src/components/comments/comments-popover.tsx:594
 #: src/components/doc-editor/doc-editor.tsx:238
-#: src/components/node-actions.tsx:162
+#: src/components/node-actions.tsx:165
 msgid "Edit"
 msgstr "Chỉnh sửa"
 
@@ -2555,9 +2578,9 @@ msgstr "Hết hạn sau"
 msgid "Export CSV"
 msgstr "Xuất CSV"
 
-#: src/components/editor-header.tsx:147
-#: src/components/editor-header.tsx:234
-#: src/components/node-actions.tsx:186
+#: src/components/editor-header.tsx:149
+#: src/components/editor-header.tsx:236
+#: src/components/node-actions.tsx:189
 msgid "Export with images (.zip)"
 msgstr "Xuất kèm hình ảnh (.zip)"
 
@@ -2719,11 +2742,11 @@ msgstr "Thư mục"
 msgid "folder downloaded"
 msgstr "đã tải thư mục xuống"
 
-#: src/components/folder-actions.tsx:227
+#: src/components/folder-actions.tsx:251
 msgid "Folder information"
 msgstr "Thông tin thư mục"
 
-#: src/components/drive-write.tsx:278
+#: src/components/drive-write.tsx:283
 msgid "Folder name"
 msgstr "Tên thư mục"
 
@@ -2828,7 +2851,7 @@ msgstr "đã cấp quyền"
 msgid "grant revoked"
 msgstr "đã thu hồi quyền"
 
-#: src/components/folder-actions.tsx:266
+#: src/components/folder-actions.tsx:290
 #: src/components/settings/panes/account-general.tsx:40
 msgid "Grid"
 msgstr "Lưới"
@@ -2979,7 +3002,7 @@ msgstr "Trong thùng rác"
 msgid "Included with edit"
 msgstr "Đã bao gồm khi có quyền chỉnh sửa"
 
-#: src/components/node-actions.tsx:218
+#: src/components/node-actions.tsx:241
 msgid "Information"
 msgstr "Thông tin"
 
@@ -3373,7 +3396,7 @@ msgstr "Được liên kết từ"
 #~ msgstr "Đang liên kết {spaceName}"
 
 #: src/components/doc-editor/labels.ts:75
-#: src/components/folder-actions.tsx:267
+#: src/components/folder-actions.tsx:291
 #: src/components/settings/panes/account-general.tsx:39
 msgid "List"
 msgstr "Danh sách"
@@ -3436,13 +3459,17 @@ msgstr "Chữ thường, số và dấu gạch ngang. Để trống nếu không
 msgid "Mail"
 msgstr "Thư"
 
-#: src/components/node-actions.tsx:331
+#: src/components/node-actions.tsx:354
 msgid "Make a copy"
 msgstr "Tạo bản sao"
 
 #: src/routes/admin.users.tsx:305
 msgid "Make admin"
 msgstr "Đặt làm quản trị viên"
+
+#: src/components/pp-office-convert-dialog.tsx:43
+msgid "Makes a PP Office copy of “{fileName}” in the same folder and opens it. The original stays as it is, and later changes to one do not reach the other. Some formatting may not carry over."
+msgstr "Tạo một bản PP Office của “{fileName}” trong cùng thư mục rồi mở nó. Tệp gốc giữ nguyên, thay đổi sau này ở bên này không sang bên kia. Một số định dạng có thể không giữ được."
 
 #: src/components/settings/panes/account-profile.tsx:83
 msgid "Male"
@@ -3475,8 +3502,8 @@ msgstr "Đánh dấu tất cả đã đọc"
 msgid "Mark as read"
 msgstr "Đánh dấu đã đọc"
 
-#: src/components/editor-header.tsx:140
-#: src/components/editor-header.tsx:227
+#: src/components/editor-header.tsx:142
+#: src/components/editor-header.tsx:229
 msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
 
@@ -3569,11 +3596,11 @@ msgstr "phút"
 msgid "Modified"
 msgstr "Đã sửa đổi"
 
-#: src/components/folder-actions.tsx:259
+#: src/components/folder-actions.tsx:283
 msgid "Modified (newest)"
 msgstr "Sửa đổi (mới nhất)"
 
-#: src/components/folder-actions.tsx:260
+#: src/components/folder-actions.tsx:284
 msgid "Modified (oldest)"
 msgstr "Sửa đổi (cũ nhất)"
 
@@ -3581,7 +3608,7 @@ msgstr "Sửa đổi (cũ nhất)"
 msgid "Monospaced code"
 msgstr "Mã phông đơn cách"
 
-#: src/components/editor-header.tsx:116
+#: src/components/editor-header.tsx:118
 #: src/components/locale-provider.tsx:81
 #: src/components/site-header.tsx:337
 msgid "More"
@@ -3619,17 +3646,17 @@ msgstr "Di chuyển “{name}”"
 #: src/components/doc-editor/page-tree-panel.tsx:370
 #: src/components/nav-apps.tsx:346
 #: src/components/nav-apps.tsx:348
-#: src/components/node-actions.tsx:341
+#: src/components/node-actions.tsx:364
 #: src/routes/drive/$spaceId/index.tsx:802
 #: src/routes/drive/$spaceId/index.tsx:811
 msgid "Move to trash"
 msgstr "Chuyển vào thùng rác"
 
-#: src/components/node-actions.tsx:275
+#: src/components/node-actions.tsx:298
 msgid "Move to…"
 msgstr "Di chuyển đến…"
 
-#: src/components/drive-write.tsx:163
+#: src/components/drive-write.tsx:167
 msgid "Moved {done, plural, one {# item} other {# items}} to {destination}"
 msgstr "Đã di chuyển {done, plural, one {# mục} other {# mục}} vào {destination}"
 
@@ -3645,7 +3672,7 @@ msgstr "Drive của tôi"
 
 #: src/components/group-list.tsx:369
 #: src/components/listing-controls.tsx:23
-#: src/components/new-document-dialog.tsx:121
+#: src/components/new-document-dialog.tsx:133
 #: src/components/new-ext-node-dialog.tsx:67
 #: src/components/node-list.tsx:216
 #: src/components/node-table.tsx:82
@@ -3662,11 +3689,11 @@ msgstr "Tên"
 msgid "name (2)"
 msgstr "tên (2)"
 
-#: src/components/folder-actions.tsx:257
+#: src/components/folder-actions.tsx:281
 msgid "Name (A–Z)"
 msgstr "Tên (A–Z)"
 
-#: src/components/folder-actions.tsx:258
+#: src/components/folder-actions.tsx:282
 msgid "Name (Z–A)"
 msgstr "Tên (Z–A)"
 
@@ -3704,13 +3731,13 @@ msgstr "Mới"
 #~ msgid "New checklist"
 #~ msgstr "Danh sách việc mới"
 
-#: src/components/folder-actions.tsx:133
-#: src/components/new-document-dialog.tsx:99
+#: src/components/folder-actions.tsx:135
+#: src/components/new-document-dialog.tsx:109
 msgid "New document"
 msgstr "Tài liệu mới"
 
-#: src/components/drive-write.tsx:254
-#: src/components/folder-actions.tsx:92
+#: src/components/drive-write.tsx:259
+#: src/components/folder-actions.tsx:94
 msgid "New folder"
 msgstr "Thư mục mới"
 
@@ -3736,8 +3763,8 @@ msgstr "Nhóm mới"
 #~ msgid "New label name"
 #~ msgstr "Tên nhãn mới"
 
-#: src/components/folder-actions.tsx:160
-#: src/components/new-document-dialog.tsx:100
+#: src/components/folder-actions.tsx:162
+#: src/components/new-document-dialog.tsx:110
 msgid "New markdown document"
 msgstr "Tài liệu markdown mới"
 
@@ -3745,8 +3772,18 @@ msgstr "Tài liệu markdown mới"
 msgid "New members are admins by default"
 msgstr "Thành viên mới mặc định là quản trị viên"
 
-#: src/components/folder-actions.tsx:151
-#: src/components/new-document-dialog.tsx:98
+#: src/components/folder-actions.tsx:173
+#: src/components/new-document-dialog.tsx:111
+msgid "New PP Office document"
+msgstr "Tài liệu PP Office mới"
+
+#: src/components/folder-actions.tsx:182
+#: src/components/new-document-dialog.tsx:112
+msgid "New PP Office spreadsheet"
+msgstr "Bảng tính PP Office mới"
+
+#: src/components/folder-actions.tsx:153
+#: src/components/new-document-dialog.tsx:108
 msgid "New presentation"
 msgstr "Bản trình chiếu mới"
 
@@ -3754,8 +3791,8 @@ msgstr "Bản trình chiếu mới"
 msgid "New public link"
 msgstr "Liên kết công khai mới"
 
-#: src/components/folder-actions.tsx:142
-#: src/components/new-document-dialog.tsx:97
+#: src/components/folder-actions.tsx:144
+#: src/components/new-document-dialog.tsx:107
 msgid "New spreadsheet"
 msgstr "Bảng tính mới"
 
@@ -3763,7 +3800,7 @@ msgstr "Bảng tính mới"
 msgid "New sub-page"
 msgstr "Trang con mới"
 
-#: src/components/folder-actions.tsx:106
+#: src/components/folder-actions.tsx:108
 #: src/components/team-folder-dialog.tsx:53
 msgid "New team folder"
 msgstr "Thư mục nhóm mới"
@@ -3906,7 +3943,7 @@ msgstr "Không có ai khớp với các bộ lọc này."
 msgid "No open comments."
 msgstr "Không có bình luận đang mở."
 
-#: src/components/preview-content.tsx:569
+#: src/components/preview-content.tsx:570
 msgid "No preview available — use Download to view this file."
 msgstr "Không có bản xem trước — dùng Tải xuống để xem tệp này."
 
@@ -3939,7 +3976,7 @@ msgstr "Không ai có thể thay đổi cài đặt, quản lý người dùng h
 msgid "Nobody can open its items any more. The items stay in the drive, marked as belonging to an app this install does not have; uploading the app again brings them back."
 msgstr "Không ai mở được các mục của ứng dụng nữa. Các mục vẫn ở trong drive, được đánh dấu là thuộc về một ứng dụng mà bản cài đặt này không có; tải ứng dụng lên lại sẽ khôi phục chúng."
 
-#: src/components/drive-write.tsx:185
+#: src/components/drive-write.tsx:189
 msgid "Nobody can see it yet — access to a team folder is given through Share."
 msgstr "Chưa ai thấy được — quyền truy cập thư mục nhóm được cấp qua Chia sẻ."
 
@@ -4122,10 +4159,10 @@ msgid "open"
 msgstr "mở"
 
 #: src/components/guest-sign-in.tsx:130
-#: src/components/node-actions.tsx:125
-#: src/components/node-actions.tsx:148
-#: src/components/node-actions.tsx:162
-#: src/components/preview-content.tsx:562
+#: src/components/node-actions.tsx:128
+#: src/components/node-actions.tsx:151
+#: src/components/node-actions.tsx:165
+#: src/components/preview-content.tsx:563
 #: src/components/preview-modal.tsx:128
 #: src/components/preview-panel.tsx:341
 #: src/components/publish-dialog.tsx:303
@@ -4152,7 +4189,7 @@ msgstr "Tệp đang mở"
 msgid "Open files in"
 msgstr "Mở tệp trong"
 
-#: src/components/preview-content.tsx:163
+#: src/components/preview-content.tsx:164
 #: src/routes/p/$token.tsx:121
 msgid "Open in new tab"
 msgstr "Mở trong tab mới"
@@ -4187,12 +4224,15 @@ msgstr "đã mở trong trình soạn thảo"
 
 #: src/routes/drive/$spaceId/file.$nodeId.tsx:10
 #: src/routes/drive/shared_.file.$nodeId.tsx:10
+#: src/routes/office.$nodeId.tsx:18
 #: src/routes/open.$nodeId.tsx:19
 msgid "Opening"
 msgstr "Đang mở"
 
-#: src/components/file-view.tsx:145
-#: src/components/file-view.tsx:240
+#: src/components/file-view.tsx:147
+#: src/components/file-view.tsx:245
+#: src/components/pp-office-frame.tsx:48
+#: src/routes/office.$nodeId.tsx:44
 msgid "Opening editor…"
 msgstr "Đang mở trình chỉnh sửa…"
 
@@ -4311,7 +4351,7 @@ msgstr "Mật khẩu"
 msgid "Password copied"
 msgstr "Đã sao chép mật khẩu"
 
-#: src/components/folder-actions.tsx:273
+#: src/components/folder-actions.tsx:297
 msgid "Paste"
 msgstr "Dán"
 
@@ -4335,7 +4375,7 @@ msgstr "Tạm dừng tải lên"
 msgid "Paused"
 msgstr "Đã tạm dừng"
 
-#: src/components/preview-content.tsx:149
+#: src/components/preview-content.tsx:150
 msgid "PDF preview of {name}"
 msgstr "Bản xem trước PDF của {name}"
 
@@ -4430,6 +4470,10 @@ msgstr "Cổng"
 msgid "Port must be between 1 and 65535."
 msgstr "Cổng phải nằm trong khoảng từ 1 đến 65535."
 
+#: src/components/pp-office-frame.tsx:125
+msgid "PP Office editor"
+msgstr "Trình soạn thảo PP Office"
+
 #: src/components/site-header.tsx:39
 #: src/routes/drive/account/preferences.tsx:23
 #: src/routes/drive/account/route.tsx:33
@@ -4440,8 +4484,8 @@ msgstr "Cổng phải nằm trong khoảng từ 1 đến 65535."
 msgid "Press D anywhere outside a text field to flip between light and dark."
 msgstr "Nhấn D ở bất kỳ đâu ngoài ô nhập văn bản để chuyển giữa giao diện sáng và tối."
 
-#: src/components/node-actions.tsx:135
-#: src/components/preview-content.tsx:431
+#: src/components/node-actions.tsx:138
+#: src/components/preview-content.tsx:432
 #: src/components/preview-panel.tsx:341
 msgid "Preview"
 msgstr "Xem trước"
@@ -4452,7 +4496,7 @@ msgstr "Xem trước"
 msgid "Preview {nodeName}"
 msgstr "Xem trước {nodeName}"
 
-#: src/components/preview-content.tsx:83
+#: src/components/preview-content.tsx:84
 msgid "Preview not available yet — it is generated shortly after upload."
 msgstr "Bản xem trước chưa sẵn sàng — nó được tạo ngay sau khi tải lên."
 
@@ -4500,7 +4544,7 @@ msgstr "Xuất bản"
 msgid "Publish “{nodeName}”"
 msgstr "Xuất bản “{nodeName}”"
 
-#: src/components/node-actions.tsx:255
+#: src/components/node-actions.tsx:278
 msgid "Publish…"
 msgstr "Xuất bản…"
 
@@ -4557,7 +4601,7 @@ msgstr "Trích dẫn"
 msgid "re-share"
 msgstr "chia sẻ lại"
 
-#: src/components/file-view.tsx:232
+#: src/components/file-view.tsx:237
 msgid "read-only"
 msgstr "chỉ đọc"
 
@@ -4576,7 +4620,7 @@ msgstr "Gần đây"
 msgid "referenced blobs"
 msgstr "blob được tham chiếu"
 
-#: src/components/folder-actions.tsx:215
+#: src/components/folder-actions.tsx:239
 #: src/routes/admin.open-files.tsx:94
 msgid "Refresh"
 msgstr "Làm mới"
@@ -4667,7 +4711,7 @@ msgstr "Xoá mật khẩu"
 msgid "Remove space avatar"
 msgstr "Xóa ảnh đại diện không gian"
 
-#: src/components/node-actions.tsx:225
+#: src/components/node-actions.tsx:248
 msgid "Remove star"
 msgstr "Bỏ gắn sao"
 
@@ -4700,7 +4744,7 @@ msgid "Removes “{spaceName}” and everything in it — every file, version, s
 msgstr "Xoá “{spaceName}” và mọi thứ bên trong — mọi tệp, phiên bản, chia sẻ và thành viên. Dữ liệu sẽ được giải phóng và không thể khôi phục. Tổ chức Logto của nó vẫn được giữ; hãy xoá cả trong Logto nếu công ty không còn nữa."
 
 #: src/components/nav-apps.tsx:318
-#: src/components/node-actions.tsx:264
+#: src/components/node-actions.tsx:287
 #: src/components/selection-bar.tsx:79
 #: src/routes/drive/$spaceId/index.tsx:765
 msgid "Rename"
@@ -4714,11 +4758,11 @@ msgstr "Đổi tên"
 msgid "Renamed to “{restored}” — the old name was taken."
 msgstr "Đã đổi tên thành “{restored}” — tên cũ đã được sử dụng."
 
-#: src/components/preview-content.tsx:442
+#: src/components/preview-content.tsx:443
 msgid "Rendered from the first {shown} of {total} — use Download for the rest."
 msgstr "Hiển thị từ {shown} đầu tiên trong {total} — dùng Tải xuống để xem phần còn lại."
 
-#: src/components/preview-content.tsx:439
+#: src/components/preview-content.tsx:440
 msgid "Rendered preview of {name}"
 msgstr "Bản xem trước đã hiển thị của {name}"
 
@@ -4888,8 +4932,8 @@ msgstr "Lưu tất cả"
 msgid "Save changes"
 msgstr "Lưu thay đổi"
 
-#: src/components/file-view.tsx:265
-#: src/components/file-view.tsx:274
+#: src/components/file-view.tsx:270
+#: src/components/file-view.tsx:279
 msgid "Save now"
 msgstr "Lưu ngay"
 
@@ -4907,9 +4951,13 @@ msgstr "Đã lưu"
 msgid "Saved {created} · {size}"
 msgstr "Đã lưu {created} · {size}"
 
-#: src/components/file-view.tsx:232
+#: src/components/file-view.tsx:237
 msgid "saved by OnlyOffice"
 msgstr "được lưu bởi OnlyOffice"
+
+#: src/components/pp-office-frame.tsx:41
+#~ msgid "saved by PP Office"
+#~ msgstr "PP Office đang lưu"
 
 #: src/components/settings/panes/account-general.tsx:216
 msgid "Saved to this browser only."
@@ -5028,7 +5076,7 @@ msgstr "Chọn một tệp hoặc thư mục để xem chi tiết."
 msgid "Select a space"
 msgstr "Chọn một không gian"
 
-#: src/components/folder-actions.tsx:182
+#: src/components/folder-actions.tsx:206
 msgid "Select all"
 msgstr "Chọn tất cả"
 
@@ -5128,10 +5176,10 @@ msgstr "Đã lưu cài đặt"
 msgid "Settings sections"
 msgstr "Mục cài đặt"
 
-#: src/components/editor-header.tsx:124
-#: src/components/editor-header.tsx:170
-#: src/components/editor-header.tsx:178
-#: src/components/node-actions.tsx:235
+#: src/components/editor-header.tsx:126
+#: src/components/editor-header.tsx:172
+#: src/components/editor-header.tsx:180
+#: src/components/node-actions.tsx:258
 #: src/components/preview-panel.tsx:360
 #: src/components/selection-bar.tsx:74
 #: src/components/share-dialog.tsx:575
@@ -5217,7 +5265,7 @@ msgstr "Xem cũ hơn"
 msgid "Showing {shown} of {total}"
 msgstr "Hiển thị {shown} trên {total}"
 
-#: src/components/preview-content.tsx:357
+#: src/components/preview-content.tsx:358
 msgid "Showing the first {shown} of {total} — use Download for the rest."
 msgstr "Đang hiển thị {shown} đầu tiên trong {total} — dùng Tải xuống để xem phần còn lại."
 
@@ -5307,11 +5355,11 @@ msgstr "Thiết bị đã đăng nhập"
 msgid "Size"
 msgstr "Kích thước"
 
-#: src/components/folder-actions.tsx:261
+#: src/components/folder-actions.tsx:285
 msgid "Size (largest)"
 msgstr "Kích thước (lớn nhất)"
 
-#: src/components/folder-actions.tsx:262
+#: src/components/folder-actions.tsx:286
 msgid "Size (smallest)"
 msgstr "Kích thước (nhỏ nhất)"
 
@@ -5343,7 +5391,7 @@ msgstr "Đã xảy ra lỗi từ phía chúng tôi. Thử lại sau giây lát."
 msgid "Sort ascending"
 msgstr "Sắp xếp tăng dần"
 
-#: src/components/folder-actions.tsx:190
+#: src/components/folder-actions.tsx:214
 #: src/components/settings/panes/account-general.tsx:195
 msgid "Sort by"
 msgstr "Sắp xếp theo"
@@ -5352,7 +5400,7 @@ msgstr "Sắp xếp theo"
 msgid "Sort descending"
 msgstr "Sắp xếp giảm dần"
 
-#: src/components/preview-content.tsx:434
+#: src/components/preview-content.tsx:435
 msgid "Source"
 msgstr "Mã nguồn"
 
@@ -5368,7 +5416,7 @@ msgstr "Đã xóa ảnh đại diện không gian"
 msgid "Space avatar updated"
 msgstr "Đã cập nhật ảnh đại diện không gian"
 
-#: src/components/folder-actions.tsx:227
+#: src/components/folder-actions.tsx:251
 msgid "Space information"
 msgstr "Thông tin không gian"
 
@@ -5413,7 +5461,7 @@ msgstr "Gắn sao một tệp từ menu ⋯ của tệp để giữ tệp ở đ
 msgid "Starred"
 msgstr "Đã gắn sao"
 
-#: src/components/new-document-dialog.tsx:79
+#: src/components/new-document-dialog.tsx:85
 msgid "Start from an empty page."
 msgstr "Bắt đầu từ một trang trống."
 
@@ -5500,11 +5548,11 @@ msgstr "Thư mục đội"
 msgid "Tell your colleagues what you work on"
 msgstr "Cho đồng nghiệp biết bạn đang làm gì"
 
-#: src/components/new-document-dialog.tsx:138
+#: src/components/new-document-dialog.tsx:150
 msgid "Template"
 msgstr "Mẫu"
 
-#: src/components/new-document-dialog.tsx:162
+#: src/components/new-document-dialog.tsx:174
 msgid "Templates could not be loaded; the document starts blank."
 msgstr "Không tải được mẫu; tài liệu sẽ bắt đầu trống."
 
@@ -5702,7 +5750,7 @@ msgstr "Địa chỉ này thuộc miền thư khác với miền của bạn"
 msgid "This app is already installed. Update it with this package instead?"
 msgstr "Ứng dụng này đã được cài. Cập nhật nó bằng gói này?"
 
-#: src/components/file-view.tsx:190
+#: src/components/file-view.tsx:195
 msgid "This app is not part of this installation"
 msgstr "Ứng dụng này không có trong bản cài đặt này"
 
@@ -5722,7 +5770,7 @@ msgstr "Ứng dụng này đã bị tắt"
 #~ msgid "This board has no columns yet"
 #~ msgstr "Bảng này chưa có cột nào"
 
-#: src/components/preview-content.tsx:153
+#: src/components/preview-content.tsx:154
 msgid "This browser can't display PDFs inline."
 msgstr "Trình duyệt này không thể hiển thị PDF trực tiếp."
 
@@ -5762,12 +5810,12 @@ msgstr "Tài liệu này không khả dụng"
 msgid "This file contains formatting the block editor cannot keep, such as raw HTML or footnotes. Saving rewrites the file without it. The original stays in version history, and you can restore it from there."
 msgstr "Tệp này chứa định dạng mà trình soạn thảo khối không giữ được, chẳng hạn HTML thô hoặc chú thích cuối trang. Khi lưu, tệp sẽ được ghi lại mà không có phần đó. Bản gốc vẫn nằm trong lịch sử phiên bản và bạn có thể khôi phục từ đó."
 
-#: src/components/preview-content.tsx:328
-#: src/components/preview-content.tsx:409
+#: src/components/preview-content.tsx:329
+#: src/components/preview-content.tsx:410
 msgid "This file is not text, so it cannot be previewed."
 msgstr "Tệp này không phải văn bản nên không thể xem trước."
 
-#: src/components/preview-content.tsx:558
+#: src/components/preview-content.tsx:559
 msgid "This file opens in the office editor."
 msgstr "Tệp này mở trong trình soạn thảo Office."
 
@@ -5775,7 +5823,7 @@ msgstr "Tệp này mở trong trình soạn thảo Office."
 msgid "This file was shared with you"
 msgstr "Tệp này đã được chia sẻ với bạn"
 
-#: src/components/drive-write.tsx:96
+#: src/components/drive-write.tsx:100
 msgid "this folder"
 msgstr "thư mục này"
 
@@ -5809,7 +5857,7 @@ msgstr "Hệ thống này"
 msgid "This install includes no apps."
 msgstr "Bản cài đặt này không có ứng dụng nào."
 
-#: src/components/file-view.tsx:193
+#: src/components/file-view.tsx:198
 msgid "This item belongs to an app that this version of PP Hub does not include. It can still be renamed, moved or deleted from the drive."
 msgstr "Mục này thuộc về một ứng dụng mà phiên bản PP Hub này không có. Bạn vẫn có thể đổi tên, di chuyển hoặc xoá nó khỏi kho tệp."
 
@@ -5854,8 +5902,8 @@ msgstr "Trang này không khả dụng"
 msgid "This site is password protected"
 msgstr "Trang này được bảo vệ bằng mật khẩu"
 
-#: src/components/drive-write.tsx:96
-#: src/components/drive-write.tsx:178
+#: src/components/drive-write.tsx:100
+#: src/components/drive-write.tsx:182
 #: src/routes/drive/$spaceId/home.tsx:64
 #: src/routes/drive/$spaceId/index.tsx:360
 msgid "this space"
@@ -5873,7 +5921,7 @@ msgstr "Không gian này không có quản trị viên"
 msgid "This tab"
 msgstr "Tab này"
 
-#: src/components/preview-content.tsx:178
+#: src/components/preview-content.tsx:179
 msgid "This video can't be played here — use Download."
 msgstr "Không thể phát video này tại đây — hãy dùng Tải xuống."
 
@@ -6080,7 +6128,7 @@ msgstr "Đã gỡ xuất bản"
 msgid "Unsaved changes"
 msgstr "Thay đổi chưa lưu"
 
-#: src/components/new-document-dialog.tsx:70
+#: src/components/new-document-dialog.tsx:76
 #: src/components/nodes/page-node-views.tsx:14
 #: src/lib/collab/page-store.ts:47
 msgid "Untitled"
@@ -6094,7 +6142,7 @@ msgstr "Không tiêu đề"
 #~ msgid "Untitled checklist"
 #~ msgstr "Danh sách việc chưa đặt tên"
 
-#: src/components/new-document-dialog.tsx:64
+#: src/components/new-document-dialog.tsx:70
 msgid "Untitled document"
 msgstr "Tài liệu không tên"
 
@@ -6106,11 +6154,11 @@ msgstr "Tệp không tên"
 msgid "Untitled heading"
 msgstr "Tiêu đề chưa đặt tên"
 
-#: src/components/new-document-dialog.tsx:68
+#: src/components/new-document-dialog.tsx:74
 msgid "Untitled presentation"
 msgstr "Bản trình chiếu không tên"
 
-#: src/components/new-document-dialog.tsx:66
+#: src/components/new-document-dialog.tsx:72
 msgid "Untitled spreadsheet"
 msgstr "Bảng tính không tên"
 
@@ -6150,7 +6198,7 @@ msgstr "Tải lên hình ảnh"
 msgid "Upload app"
 msgstr "Tải lên ứng dụng"
 
-#: src/components/drive-write.tsx:122
+#: src/components/drive-write.tsx:126
 msgid "Upload cancelled"
 msgstr "Đã huỷ tải lên"
 
@@ -6161,11 +6209,11 @@ msgstr "Đã huỷ tải lên"
 msgid "Upload failed"
 msgstr "Tải lên thất bại"
 
-#: src/components/folder-actions.tsx:115
+#: src/components/folder-actions.tsx:117
 msgid "Upload files"
 msgstr "Tải tệp lên"
 
-#: src/components/folder-actions.tsx:123
+#: src/components/folder-actions.tsx:125
 msgid "Upload folder"
 msgstr "Tải thư mục lên"
 
@@ -6197,7 +6245,7 @@ msgstr "Tải lên, sắp xếp và chia sẻ tệp, kèm lịch sử phiên b�
 #~ msgid "Uploaded"
 #~ msgstr "Đã tải lên"
 
-#: src/components/drive-write.tsx:129
+#: src/components/drive-write.tsx:133
 msgid "Uploading {count, plural, one {# file} other {# files}} to {label}"
 msgstr "Đang tải {count, plural, one {# tệp} other {# tệp}} lên {label}"
 
@@ -6277,10 +6325,10 @@ msgstr "Lịch sử phiên bản"
 msgid "versions"
 msgstr "phiên bản"
 
-#: src/components/editor-header.tsx:130
-#: src/components/editor-header.tsx:189
-#: src/components/editor-header.tsx:198
-#: src/components/node-actions.tsx:195
+#: src/components/editor-header.tsx:132
+#: src/components/editor-header.tsx:191
+#: src/components/editor-header.tsx:200
+#: src/components/node-actions.tsx:217
 #: src/components/preview-modal.tsx:162
 #: src/components/preview-panel.tsx:367
 #: src/components/preview-panel.tsx:411
@@ -6317,7 +6365,7 @@ msgstr "Video"
 msgid "view"
 msgstr "xem"
 
-#: src/components/folder-actions.tsx:204
+#: src/components/folder-actions.tsx:228
 #: src/components/settings/panes/account-general.tsx:188
 #: src/components/version-list.tsx:122
 msgid "View"
@@ -6467,7 +6515,7 @@ msgstr "Bạn đã tạo"
 msgid "You deleted"
 msgstr "Bạn đã xoá"
 
-#: src/components/preview-content.tsx:549
+#: src/components/preview-content.tsx:550
 msgid "You do not have access to this file."
 msgstr "Bạn không có quyền truy cập tệp này."
 

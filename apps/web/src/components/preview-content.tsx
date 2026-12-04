@@ -17,6 +17,7 @@ import {
   isHtmlFile,
   isMarkdownFile,
   isOfficeFile,
+  isPPOfficeFile,
   isTextFile,
   previewKind,
   previewUrl,
@@ -551,7 +552,7 @@ function PreviewBody({ node }: { node: Node }) {
     );
   }
 
-  if (isOfficeFile(node.name)) {
+  if (isPPOfficeFile(node) || isOfficeFile(node.name)) {
     return (
       <Message>
         <span>

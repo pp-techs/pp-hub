@@ -86,7 +86,7 @@ func TestMainCSPFramesTheArtifactOrigin(t *testing.T) {
 	if err := os.WriteFile(filepath.Join(dir, "index.html"), []byte("<!doctype html>"), 0o644); err != nil {
 		t.Fatal(err)
 	}
-	app, err := NewWebApp(dir, "", "https://drive.example", "https://art.example")
+	app, err := NewWebApp(dir, "", "https://drive.example", "https://art.example", "")
 	if err != nil {
 		t.Fatal(err)
 	}

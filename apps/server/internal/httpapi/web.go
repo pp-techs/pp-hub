@@ -48,6 +48,9 @@ type WebApp struct {
 	// (/p/<token>) and never a form target. Empty when sites are served
 	// under /a/ here, which frame-src 'self' already covers.
 	artifactSrc string
+	// ppOfficeSrc is PP_PPOFFICE_URL, framed by its editor and never a form
+	// target. Empty when PP Office is off.
+	ppOfficeSrc string
 	// hsts is whether Strict-Transport-Security is sent: only when the
 	// public address is https, since the header means nothing over http.
 	hsts     bool
@@ -57,7 +60,7 @@ type WebApp struct {
 // NewWebApp opens the bundle in dir. It fails when dir has no index.html, so
 // a wrong PP_WEB_DIR is a startup error rather than a site that answers 404
 // to everything.
-func NewWebApp(dir, onlyOfficeURL, externalURL, artifactURL string) (*WebApp, error) {
+func NewWebApp(dir, onlyOfficeURL, externalURL, artifactURL, ppOfficeURL string) (*WebApp, error) {
 	root := os.DirFS(dir)
 	info, err := fs.Stat(root, "index.html")
 	if err != nil {
@@ -73,6 +76,7 @@ func NewWebApp(dir, onlyOfficeURL, externalURL, artifactURL string) (*WebApp, er
 		indexTime:   info.ModTime(),
 		frameSrc:    strings.TrimSpace(onlyOfficeURL),
 		artifactSrc: strings.TrimSpace(artifactURL),
+		ppOfficeSrc: strings.TrimSpace(ppOfficeURL),
 		hsts:        strings.HasPrefix(externalURL, "https://"),
 		// Vite emits content-hashed names, so compressing on the fly costs
 		// one pass per cold cache entry and nothing after.
@@ -220,6 +224,9 @@ func (a *WebApp) csp(host string) string {
 	if a.frameSrc != "" {
 		frame += " " + a.frameSrc
 		form += " " + a.frameSrc
+	}
+	if a.ppOfficeSrc != "" {
+		frame += " " + a.ppOfficeSrc
 	}
 	img := "'self' data: blob:"
 	if a.artifactSrc != "" {

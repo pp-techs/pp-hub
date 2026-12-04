@@ -11,10 +11,11 @@ import (
 	"strings"
 	"time"
 
-	"github.com/jackc/pgx/v5/pgtype"
 	"github.com/jackc/pgx/v5"
+	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/audit"
+	"github.com/nhatbui/pp-hub/apps/server/internal/fs"
 	"github.com/nhatbui/pp-hub/apps/server/internal/share"
 	"github.com/nhatbui/pp-hub/apps/server/internal/store"
 	"github.com/nhatbui/pp-hub/apps/server/internal/users"
@@ -391,6 +392,10 @@ func (s *Server) handleEditSession(w http.ResponseWriter, r *http.Request) {
 // among them: Document Server's PDF editor views, annotates and fills them
 // (`/hosting/wopi/pdf/{view,edit}` in its discovery).
 func isOfficeNode(node store.Node, mime string) bool {
+	// Its bytes are a placeholder, whatever it has been renamed to.
+	if fs.IsPPOffice(mime) {
+		return false
+	}
 	if isOfficeMime(mime) {
 		return true
 	}

@@ -109,6 +109,12 @@ services:
       # a version to the file's history.
       PP_OFFICE_AUTOSAVE_INTERVAL: "${PP_OFFICE_AUTOSAVE_INTERVAL:-5m}"
       PP_OFFICE_AGENT_SOCKET: /run/office-agent/office-agent.sock
+      # Optional PP Office editor (.ppdoc/.ppsheet), run as its own service.
+      # Set all three or none; unset keeps it off. The URL is the origin that
+      # both the browser and this server reach.
+      PP_PPOFFICE_URL: "${PP_PPOFFICE_URL:-}"
+      PP_PPOFFICE_SECRET: "${PP_PPOFFICE_SECRET:-}"
+      PP_PPOFFICE_API_KEY: "${PP_PPOFFICE_API_KEY:-}"
 
       # Whoever signs in with this address becomes an instance admin, on
       # every sign-in. Without it a fresh install has no administrator and no

@@ -31,6 +31,8 @@ type copyOp struct {
 	pages []copiedPage
 	// versions are the versions written, for the version hook after commit.
 	versions []copiedVersion
+	// officeDocs are the PP Office documents made, deleted if the copy fails.
+	officeDocs []string
 }
 
 type copiedPage struct {

@@ -15,7 +15,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
-import { capsOf, exportDocumentUrl, isMarkdownFile, type Node } from "@/lib/api";
+import { capsOf, exportDocumentUrl, isMarkdownFile, isPPOfficeFile, type Node } from "@/lib/api";
 import { useMe, useSpaces } from "@/lib/queries";
 import { useUiStore } from "@/lib/ui-store";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@workspace/ui/components/tooltip";
@@ -69,7 +69,9 @@ export function EditorHeader({
   const dir = driveDir === undefined ? node?.parent_id : (driveDir ?? undefined);
   const isMobile = useIsMobile();
   const canShare = !!node && capsOf(node).share;
-  const canVersions = hasBytes && !guest;
+  // PP Office keeps its own history; the drive's only holds a placeholder.
+  const versioned = hasBytes && !(node && isPPOfficeFile(node));
+  const canVersions = versioned && !guest;
   const canDownload = hasBytes && !!node && capsOf(node).download;
   const isMarkdown = !!node && isMarkdownFile(node);
 
@@ -179,7 +181,7 @@ export function EditorHeader({
             </TooltipContent>
           </Tooltip>
         )}
-        {!isMobile && hasBytes && !guest && (
+        {!isMobile && versioned && !guest && (
           <Tooltip>
             <TooltipTrigger
               render={

@@ -69,6 +69,11 @@ type Config struct {
 	OnlyOfficeURL    string // OnlyOffice Document Server base URL (browser-facing)
 	OnlyOfficeIntURL string // OnlyOffice as reachable from the server/worker (container network)
 	WopiServerURL    string // base URL OnlyOffice uses to call this server (container network)
+	// PP Office (PoC): all three set, or the feature is off. PPOfficeURL is an
+	// origin the browser frames and this server calls.
+	PPOfficeURL    string
+	PPOfficeSecret string
+	PPOfficeAPIKey string
 	// OnlyOfficeJWTSecret is the Document Server's JWT_SECRET. It is its own
 	// variable rather than a DeriveKey subkey because the other holder is a
 	// third-party container configured from compose, which cannot run our
@@ -214,6 +219,9 @@ func Load() (*Config, error) {
 		OnlyOfficeJWTSecret:    []byte(os.Getenv("PP_ONLYOFFICE_JWT_SECRET")),
 		OfficeAutosaveInterval: autosave,
 		OfficeAgentSocket:      strings.TrimSpace(os.Getenv("PP_OFFICE_AGENT_SOCKET")),
+		PPOfficeURL:            strings.TrimRight(strings.TrimSpace(os.Getenv("PP_PPOFFICE_URL")), "/"),
+		PPOfficeSecret:         os.Getenv("PP_PPOFFICE_SECRET"),
+		PPOfficeAPIKey:         os.Getenv("PP_PPOFFICE_API_KEY"),
 		MaxUploadBytes:         maxUpload,
 		BlobScrubBytesPerDay:   scrubPerDay,
 		MaxPublicationBytes:    maxPublication,
@@ -277,6 +285,9 @@ func Load() (*Config, error) {
 	if err := c.validateArtifactURL(); err != nil {
 		return nil, err
 	}
+	if err := c.validatePPOffice(); err != nil {
+		return nil, err
+	}
 	if err := c.validateBlobBackend(); err != nil {
 		return nil, err
 	}
@@ -311,6 +322,23 @@ func (c *Config) validateArtifactURL() error {
 		return fmt.Errorf("PP_ARTIFACT_URL must be https:// when PP_EXTERNAL_URL is")
 	}
 	c.ArtifactURL = art.Scheme + "://" + art.Host
+	return nil
+}
+
+// validatePPOffice refuses a half-configured PP Office, and a URL that is not
+// a bare origin: its pages use absolute paths, and the CSP names an origin.
+func (c *Config) validatePPOffice() error {
+	if c.PPOfficeURL == "" && c.PPOfficeSecret == "" && c.PPOfficeAPIKey == "" {
+		return nil
+	}
+	if c.PPOfficeURL == "" || c.PPOfficeSecret == "" || c.PPOfficeAPIKey == "" {
+		return fmt.Errorf("PP_PPOFFICE_URL, PP_PPOFFICE_SECRET and PP_PPOFFICE_API_KEY must be set together")
+	}
+	u, err := url.Parse(c.PPOfficeURL)
+	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") ||
+		u.Path != "" || u.RawQuery != "" || u.User != nil || strings.ContainsAny(u.Host, " ;,'") {
+		return fmt.Errorf("PP_PPOFFICE_URL must be an origin like http://localhost:8787")
+	}
 	return nil
 }
 

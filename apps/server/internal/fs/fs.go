@@ -73,6 +73,7 @@ type Service struct {
 	onRestore RestoreHook
 	retention func() int
 	ext       ExtHooks
+	ppOffice  PPOfficeCopier
 }
 
 // SetExtHooks registers the extension host. Without one, an extension node
@@ -360,6 +361,11 @@ func (s *Service) putFile(
 			}
 			if node.Kind != store.NodeKindFile {
 				return ErrNotFile
+			}
+			if _, err := s.q.GetOfficeDoc(ctx, node.ID); err == nil {
+				return ErrPPOfficeReplace
+			} else if !errors.Is(err, pgx.ErrNoRows) {
+				return err
 			}
 			if check != nil {
 				if err := check(ctx, s.q, node); err != nil {
@@ -915,6 +921,7 @@ func (s *Service) Copy(ctx context.Context, nodeID, destParent pgtype.UUID, crea
 		return s.writeCopiedPages(ctx, op)
 	})
 	if err != nil {
+		s.discardPPOffice(ctx, op.officeDocs)
 		return store.Node{}, err
 	}
 	// After the commit: the hook enqueues preview and text jobs another
@@ -976,6 +983,15 @@ func (s *Service) copyInto(
 		return created, nil
 	}
 
+	office, err := s.q.GetOfficeDoc(ctx, src.ID)
+	isOffice := err == nil
+	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
+		return store.Node{}, err
+	}
+	if isOffice && s.ppOffice == nil {
+		return store.Node{}, ErrPPOfficeCopy
+	}
+
 	// File: a new node whose version points at the same blob. The version
 	// row is the new reference; a trigger counts it. A block document's
 	// attachments come along the same way, so its `attachment:` references
@@ -986,6 +1002,9 @@ func (s *Service) copyInto(
 	}
 	if !src.CurrentVersionID.Valid {
 		return created, nil
+	}
+	if isOffice {
+		return created, s.copyPPOffice(ctx, op, src, created, office)
 	}
 	current, err := s.q.GetVersion(ctx, src.CurrentVersionID)
 	if err != nil {

@@ -33,6 +33,7 @@ import (
 	"github.com/nhatbui/pp-hub/apps/server/internal/officeedit"
 	"github.com/nhatbui/pp-hub/apps/server/internal/orgsync"
 	"github.com/nhatbui/pp-hub/apps/server/internal/personal"
+	"github.com/nhatbui/pp-hub/apps/server/internal/ppoffice"
 	"github.com/nhatbui/pp-hub/apps/server/internal/preview"
 	"github.com/nhatbui/pp-hub/apps/server/internal/publish"
 	"github.com/nhatbui/pp-hub/apps/server/internal/share"
@@ -302,7 +303,7 @@ func run() error {
 	// is API-only and something else (Vite in development) serves the bundle.
 	var web *httpapi.WebApp
 	if cfg.WebDir != "" {
-		web, err = httpapi.NewWebApp(cfg.WebDir, cfg.OnlyOfficeURL, cfg.ExternalURL, cfg.ArtifactURL)
+		web, err = httpapi.NewWebApp(cfg.WebDir, cfg.OnlyOfficeURL, cfg.ExternalURL, cfg.ArtifactURL, cfg.PPOfficeURL)
 		if err != nil {
 			return err
 		}
@@ -314,7 +315,13 @@ func run() error {
 	if cfg.OfficeAgentSocket != "" {
 		officeEditor = officeedit.NewClient(cfg.OfficeAgentSocket)
 	}
+	ppOffice := ppoffice.New(cfg.PPOfficeURL, cfg.PPOfficeSecret, cfg.PPOfficeAPIKey)
+	if ppOffice != nil {
+		fsSvc.SetPPOfficeCopier(ppOffice)
+		go ppOffice.RunDeletions(ctx, queries)
+	}
 	api := httpapi.NewServer(httpapi.Deps{
+		PPOffice:       ppOffice,
 		Auth:           authSvc,
 		Spaces:         spacesSvc,
 		FS:             fsSvc,
@@ -344,6 +351,9 @@ func run() error {
 		Publish:        publishSvc,
 		OfficeSaver:    officeSaver,
 	})
+	if ppOffice != nil {
+		go api.RunPPOfficeAccess(ctx)
+	}
 	srv := &http.Server{
 		Addr:              cfg.Addr,
 		Handler:           api.Router(),

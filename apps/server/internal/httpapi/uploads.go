@@ -374,7 +374,8 @@ func (s *Server) commitUpload(w http.ResponseWriter, r *http.Request, up store.U
 	}
 	node, ver, err := s.fs.PutStagedFile(ctx, t.spaceID, t.parentID, t.nodeID, t.name, s.uploads.Path(up), u.ID)
 	if err != nil {
-		if errors.Is(err, fs.ErrQuotaExceeded) || errors.Is(err, fs.ErrNotFound) || errors.Is(err, fs.ErrNotFile) {
+		if errors.Is(err, fs.ErrQuotaExceeded) || errors.Is(err, fs.ErrNotFound) || errors.Is(err, fs.ErrNotFile) ||
+			errors.Is(err, fs.ErrPPOfficeReplace) {
 			s.dropUpload(ctx, up)
 		}
 		s.nodeError(w, r, err)

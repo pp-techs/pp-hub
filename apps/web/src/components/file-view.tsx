@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { Navigate } from "@tanstack/react-router";
 import { Suspense, useCallback, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { Puzzle, Save } from "lucide-react";
@@ -13,7 +14,7 @@ import {
   EmptyMedia,
   EmptyTitle,
 } from "@workspace/ui/components/empty";
-import { capsOf, isMarkdownFile, isOfficeFile, type Node } from "@/lib/api";
+import { capsOf, isMarkdownFile, isOfficeFile, isPPOfficeFile, type Node } from "@/lib/api";
 import { nodeOptions } from "@/lib/queries";
 import type { FileSearch } from "@/lib/open-file";
 import { useSaveNode, useSaveShortcut } from "@/lib/use-save-node";
@@ -127,6 +128,7 @@ function FileBody({
     nodeId,
     visible &&
       !!node.data &&
+      !isPPOfficeFile(node.data) &&
       (isMarkdownFile(node.data) || isOfficeFile(node.data.name)) &&
       capsOf(node.data).edit,
   );
@@ -148,6 +150,9 @@ function FileBody({
         </>
       ) : node.data.kind === "ext" ? (
         <ExtEditor node={node.data} subject={subject} thread={thread} />
+      ) : isPPOfficeFile(node.data) ? (
+        // It has a page of its own; this covers an address typed or kept from before.
+        visible && <Navigate to="/office/$nodeId" params={{ nodeId: node.data.id }} replace />
       ) : isMarkdownFile(node.data) ? (
         <DocEditor node={node.data} thread={thread} onSettled={settled} />
       ) : isOfficeFile(node.data.name) ? (

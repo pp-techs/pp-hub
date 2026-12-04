@@ -53,6 +53,9 @@ export const keys = {
   publication: (nodeId: string) => ["publication", nodeId] as const,
   publicPublication: (token: string) => ["public-publication", token] as const,
   users: ["users"] as const,
+  ppOffice: ["pp-office"] as const,
+  // Not under "nodes": invalidating a node must not mint a new session.
+  ppOfficeSession: (nodeId: string) => ["pp-office-session", nodeId] as const,
   // People/group caches live under their own roots, NOT under "spaces":
   // invalidating keys.spaces must not wipe them (prefix matching).
   members: (spaceId: string) => ["members", spaceId] as const,

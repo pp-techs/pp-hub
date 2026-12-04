@@ -27,6 +27,7 @@ import {
   useCreateTeamFolder,
   useMoveNode,
   useNode,
+  usePPOfficeEnabled,
   useSpace,
 } from "@/lib/queries";
 import { useUiStore } from "@/lib/ui-store";
@@ -38,6 +39,8 @@ export interface DriveWrite extends WriteTarget {
   pasteable: Node[];
   newFolder: () => void;
   newDocument: (kind: DocumentKind) => void;
+  /** Whether the instance offers PP Office documents. */
+  ppOfficeEnabled: boolean;
   /**
    * True only for a space admin looking at the space root: the server rejects
    * anyone else with a 403, and a team folder always lands at the top level,
@@ -85,6 +88,7 @@ export function DriveWriteProvider({ children }: { children: ReactNode }) {
   const mkdir = useCreateFolder(spaceId ?? "", dir);
   const mkteam = useCreateTeamFolder(spaceId ?? "");
   const mkdoc = useCreateDocument(spaceId ?? "", dir);
+  const ppOfficeEnabled = usePPOfficeEnabled();
   const fileRef = useRef<HTMLInputElement>(null);
   const folderRef = useRef<HTMLInputElement>(null);
   const [newFolderOpen, setNewFolderOpen] = useState(false);
@@ -220,6 +224,7 @@ export function DriveWriteProvider({ children }: { children: ReactNode }) {
       pasteable,
       newFolder: () => setNewFolderOpen(true),
       newDocument,
+      ppOfficeEnabled,
       // A team folder belongs to the space, so only a space admin may start
       // one; the server answers everyone else with a 403.
       canCreateTeamFolder: space?.is_admin === true && target.dir === undefined,
@@ -228,7 +233,7 @@ export function DriveWriteProvider({ children }: { children: ReactNode }) {
       uploadFolder: () => folderRef.current?.click(),
       paste,
     }),
-    [target, pasteable, paste, space?.is_admin, newTeamFolder, newDocument],
+    [target, pasteable, paste, space?.is_admin, newTeamFolder, newDocument, ppOfficeEnabled],
   );
 
   return (

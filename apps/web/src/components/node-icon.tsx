@@ -95,6 +95,8 @@ const BY_EXT: Record<string, string> = {
   // Documents
   pdf: "file-type-pdf2",
   doc: "file-type-word",
+  ppdoc: "file-type-word",
+  ppsheet: "file-type-excel",
   docx: "file-type-word",
   odt: "file-type-word",
   rtf: "file-type-word",
