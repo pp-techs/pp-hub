@@ -11,6 +11,10 @@ Versions up to and including 0.14.1 predate this changelog; see the
 
 <!-- `bun run version-packages` adds each release's section from its changesets; edit it in the Version Packages PR. -->
 
+## [2.1.0] — 2026-12-04
+
+Experimental: PP Office documents and spreadsheets, and a PP Office copy of an existing .docx or .xlsx. Set `PP_PPOFFICE_URL`, `PP_PPOFFICE_SECRET` and `PP_PPOFFICE_API_KEY` to offer them; unset, nothing changes. Adds a database migration that is applied automatically. Needs PP Office 0.1.0 or later. Lost access is revoked in open editors within seconds (5 minutes at worst), and they take pp-hub's colours. OnlyOffice stays, and is still needed for PDF editing and presentations. PP Office files open in a browser tab of their own, without the drive around the editor.
+
 ## [2.0.1] — 2026-11-30
 
 Restoring an older version of an office document is refused while someone has it open in the editor. Before, the restore dropped the editor session and cleared its lock; unsaved edits were lost and the editor reopened a stale backup copy. Close the editor, then restore.
