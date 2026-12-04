@@ -249,8 +249,8 @@ func (s *Server) handlePPOfficeSession(w http.ResponseWriter, r *http.Request) {
 		Error(w, r, err)
 		return
 	}
-	s.ppSessions.record(ppSessionKey{u.ID, node.ID},
-		ppIssued{doc: doc.DocID, grant: grant, expires: session.Expires})
+	s.ppSessions.record(ppSessionKey{user: u.ID, node: node.ID, grant: grant},
+		ppIssued{doc: doc.DocID, expires: session.Expires})
 	s.audit.RecordRead(r, audit.Read{Kind: audit.KindFileViewed, User: u, Node: node})
 	w.Header().Set("Cache-Control", "no-store")
 	writeJSON(w, http.StatusOK, map[string]any{

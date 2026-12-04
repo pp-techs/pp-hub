@@ -17,11 +17,15 @@ import (
 // How long an open editor may keep access its holder has just lost.
 const ppOfficeAccessEvery = 10 * time.Second
 
-type ppSessionKey struct{ user, node pgtype.UUID }
+// The grant is part of the key: a renewal with less access must not hide that
+// an earlier token with more still works.
+type ppSessionKey struct {
+	user, node pgtype.UUID
+	grant      ppoffice.Grant
+}
 
 type ppIssued struct {
 	doc     string
-	grant   ppoffice.Grant
 	expires time.Time
 }
 
@@ -87,7 +91,7 @@ func (s *Server) sweepPPOfficeAccess(ctx context.Context) {
 		return
 	}
 	for k, v := range s.ppSessions.current(time.Now()) {
-		changed, err := s.ppAccessChanged(ctx, k, v.grant)
+		changed, err := s.ppAccessChanged(ctx, k)
 		if err != nil {
 			slog.WarnContext(ctx, "pp office access check failed", "doc", v.doc, "err", err)
 			continue
@@ -105,7 +109,7 @@ func (s *Server) sweepPPOfficeAccess(ctx context.Context) {
 }
 
 // ppAccessChanged reports whether k's holder would no longer be given had.
-func (s *Server) ppAccessChanged(ctx context.Context, k ppSessionKey, had ppoffice.Grant) (bool, error) {
+func (s *Server) ppAccessChanged(ctx context.Context, k ppSessionKey) (bool, error) {
 	user, err := s.store.GetUser(ctx, k.user)
 	if errors.Is(err, pgx.ErrNoRows) {
 		return true, nil
@@ -125,5 +129,5 @@ func (s *Server) ppAccessChanged(ctx context.Context, k ppSessionKey, had ppoffi
 		return false, err
 	}
 	now := ppoffice.Grant{Mode: ppOfficeMode(caps), Download: caps.Download}
-	return user.SuspendedAt.Valid || !caps.View || now != had, nil
+	return user.SuspendedAt.Valid || !caps.View || now != k.grant, nil
 }

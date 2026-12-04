@@ -514,7 +514,9 @@ function PreviewBody({ node }: { node: Node }) {
   // worker *stored* — and it stores one thumbnail for images, PDFs and video
   // alike — which is not enough to choose between <img>, <object> and <video>.
   // What the browser can render inline is a property of the MIME type.
-  if (canRead) {
+  // A PP Office file's bytes are a placeholder, whatever it has been renamed to.
+  const isPPOffice = isPPOfficeFile(node);
+  if (canRead && !isPPOffice) {
     // Text goes first and by name: the stored MIME says `.ts` is video/mp2t
     // and `.go` is an opaque download, neither of which is what is in the file.
     // HTML ahead of the general text check: it is text too (`isTextFile` is
@@ -529,7 +531,7 @@ function PreviewBody({ node }: { node: Node }) {
   }
   // A markdown document reads as what it is, laid out the way the editor
   // shows it, rather than as its source text. Same capability as the bytes.
-  if (canRead && isMarkdownFile(node)) {
+  if (canRead && !isPPOffice && isMarkdownFile(node)) {
     return <NodeMarkdownView node={node} className="px-8 py-6" />;
   }
   // eslint-disable-next-line lingui/no-unlocalized-strings -- MIME type prefix
@@ -540,7 +542,7 @@ function PreviewBody({ node }: { node: Node }) {
   // `?kind=text` on view like the file itself. Asking for it without the
   // capability is a guaranteed 403 rendered as "preview not ready", which is
   // a lie about why.
-  if (canRead && previewKind(node.mime) === "text") {
+  if (canRead && !isPPOffice && previewKind(node.mime) === "text") {
     // eslint-disable-next-line lingui/no-unlocalized-strings -- preview artifact kind
     return <TextPreview url={previewUrl(node, "text")} />;
   }
@@ -552,7 +554,7 @@ function PreviewBody({ node }: { node: Node }) {
     );
   }
 
-  if (isPPOfficeFile(node) || isOfficeFile(node.name)) {
+  if (isPPOffice || isOfficeFile(node.name)) {
     return (
       <Message>
         <span>

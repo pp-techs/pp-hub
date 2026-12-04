@@ -39,6 +39,7 @@ import {
 import { openFile } from "@/lib/open-file";
 import { queryClient } from "@/lib/query-client";
 import { keys } from "@/lib/queries/keys";
+import { usePPOfficeEnabled } from "@/lib/queries/pp-office";
 import type { OpenPanel } from "@/lib/ui-store";
 import { ShareDialog } from "@/components/share-dialog";
 import { ConvertTeamFolderDialog } from "@/components/convert-team-folder-dialog";
@@ -397,6 +398,9 @@ export function useNodeActions(
     onClipboard,
     onDeleteRequest,
   } = handlers;
+  // `nodeActions` reads this from the cache; subscribing rebuilds the list once
+  // it has loaded.
+  const ppOffice = usePPOfficeEnabled();
   return useMemo(
     () => nodeActions(node, handlers, openPanel, starred, canWriteHere),
     // The handlers bag is reassembled per render; the functions in it are the
@@ -415,6 +419,7 @@ export function useNodeActions(
       openPanel,
       starred,
       canWriteHere,
+      ppOffice,
     ],
   );
 }

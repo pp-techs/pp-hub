@@ -336,7 +336,7 @@ func (c *Config) validatePPOffice() error {
 	}
 	u, err := url.Parse(c.PPOfficeURL)
 	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") ||
-		u.Path != "" || u.RawQuery != "" || u.User != nil || strings.ContainsAny(u.Host, " ;,'") {
+		u.Path != "" || strings.ContainsAny(c.PPOfficeURL, "?#") || u.User != nil || strings.ContainsAny(u.Host, " ;,'") {
 		return fmt.Errorf("PP_PPOFFICE_URL must be an origin like http://localhost:8787")
 	}
 	return nil

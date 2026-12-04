@@ -761,7 +761,7 @@ msgstr "Add people or groups…"
 msgid "Add someone to this group…"
 msgstr "Add someone to this group…"
 
-#: src/components/node-actions.tsx:248
+#: src/components/node-actions.tsx:249
 msgid "Add star"
 msgstr "Add star"
 
@@ -1484,7 +1484,7 @@ msgstr "Convert"
 msgid "Convert to PP Office"
 msgstr "Convert to PP Office"
 
-#: src/components/node-actions.tsx:207
+#: src/components/node-actions.tsx:208
 msgid "Convert to PP Office…"
 msgstr "Convert to PP Office…"
 
@@ -1492,7 +1492,7 @@ msgstr "Convert to PP Office…"
 msgid "Convert to team folder"
 msgstr "Convert to team folder"
 
-#: src/components/node-actions.tsx:316
+#: src/components/node-actions.tsx:317
 msgid "Convert to team folder…"
 msgstr "Convert to team folder…"
 
@@ -1513,7 +1513,7 @@ msgid "Copied as “{copyName}”"
 msgstr "Copied as “{copyName}”"
 
 #: src/components/block-handle.tsx:216
-#: src/components/node-actions.tsx:345
+#: src/components/node-actions.tsx:346
 #: src/components/publish-dialog.tsx:295
 #: src/components/settings/panes/agent-access-section.tsx:105
 #: src/components/settings/panes/agent-access-section.tsx:204
@@ -2032,7 +2032,7 @@ msgstr "Current"
 msgid "Current access"
 msgstr "Current access"
 
-#: src/components/node-actions.tsx:335
+#: src/components/node-actions.tsx:336
 msgid "Cut"
 msgstr "Cut"
 
@@ -2279,7 +2279,7 @@ msgstr "download"
 #: src/components/editor-header.tsx:220
 #: src/components/editor-header.tsx:247
 #: src/components/editor-header.tsx:256
-#: src/components/node-actions.tsx:175
+#: src/components/node-actions.tsx:176
 #: src/components/preview-modal.tsx:137
 #: src/components/preview-panel.tsx:351
 #: src/components/selection-bar.tsx:69
@@ -2297,7 +2297,7 @@ msgstr "Download {nodeName}"
 msgid "Download all"
 msgstr "Download all"
 
-#: src/components/node-actions.tsx:231
+#: src/components/node-actions.tsx:232
 #: src/components/selection-bar.tsx:69
 msgid "Download as .zip"
 msgstr "Download as .zip"
@@ -2356,7 +2356,7 @@ msgstr "edit"
 
 #: src/components/comments/comments-popover.tsx:594
 #: src/components/doc-editor/doc-editor.tsx:238
-#: src/components/node-actions.tsx:165
+#: src/components/node-actions.tsx:166
 msgid "Edit"
 msgstr "Edit"
 
@@ -2580,7 +2580,7 @@ msgstr "Export CSV"
 
 #: src/components/editor-header.tsx:149
 #: src/components/editor-header.tsx:236
-#: src/components/node-actions.tsx:189
+#: src/components/node-actions.tsx:190
 msgid "Export with images (.zip)"
 msgstr "Export with images (.zip)"
 
@@ -3002,7 +3002,7 @@ msgstr "In trash"
 msgid "Included with edit"
 msgstr "Included with edit"
 
-#: src/components/node-actions.tsx:241
+#: src/components/node-actions.tsx:242
 msgid "Information"
 msgstr "Information"
 
@@ -3459,7 +3459,7 @@ msgstr "Lowercase letters, numbers and dashes. Leave empty for none."
 msgid "Mail"
 msgstr "Mail"
 
-#: src/components/node-actions.tsx:354
+#: src/components/node-actions.tsx:355
 msgid "Make a copy"
 msgstr "Make a copy"
 
@@ -3646,13 +3646,13 @@ msgstr "Move “{name}”"
 #: src/components/doc-editor/page-tree-panel.tsx:370
 #: src/components/nav-apps.tsx:346
 #: src/components/nav-apps.tsx:348
-#: src/components/node-actions.tsx:364
+#: src/components/node-actions.tsx:365
 #: src/routes/drive/$spaceId/index.tsx:802
 #: src/routes/drive/$spaceId/index.tsx:811
 msgid "Move to trash"
 msgstr "Move to trash"
 
-#: src/components/node-actions.tsx:298
+#: src/components/node-actions.tsx:299
 msgid "Move to…"
 msgstr "Move to…"
 
@@ -3943,7 +3943,7 @@ msgstr "No one matches these filters."
 msgid "No open comments."
 msgstr "No open comments."
 
-#: src/components/preview-content.tsx:570
+#: src/components/preview-content.tsx:572
 msgid "No preview available — use Download to view this file."
 msgstr "No preview available — use Download to view this file."
 
@@ -4159,10 +4159,10 @@ msgid "open"
 msgstr "open"
 
 #: src/components/guest-sign-in.tsx:130
-#: src/components/node-actions.tsx:128
-#: src/components/node-actions.tsx:151
-#: src/components/node-actions.tsx:165
-#: src/components/preview-content.tsx:563
+#: src/components/node-actions.tsx:129
+#: src/components/node-actions.tsx:152
+#: src/components/node-actions.tsx:166
+#: src/components/preview-content.tsx:565
 #: src/components/preview-modal.tsx:128
 #: src/components/preview-panel.tsx:341
 #: src/components/publish-dialog.tsx:303
@@ -4484,7 +4484,7 @@ msgstr "PP Office editor"
 msgid "Press D anywhere outside a text field to flip between light and dark."
 msgstr "Press D anywhere outside a text field to flip between light and dark."
 
-#: src/components/node-actions.tsx:138
+#: src/components/node-actions.tsx:139
 #: src/components/preview-content.tsx:432
 #: src/components/preview-panel.tsx:341
 msgid "Preview"
@@ -4544,7 +4544,7 @@ msgstr "Publish"
 msgid "Publish “{nodeName}”"
 msgstr "Publish “{nodeName}”"
 
-#: src/components/node-actions.tsx:278
+#: src/components/node-actions.tsx:279
 msgid "Publish…"
 msgstr "Publish…"
 
@@ -4711,7 +4711,7 @@ msgstr "Remove password"
 msgid "Remove space avatar"
 msgstr "Remove space avatar"
 
-#: src/components/node-actions.tsx:248
+#: src/components/node-actions.tsx:249
 msgid "Remove star"
 msgstr "Remove star"
 
@@ -4744,7 +4744,7 @@ msgid "Removes “{spaceName}” and everything in it — every file, version, s
 msgstr "Removes “{spaceName}” and everything in it — every file, version, share and member. The blobs are released and cannot be recovered. Its Logto organization is kept; delete it in Logto too if the company is gone."
 
 #: src/components/nav-apps.tsx:318
-#: src/components/node-actions.tsx:287
+#: src/components/node-actions.tsx:288
 #: src/components/selection-bar.tsx:79
 #: src/routes/drive/$spaceId/index.tsx:765
 msgid "Rename"
@@ -5179,7 +5179,7 @@ msgstr "Settings sections"
 #: src/components/editor-header.tsx:126
 #: src/components/editor-header.tsx:172
 #: src/components/editor-header.tsx:180
-#: src/components/node-actions.tsx:258
+#: src/components/node-actions.tsx:259
 #: src/components/preview-panel.tsx:360
 #: src/components/selection-bar.tsx:74
 #: src/components/share-dialog.tsx:575
@@ -5815,7 +5815,7 @@ msgstr "This file contains formatting the block editor cannot keep, such as raw 
 msgid "This file is not text, so it cannot be previewed."
 msgstr "This file is not text, so it cannot be previewed."
 
-#: src/components/preview-content.tsx:559
+#: src/components/preview-content.tsx:561
 msgid "This file opens in the office editor."
 msgstr "This file opens in the office editor."
 
@@ -6328,7 +6328,7 @@ msgstr "versions"
 #: src/components/editor-header.tsx:132
 #: src/components/editor-header.tsx:191
 #: src/components/editor-header.tsx:200
-#: src/components/node-actions.tsx:217
+#: src/components/node-actions.tsx:218
 #: src/components/preview-modal.tsx:162
 #: src/components/preview-panel.tsx:367
 #: src/components/preview-panel.tsx:411
@@ -6515,7 +6515,7 @@ msgstr "You created"
 msgid "You deleted"
 msgstr "You deleted"
 
-#: src/components/preview-content.tsx:550
+#: src/components/preview-content.tsx:552
 msgid "You do not have access to this file."
 msgstr "You do not have access to this file."
 

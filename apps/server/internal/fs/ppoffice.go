@@ -78,7 +78,11 @@ func (s *Service) discardPPOffice(ctx context.Context, ids []string) {
 	ctx = context.WithoutCancel(ctx)
 	for _, id := range ids {
 		if err := s.ppOffice.Delete(ctx, id); err != nil {
-			slog.WarnContext(ctx, "pp office document left behind", "doc", id, "err", err)
+			slog.WarnContext(ctx, "pp office delete failed, queued", "doc", id, "err", err)
+			// The sweeper retries it.
+			if err := s.q.QueueOfficeDocDeletion(ctx, id); err != nil {
+				slog.WarnContext(ctx, "pp office document left behind", "doc", id, "err", err)
+			}
 		}
 	}
 }

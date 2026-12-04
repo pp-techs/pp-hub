@@ -88,3 +88,12 @@ func (q *Queries) ListDueOfficeDocDeletions(ctx context.Context) ([]string, erro
 	}
 	return items, nil
 }
+
+const queueOfficeDocDeletion = `-- name: QueueOfficeDocDeletion :exec
+INSERT INTO office_doc_deletions (doc_id) VALUES ($1) ON CONFLICT DO NOTHING
+`
+
+func (q *Queries) QueueOfficeDocDeletion(ctx context.Context, docID string) error {
+	_, err := q.db.Exec(ctx, queueOfficeDocDeletion, docID)
+	return err
+}
