@@ -10,6 +10,7 @@ import {
   copyNode,
   createDocument,
   createFolder,
+  convertToPPOffice,
   convertToTeamFolder,
   createTeamFolder,
   deleteNode,
@@ -112,6 +113,11 @@ export function useInvalidateChildren(spaceId: string) {
       qc.invalidateQueries({ queryKey: keys.extNodesRoot(spaceId) }),
       qc.invalidateQueries({ queryKey: keys.pages }),
     ]);
+}
+
+export function useConvertToPPOffice(spaceId: string) {
+  const invalidate = useInvalidateChildren(spaceId);
+  return useMutation({ mutationFn: convertToPPOffice, onSuccess: invalidate });
 }
 
 export function useCreateFolder(spaceId: string, parentId?: string) {

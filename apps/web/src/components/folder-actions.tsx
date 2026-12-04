@@ -39,6 +39,8 @@ const DOCUMENT_ICON = extIcon("docx");
 const SPREADSHEET_ICON = extIcon("xlsx");
 const PRESENTATION_ICON = extIcon("pptx");
 const MARKDOWN_ICON = extIcon("md");
+const PPOFFICE_TEXT_ICON = extIcon("ppdoc");
+const PPOFFICE_SHEET_ICON = extIcon("ppsheet");
 /* eslint-enable lingui/no-unlocalized-strings */
 
 /** One choice in a radio submenu — sort field, sort order or view. */
@@ -164,6 +166,28 @@ export function folderActions(write: DriveWrite, listing?: ListingContext): Fold
       // eslint-disable-next-line lingui/no-unlocalized-strings -- document kind
       run: () => write.newDocument("markdown"),
     },
+    ...(write.ppOfficeEnabled
+      ? [
+          {
+            key: "new-ppoffice-text",
+            label: msg`New PP Office document`,
+            icon: PPOFFICE_TEXT_ICON,
+            group: "documents",
+            disabled: !write.canWrite,
+            // eslint-disable-next-line lingui/no-unlocalized-strings -- document kind
+            run: () => write.newDocument("ppoffice-text"),
+          } satisfies FolderAction,
+          {
+            key: "new-ppoffice-sheet",
+            label: msg`New PP Office spreadsheet`,
+            icon: PPOFFICE_SHEET_ICON,
+            group: "documents",
+            disabled: !write.canWrite,
+            // eslint-disable-next-line lingui/no-unlocalized-strings -- document kind
+            run: () => write.newDocument("ppoffice-sheet"),
+          } satisfies FolderAction,
+        ]
+      : []),
     {
       key: "paste",
       label: pasteLabel(write),

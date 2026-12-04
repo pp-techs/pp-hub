@@ -817,6 +817,9 @@ func (s *Server) handleDownload(w http.ResponseWriter, r *http.Request) {
 		s.streamZip(w, r, node)
 		return
 	}
+	if s.servePPOfficeExport(w, r, u, node) {
+		return
+	}
 	s.serveBlob(w, r, "attachment", share.CapDownload, audit.KindFileDownloaded)
 }
 
@@ -1438,7 +1441,8 @@ func (s *Server) nodeError(w http.ResponseWriter, r *http.Request, err error) {
 		writeProblem(w, http.StatusNotFound, "Not Found", "node not found")
 	case errors.Is(err, fs.ErrNameConflict):
 		writeProblem(w, http.StatusConflict, "Conflict", err.Error())
-	case errors.Is(err, fs.ErrCycle), errors.Is(err, fs.ErrTeamRootFixed), errors.Is(err, fs.ErrNotConvertible):
+	case errors.Is(err, fs.ErrCycle), errors.Is(err, fs.ErrTeamRootFixed), errors.Is(err, fs.ErrNotConvertible),
+		errors.Is(err, fs.ErrPPOfficeCopy), errors.Is(err, fs.ErrPPOfficeReplace):
 		writeProblem(w, http.StatusConflict, "Conflict", err.Error())
 	case errors.Is(err, fs.ErrNotDeleted):
 		// Restoring or purging something that is not in the trash: a double

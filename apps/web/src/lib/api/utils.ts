@@ -96,6 +96,19 @@ export function isOfficeFile(nameOrMime?: string): boolean {
 }
 
 /**
+ * A PP Office document: a file whose bytes are a placeholder. By the stored
+ * MIME alone, so renaming it changes nothing about how it opens; ask this
+ * before `isOfficeFile`, which goes by name.
+ */
+export function isPPOfficeFile(node: Pick<Node, "kind" | "mime">): boolean {
+  const mime = node.mime?.split(";")[0]?.trim();
+  return (
+    node.kind === "file" &&
+    (mime === "application/vnd.pp-office.text" || mime === "application/vnd.pp-office.sheet")
+  );
+}
+
+/**
  * A markdown document, which opens in the block editor. By the stored MIME
  * when the server recorded one — it carries a charset (`text/markdown;
  * charset=utf-8`), so only the base type is compared — else by extension.
@@ -380,7 +393,10 @@ export function thumbnailFit(node: Node): "cover" | "contain" {
  */
 export function opensInEditor(node: Node): boolean {
   if (node.kind === "ext") return true;
-  return node.kind === "file" && (isOfficeFile(node.name) || isMarkdownFile(node));
+  return (
+    node.kind === "file" &&
+    (isPPOfficeFile(node) || isOfficeFile(node.name) || isMarkdownFile(node))
+  );
 }
 
 /**

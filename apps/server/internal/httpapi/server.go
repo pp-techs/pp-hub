@@ -27,6 +27,7 @@ import (
 	"github.com/nhatbui/pp-hub/apps/server/internal/officeedit"
 	"github.com/nhatbui/pp-hub/apps/server/internal/orgsync"
 	"github.com/nhatbui/pp-hub/apps/server/internal/personal"
+	"github.com/nhatbui/pp-hub/apps/server/internal/ppoffice"
 	"github.com/nhatbui/pp-hub/apps/server/internal/preview"
 	"github.com/nhatbui/pp-hub/apps/server/internal/publish"
 	"github.com/nhatbui/pp-hub/apps/server/internal/share"
@@ -107,6 +108,10 @@ type Server struct {
 	publish      *publish.Service
 	artifactHost string
 	officeSaver  office.SessionSaver
+	// ppOffice is nil when PP Office is not configured.
+	ppOffice *ppoffice.Client
+	// ppSessions are the editor tokens still working, rechecked against access.
+	ppSessions ppSessions
 }
 
 // Deps is what the HTTP edge needs. A struct rather than a parameter list
@@ -153,6 +158,8 @@ type Deps struct {
 	// artifact host.
 	Publish     *publish.Service
 	OfficeSaver office.SessionSaver
+	// PPOffice is the PP Office server; nil turns the feature off.
+	PPOffice *ppoffice.Client
 }
 
 func NewServer(d Deps) *Server {
@@ -189,6 +196,7 @@ func NewServer(d Deps) *Server {
 		web:            d.Web,
 		publish:        d.Publish,
 		officeSaver:    d.OfficeSaver,
+		ppOffice:       d.PPOffice,
 	}
 	if d.Ext != nil {
 		s.useExt(d.Ext)
@@ -418,6 +426,9 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 		})
 	}
 	r.Get("/search", s.handleSearch)
+	if !agent {
+		r.Get("/ppoffice", s.handlePPOfficeConfig)
+	}
 	if agent {
 		r.Get("/office/schema", s.handleOfficeSchema)
 	}
@@ -477,6 +488,9 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 			r.Post("/dirs", s.handleMkdir)
 			r.Post("/team-folders", s.handleCreateTeamFolder)
 			r.Post("/documents", s.handleCreateDocument)
+			if !agent {
+				r.Post("/ppoffice-documents", s.handleCreatePPOfficeDocument)
+			}
 			if agent {
 				// upload_file's new file (agent_upload.go).
 				r.Post("/files", s.handleUploadFile)
@@ -533,6 +547,10 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 		r.Patch("/publication", s.handleUpdatePublication)
 		r.Delete("/publication", s.handleUnpublish)
 		r.Post("/edit-session", s.handleEditSession)
+		if !agent {
+			r.Post("/ppoffice-session", s.handlePPOfficeSession)
+			r.Post("/ppoffice-copy", s.handleConvertToPPOffice)
+		}
 		r.Post("/save", s.handleSaveNode)
 		r.Get("/collab", s.handleCollabSession)
 		r.Get("/attachments/{hash}", s.handleAttachment)

@@ -277,7 +277,7 @@ msgstr "{loadedSize} transferred"
 msgid "{MIN_QUERY_LENGTH, plural, one {Type at least # character to search.} other {Type at least # characters to search.}}"
 msgstr "{MIN_QUERY_LENGTH, plural, one {Type at least # character to search.} other {Type at least # characters to search.}}"
 
-#: src/lib/queries/nodes.ts:259
+#: src/lib/queries/nodes.ts:265
 msgid "{moved, plural, one {Moved # item} other {Moved # items}}"
 msgstr "{moved, plural, one {Moved # item} other {Moved # items}}"
 
@@ -289,7 +289,7 @@ msgstr "{moved, plural, one {Moved # item} other {Moved # items}}"
 msgid "{n, plural, one {# suspended} other {# suspended}}"
 msgstr "{n, plural, one {# suspended} other {# suspended}}"
 
-#: src/components/folder-actions.tsx:276
+#: src/components/folder-actions.tsx:300
 msgid "{n, plural, one {Paste # item} other {Paste # items}}"
 msgstr "{n, plural, one {Paste # item} other {Paste # items}}"
 
@@ -761,7 +761,7 @@ msgstr "Add people or groups…"
 msgid "Add someone to this group…"
 msgstr "Add someone to this group…"
 
-#: src/components/node-actions.tsx:225
+#: src/components/node-actions.tsx:249
 msgid "Add star"
 msgstr "Add star"
 
@@ -1064,6 +1064,7 @@ msgstr "Avatar updated"
 
 #: src/components/admin-sidebar.tsx:109
 #: src/routes/drive/$spaceId/route.tsx:57
+#: src/routes/office.$nodeId.tsx:39
 #: src/routes/open.$nodeId.tsx:79
 msgid "Back to Drive"
 msgstr "Back to Drive"
@@ -1080,7 +1081,7 @@ msgstr "Basic blocks"
 msgid "Bio"
 msgstr "Bio"
 
-#: src/components/new-document-dialog.tsx:79
+#: src/components/new-document-dialog.tsx:85
 msgid "Blank"
 msgstr "Blank"
 
@@ -1162,9 +1163,10 @@ msgstr "Can view + download"
 #: src/components/doc-editor/lossy-edit-modal.tsx:39
 #: src/components/group-list.tsx:394
 #: src/components/move-dialog.tsx:129
-#: src/components/new-document-dialog.tsx:169
+#: src/components/new-document-dialog.tsx:181
 #: src/components/new-ext-node-dialog.tsx:86
 #: src/components/nodes/embed-link-modal.tsx:116
+#: src/components/pp-office-convert-dialog.tsx:52
 #: src/components/publish-dialog.tsx:448
 #: src/components/publish-dialog.tsx:475
 #: src/components/settings/panes/account-security.tsx:48
@@ -1423,6 +1425,10 @@ msgstr "Comment thread"
 msgid "Comments"
 msgstr "Comments"
 
+#: src/components/pp-office-frame.tsx:40
+#~ msgid "comments only"
+#~ msgstr "comments only"
+
 #: src/components/people-table.tsx:312
 #: src/components/people-table.tsx:551
 msgid "Complete handover"
@@ -1470,22 +1476,35 @@ msgid "Continue with the identity provider your administrator configured."
 msgstr "Continue with the identity provider your administrator configured."
 
 #: src/components/convert-team-folder-dialog.tsx:109
+#: src/components/pp-office-convert-dialog.tsx:77
 msgid "Convert"
 msgstr "Convert"
+
+#: src/components/pp-office-convert-dialog.tsx:40
+msgid "Convert to PP Office"
+msgstr "Convert to PP Office"
+
+#: src/components/node-actions.tsx:208
+msgid "Convert to PP Office…"
+msgstr "Convert to PP Office…"
 
 #: src/components/convert-team-folder-dialog.tsx:51
 msgid "Convert to team folder"
 msgstr "Convert to team folder"
 
-#: src/components/node-actions.tsx:293
+#: src/components/node-actions.tsx:317
 msgid "Convert to team folder…"
 msgstr "Convert to team folder…"
+
+#: src/components/pp-office-convert-dialog.tsx:64
+msgid "Converted, but some content was left out"
+msgstr "Converted, but some content was left out"
 
 #: src/components/apps/app-backend-modal.tsx:64
 msgid "Copied"
 msgstr "Copied"
 
-#: src/components/drive-write.tsx:164
+#: src/components/drive-write.tsx:168
 msgid "Copied {done, plural, one {# item} other {# items}} to {destination}"
 msgstr "Copied {done, plural, one {# item} other {# items}} to {destination}"
 
@@ -1494,7 +1513,7 @@ msgid "Copied as “{copyName}”"
 msgstr "Copied as “{copyName}”"
 
 #: src/components/block-handle.tsx:216
-#: src/components/node-actions.tsx:322
+#: src/components/node-actions.tsx:346
 #: src/components/publish-dialog.tsx:295
 #: src/components/settings/panes/agent-access-section.tsx:105
 #: src/components/settings/panes/agent-access-section.tsx:204
@@ -1560,6 +1579,10 @@ msgstr "Could not change the page"
 msgid "Could not check who else has contributed to this folder, so it cannot be converted yet. Close this and try again."
 msgstr "Could not check who else has contributed to this folder, so it cannot be converted yet. Close this and try again."
 
+#: src/components/pp-office-convert-dialog.tsx:73
+msgid "Could not convert “{fileName}”"
+msgstr "Could not convert “{fileName}”"
+
 #: src/components/convert-team-folder-dialog.tsx:105
 msgid "Could not convert to a team folder"
 msgstr "Could not convert to a team folder"
@@ -1603,7 +1626,7 @@ msgstr "Could not copy the token"
 msgid "Could not copy the username"
 msgstr "Could not copy the username"
 
-#: src/components/drive-write.tsx:209
+#: src/components/drive-write.tsx:213
 msgid "Could not create “{name}”"
 msgstr "Could not create “{name}”"
 
@@ -1611,7 +1634,7 @@ msgstr "Could not create “{name}”"
 msgid "Could not create “{nodeName}”"
 msgstr "Could not create “{nodeName}”"
 
-#: src/components/drive-write.tsx:270
+#: src/components/drive-write.tsx:275
 msgid "Could not create folder"
 msgstr "Could not create folder"
 
@@ -1619,7 +1642,7 @@ msgstr "Could not create folder"
 msgid "Could not create link"
 msgstr "Could not create link"
 
-#: src/components/drive-write.tsx:188
+#: src/components/drive-write.tsx:192
 msgid "Could not create team folder"
 msgstr "Could not create team folder"
 
@@ -1709,7 +1732,7 @@ msgstr "Could not load your sessions."
 msgid "Could not load your tokens."
 msgstr "Could not load your tokens."
 
-#: src/lib/queries/nodes.ts:254
+#: src/lib/queries/nodes.ts:260
 msgid "Could not move “{nodeName}”"
 msgstr "Could not move “{nodeName}”"
 
@@ -1742,7 +1765,7 @@ msgstr "Could not open the document"
 msgid "Could not open this site. Try again."
 msgstr "Could not open this site. Try again."
 
-#: src/components/drive-write.tsx:152
+#: src/components/drive-write.tsx:156
 msgid "Could not paste “{nodeName}”"
 msgstr "Could not paste “{nodeName}”"
 
@@ -1897,14 +1920,14 @@ msgstr "Could not update your avatar"
 msgid "Could not upload the cover"
 msgstr "Could not upload the cover"
 
-#: src/components/drive-write.tsx:283
-#: src/components/new-document-dialog.tsx:172
+#: src/components/drive-write.tsx:288
+#: src/components/new-document-dialog.tsx:184
 #: src/components/new-ext-node-dialog.tsx:89
 #: src/components/team-folder-dialog.tsx:90
 msgid "Create"
 msgstr "Create"
 
-#: src/components/drive-write.tsx:257
+#: src/components/drive-write.tsx:262
 msgid "Create a folder in {destination}."
 msgstr "Create a folder in {destination}."
 
@@ -1965,11 +1988,11 @@ msgstr "Created \"{created}\""
 msgid "Created “{createdName}”"
 msgstr "Created “{createdName}”"
 
-#: src/components/drive-write.tsx:268
+#: src/components/drive-write.tsx:273
 msgid "Created “{createdName}” in {destination}"
 msgstr "Created “{createdName}” in {destination}"
 
-#: src/components/drive-write.tsx:207
+#: src/components/drive-write.tsx:211
 msgid "Created “{createdName}” in {label}"
 msgstr "Created “{createdName}” in {label}"
 
@@ -1985,7 +2008,7 @@ msgstr "created {created} · expires {expires} · never used"
 msgid "Created {owned, plural, one {# item} other {# items}} in here — those stay theirs."
 msgstr "Created {owned, plural, one {# item} other {# items}} in here — those stay theirs."
 
-#: src/components/drive-write.tsx:184
+#: src/components/drive-write.tsx:188
 msgid "Created team folder “{folderName}”"
 msgstr "Created team folder “{folderName}”"
 
@@ -1993,7 +2016,7 @@ msgstr "Created team folder “{folderName}”"
 #~ msgid "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
 #~ msgstr "Creates a Logto organization named “{spaceName}” and makes it the source of truth for who belongs to this space."
 
-#: src/components/new-document-dialog.tsx:103
+#: src/components/new-document-dialog.tsx:115
 msgid "Creates it in {destination} and opens it in the editor."
 msgstr "Creates it in {destination} and opens it in the editor."
 
@@ -2009,7 +2032,7 @@ msgstr "Current"
 msgid "Current access"
 msgstr "Current access"
 
-#: src/components/node-actions.tsx:312
+#: src/components/node-actions.tsx:336
 msgid "Cut"
 msgstr "Cut"
 
@@ -2251,12 +2274,12 @@ msgstr "Done"
 msgid "download"
 msgstr "download"
 
-#: src/components/editor-header.tsx:156
-#: src/components/editor-header.tsx:211
-#: src/components/editor-header.tsx:218
-#: src/components/editor-header.tsx:245
-#: src/components/editor-header.tsx:254
-#: src/components/node-actions.tsx:172
+#: src/components/editor-header.tsx:158
+#: src/components/editor-header.tsx:213
+#: src/components/editor-header.tsx:220
+#: src/components/editor-header.tsx:247
+#: src/components/editor-header.tsx:256
+#: src/components/node-actions.tsx:176
 #: src/components/preview-modal.tsx:137
 #: src/components/preview-panel.tsx:351
 #: src/components/selection-bar.tsx:69
@@ -2274,7 +2297,7 @@ msgstr "Download {nodeName}"
 msgid "Download all"
 msgstr "Download all"
 
-#: src/components/node-actions.tsx:208
+#: src/components/node-actions.tsx:232
 #: src/components/selection-bar.tsx:69
 msgid "Download as .zip"
 msgstr "Download as .zip"
@@ -2333,7 +2356,7 @@ msgstr "edit"
 
 #: src/components/comments/comments-popover.tsx:594
 #: src/components/doc-editor/doc-editor.tsx:238
-#: src/components/node-actions.tsx:162
+#: src/components/node-actions.tsx:166
 msgid "Edit"
 msgstr "Edit"
 
@@ -2555,9 +2578,9 @@ msgstr "Expires after"
 msgid "Export CSV"
 msgstr "Export CSV"
 
-#: src/components/editor-header.tsx:147
-#: src/components/editor-header.tsx:234
-#: src/components/node-actions.tsx:186
+#: src/components/editor-header.tsx:149
+#: src/components/editor-header.tsx:236
+#: src/components/node-actions.tsx:190
 msgid "Export with images (.zip)"
 msgstr "Export with images (.zip)"
 
@@ -2719,11 +2742,11 @@ msgstr "Folder"
 msgid "folder downloaded"
 msgstr "folder downloaded"
 
-#: src/components/folder-actions.tsx:227
+#: src/components/folder-actions.tsx:251
 msgid "Folder information"
 msgstr "Folder information"
 
-#: src/components/drive-write.tsx:278
+#: src/components/drive-write.tsx:283
 msgid "Folder name"
 msgstr "Folder name"
 
@@ -2828,7 +2851,7 @@ msgstr "grant created"
 msgid "grant revoked"
 msgstr "grant revoked"
 
-#: src/components/folder-actions.tsx:266
+#: src/components/folder-actions.tsx:290
 #: src/components/settings/panes/account-general.tsx:40
 msgid "Grid"
 msgstr "Grid"
@@ -2979,7 +3002,7 @@ msgstr "In trash"
 msgid "Included with edit"
 msgstr "Included with edit"
 
-#: src/components/node-actions.tsx:218
+#: src/components/node-actions.tsx:242
 msgid "Information"
 msgstr "Information"
 
@@ -3373,7 +3396,7 @@ msgstr "Linked from"
 #~ msgstr "Linking {spaceName}"
 
 #: src/components/doc-editor/labels.ts:75
-#: src/components/folder-actions.tsx:267
+#: src/components/folder-actions.tsx:291
 #: src/components/settings/panes/account-general.tsx:39
 msgid "List"
 msgstr "List"
@@ -3436,13 +3459,17 @@ msgstr "Lowercase letters, numbers and dashes. Leave empty for none."
 msgid "Mail"
 msgstr "Mail"
 
-#: src/components/node-actions.tsx:331
+#: src/components/node-actions.tsx:355
 msgid "Make a copy"
 msgstr "Make a copy"
 
 #: src/routes/admin.users.tsx:305
 msgid "Make admin"
 msgstr "Make admin"
+
+#: src/components/pp-office-convert-dialog.tsx:43
+msgid "Makes a PP Office copy of “{fileName}” in the same folder and opens it. The original stays as it is, and later changes to one do not reach the other. Some formatting may not carry over."
+msgstr "Makes a PP Office copy of “{fileName}” in the same folder and opens it. The original stays as it is, and later changes to one do not reach the other. Some formatting may not carry over."
 
 #: src/components/settings/panes/account-profile.tsx:83
 msgid "Male"
@@ -3475,8 +3502,8 @@ msgstr "Mark all read"
 msgid "Mark as read"
 msgstr "Mark as read"
 
-#: src/components/editor-header.tsx:140
-#: src/components/editor-header.tsx:227
+#: src/components/editor-header.tsx:142
+#: src/components/editor-header.tsx:229
 msgid "Markdown (.md)"
 msgstr "Markdown (.md)"
 
@@ -3569,11 +3596,11 @@ msgstr "minutes"
 msgid "Modified"
 msgstr "Modified"
 
-#: src/components/folder-actions.tsx:259
+#: src/components/folder-actions.tsx:283
 msgid "Modified (newest)"
 msgstr "Modified (newest)"
 
-#: src/components/folder-actions.tsx:260
+#: src/components/folder-actions.tsx:284
 msgid "Modified (oldest)"
 msgstr "Modified (oldest)"
 
@@ -3581,7 +3608,7 @@ msgstr "Modified (oldest)"
 msgid "Monospaced code"
 msgstr "Monospaced code"
 
-#: src/components/editor-header.tsx:116
+#: src/components/editor-header.tsx:118
 #: src/components/locale-provider.tsx:81
 #: src/components/site-header.tsx:337
 msgid "More"
@@ -3619,17 +3646,17 @@ msgstr "Move “{name}”"
 #: src/components/doc-editor/page-tree-panel.tsx:370
 #: src/components/nav-apps.tsx:346
 #: src/components/nav-apps.tsx:348
-#: src/components/node-actions.tsx:341
+#: src/components/node-actions.tsx:365
 #: src/routes/drive/$spaceId/index.tsx:802
 #: src/routes/drive/$spaceId/index.tsx:811
 msgid "Move to trash"
 msgstr "Move to trash"
 
-#: src/components/node-actions.tsx:275
+#: src/components/node-actions.tsx:299
 msgid "Move to…"
 msgstr "Move to…"
 
-#: src/components/drive-write.tsx:163
+#: src/components/drive-write.tsx:167
 msgid "Moved {done, plural, one {# item} other {# items}} to {destination}"
 msgstr "Moved {done, plural, one {# item} other {# items}} to {destination}"
 
@@ -3645,7 +3672,7 @@ msgstr "My Drive"
 
 #: src/components/group-list.tsx:369
 #: src/components/listing-controls.tsx:23
-#: src/components/new-document-dialog.tsx:121
+#: src/components/new-document-dialog.tsx:133
 #: src/components/new-ext-node-dialog.tsx:67
 #: src/components/node-list.tsx:216
 #: src/components/node-table.tsx:82
@@ -3662,11 +3689,11 @@ msgstr "Name"
 msgid "name (2)"
 msgstr "name (2)"
 
-#: src/components/folder-actions.tsx:257
+#: src/components/folder-actions.tsx:281
 msgid "Name (A–Z)"
 msgstr "Name (A–Z)"
 
-#: src/components/folder-actions.tsx:258
+#: src/components/folder-actions.tsx:282
 msgid "Name (Z–A)"
 msgstr "Name (Z–A)"
 
@@ -3704,13 +3731,13 @@ msgstr "New"
 #~ msgid "New checklist"
 #~ msgstr "New checklist"
 
-#: src/components/folder-actions.tsx:133
-#: src/components/new-document-dialog.tsx:99
+#: src/components/folder-actions.tsx:135
+#: src/components/new-document-dialog.tsx:109
 msgid "New document"
 msgstr "New document"
 
-#: src/components/drive-write.tsx:254
-#: src/components/folder-actions.tsx:92
+#: src/components/drive-write.tsx:259
+#: src/components/folder-actions.tsx:94
 msgid "New folder"
 msgstr "New folder"
 
@@ -3736,8 +3763,8 @@ msgstr "New group"
 #~ msgid "New label name"
 #~ msgstr "New label name"
 
-#: src/components/folder-actions.tsx:160
-#: src/components/new-document-dialog.tsx:100
+#: src/components/folder-actions.tsx:162
+#: src/components/new-document-dialog.tsx:110
 msgid "New markdown document"
 msgstr "New markdown document"
 
@@ -3745,8 +3772,18 @@ msgstr "New markdown document"
 msgid "New members are admins by default"
 msgstr "New members are admins by default"
 
-#: src/components/folder-actions.tsx:151
-#: src/components/new-document-dialog.tsx:98
+#: src/components/folder-actions.tsx:173
+#: src/components/new-document-dialog.tsx:111
+msgid "New PP Office document"
+msgstr "New PP Office document"
+
+#: src/components/folder-actions.tsx:182
+#: src/components/new-document-dialog.tsx:112
+msgid "New PP Office spreadsheet"
+msgstr "New PP Office spreadsheet"
+
+#: src/components/folder-actions.tsx:153
+#: src/components/new-document-dialog.tsx:108
 msgid "New presentation"
 msgstr "New presentation"
 
@@ -3754,8 +3791,8 @@ msgstr "New presentation"
 msgid "New public link"
 msgstr "New public link"
 
-#: src/components/folder-actions.tsx:142
-#: src/components/new-document-dialog.tsx:97
+#: src/components/folder-actions.tsx:144
+#: src/components/new-document-dialog.tsx:107
 msgid "New spreadsheet"
 msgstr "New spreadsheet"
 
@@ -3763,7 +3800,7 @@ msgstr "New spreadsheet"
 msgid "New sub-page"
 msgstr "New sub-page"
 
-#: src/components/folder-actions.tsx:106
+#: src/components/folder-actions.tsx:108
 #: src/components/team-folder-dialog.tsx:53
 msgid "New team folder"
 msgstr "New team folder"
@@ -3906,7 +3943,7 @@ msgstr "No one matches these filters."
 msgid "No open comments."
 msgstr "No open comments."
 
-#: src/components/preview-content.tsx:569
+#: src/components/preview-content.tsx:572
 msgid "No preview available — use Download to view this file."
 msgstr "No preview available — use Download to view this file."
 
@@ -3939,7 +3976,7 @@ msgstr "Nobody can change its settings, manage its people or complete a handover
 msgid "Nobody can open its items any more. The items stay in the drive, marked as belonging to an app this install does not have; uploading the app again brings them back."
 msgstr "Nobody can open its items any more. The items stay in the drive, marked as belonging to an app this install does not have; uploading the app again brings them back."
 
-#: src/components/drive-write.tsx:185
+#: src/components/drive-write.tsx:189
 msgid "Nobody can see it yet — access to a team folder is given through Share."
 msgstr "Nobody can see it yet — access to a team folder is given through Share."
 
@@ -4122,10 +4159,10 @@ msgid "open"
 msgstr "open"
 
 #: src/components/guest-sign-in.tsx:130
-#: src/components/node-actions.tsx:125
-#: src/components/node-actions.tsx:148
-#: src/components/node-actions.tsx:162
-#: src/components/preview-content.tsx:562
+#: src/components/node-actions.tsx:129
+#: src/components/node-actions.tsx:152
+#: src/components/node-actions.tsx:166
+#: src/components/preview-content.tsx:565
 #: src/components/preview-modal.tsx:128
 #: src/components/preview-panel.tsx:341
 #: src/components/publish-dialog.tsx:303
@@ -4152,7 +4189,7 @@ msgstr "Open files"
 msgid "Open files in"
 msgstr "Open files in"
 
-#: src/components/preview-content.tsx:163
+#: src/components/preview-content.tsx:164
 #: src/routes/p/$token.tsx:121
 msgid "Open in new tab"
 msgstr "Open in new tab"
@@ -4187,12 +4224,15 @@ msgstr "opened in editor"
 
 #: src/routes/drive/$spaceId/file.$nodeId.tsx:10
 #: src/routes/drive/shared_.file.$nodeId.tsx:10
+#: src/routes/office.$nodeId.tsx:18
 #: src/routes/open.$nodeId.tsx:19
 msgid "Opening"
 msgstr "Opening"
 
-#: src/components/file-view.tsx:145
-#: src/components/file-view.tsx:240
+#: src/components/file-view.tsx:147
+#: src/components/file-view.tsx:245
+#: src/components/pp-office-frame.tsx:48
+#: src/routes/office.$nodeId.tsx:44
 msgid "Opening editor…"
 msgstr "Opening editor…"
 
@@ -4311,7 +4351,7 @@ msgstr "Password"
 msgid "Password copied"
 msgstr "Password copied"
 
-#: src/components/folder-actions.tsx:273
+#: src/components/folder-actions.tsx:297
 msgid "Paste"
 msgstr "Paste"
 
@@ -4335,7 +4375,7 @@ msgstr "Pause uploads"
 msgid "Paused"
 msgstr "Paused"
 
-#: src/components/preview-content.tsx:149
+#: src/components/preview-content.tsx:150
 msgid "PDF preview of {name}"
 msgstr "PDF preview of {name}"
 
@@ -4430,6 +4470,10 @@ msgstr "Port"
 msgid "Port must be between 1 and 65535."
 msgstr "Port must be between 1 and 65535."
 
+#: src/components/pp-office-frame.tsx:125
+msgid "PP Office editor"
+msgstr "PP Office editor"
+
 #: src/components/site-header.tsx:39
 #: src/routes/drive/account/preferences.tsx:23
 #: src/routes/drive/account/route.tsx:33
@@ -4440,8 +4484,8 @@ msgstr "Port must be between 1 and 65535."
 msgid "Press D anywhere outside a text field to flip between light and dark."
 msgstr "Press D anywhere outside a text field to flip between light and dark."
 
-#: src/components/node-actions.tsx:135
-#: src/components/preview-content.tsx:431
+#: src/components/node-actions.tsx:139
+#: src/components/preview-content.tsx:432
 #: src/components/preview-panel.tsx:341
 msgid "Preview"
 msgstr "Preview"
@@ -4452,7 +4496,7 @@ msgstr "Preview"
 msgid "Preview {nodeName}"
 msgstr "Preview {nodeName}"
 
-#: src/components/preview-content.tsx:83
+#: src/components/preview-content.tsx:84
 msgid "Preview not available yet — it is generated shortly after upload."
 msgstr "Preview not available yet — it is generated shortly after upload."
 
@@ -4500,7 +4544,7 @@ msgstr "Publish"
 msgid "Publish “{nodeName}”"
 msgstr "Publish “{nodeName}”"
 
-#: src/components/node-actions.tsx:255
+#: src/components/node-actions.tsx:279
 msgid "Publish…"
 msgstr "Publish…"
 
@@ -4557,7 +4601,7 @@ msgstr "Quote"
 msgid "re-share"
 msgstr "re-share"
 
-#: src/components/file-view.tsx:232
+#: src/components/file-view.tsx:237
 msgid "read-only"
 msgstr "read-only"
 
@@ -4576,7 +4620,7 @@ msgstr "Recent"
 msgid "referenced blobs"
 msgstr "referenced blobs"
 
-#: src/components/folder-actions.tsx:215
+#: src/components/folder-actions.tsx:239
 #: src/routes/admin.open-files.tsx:94
 msgid "Refresh"
 msgstr "Refresh"
@@ -4667,7 +4711,7 @@ msgstr "Remove password"
 msgid "Remove space avatar"
 msgstr "Remove space avatar"
 
-#: src/components/node-actions.tsx:225
+#: src/components/node-actions.tsx:249
 msgid "Remove star"
 msgstr "Remove star"
 
@@ -4700,7 +4744,7 @@ msgid "Removes “{spaceName}” and everything in it — every file, version, s
 msgstr "Removes “{spaceName}” and everything in it — every file, version, share and member. The blobs are released and cannot be recovered. Its Logto organization is kept; delete it in Logto too if the company is gone."
 
 #: src/components/nav-apps.tsx:318
-#: src/components/node-actions.tsx:264
+#: src/components/node-actions.tsx:288
 #: src/components/selection-bar.tsx:79
 #: src/routes/drive/$spaceId/index.tsx:765
 msgid "Rename"
@@ -4714,11 +4758,11 @@ msgstr "Rename"
 msgid "Renamed to “{restored}” — the old name was taken."
 msgstr "Renamed to “{restored}” — the old name was taken."
 
-#: src/components/preview-content.tsx:442
+#: src/components/preview-content.tsx:443
 msgid "Rendered from the first {shown} of {total} — use Download for the rest."
 msgstr "Rendered from the first {shown} of {total} — use Download for the rest."
 
-#: src/components/preview-content.tsx:439
+#: src/components/preview-content.tsx:440
 msgid "Rendered preview of {name}"
 msgstr "Rendered preview of {name}"
 
@@ -4888,8 +4932,8 @@ msgstr "Save all"
 msgid "Save changes"
 msgstr "Save changes"
 
-#: src/components/file-view.tsx:265
-#: src/components/file-view.tsx:274
+#: src/components/file-view.tsx:270
+#: src/components/file-view.tsx:279
 msgid "Save now"
 msgstr "Save now"
 
@@ -4907,9 +4951,13 @@ msgstr "Saved"
 msgid "Saved {created} · {size}"
 msgstr "Saved {created} · {size}"
 
-#: src/components/file-view.tsx:232
+#: src/components/file-view.tsx:237
 msgid "saved by OnlyOffice"
 msgstr "saved by OnlyOffice"
+
+#: src/components/pp-office-frame.tsx:41
+#~ msgid "saved by PP Office"
+#~ msgstr "saved by PP Office"
 
 #: src/components/settings/panes/account-general.tsx:216
 msgid "Saved to this browser only."
@@ -5028,7 +5076,7 @@ msgstr "Select a file or folder to see its details."
 msgid "Select a space"
 msgstr "Select a space"
 
-#: src/components/folder-actions.tsx:182
+#: src/components/folder-actions.tsx:206
 msgid "Select all"
 msgstr "Select all"
 
@@ -5128,10 +5176,10 @@ msgstr "Settings saved"
 msgid "Settings sections"
 msgstr "Settings sections"
 
-#: src/components/editor-header.tsx:124
-#: src/components/editor-header.tsx:170
-#: src/components/editor-header.tsx:178
-#: src/components/node-actions.tsx:235
+#: src/components/editor-header.tsx:126
+#: src/components/editor-header.tsx:172
+#: src/components/editor-header.tsx:180
+#: src/components/node-actions.tsx:259
 #: src/components/preview-panel.tsx:360
 #: src/components/selection-bar.tsx:74
 #: src/components/share-dialog.tsx:575
@@ -5217,7 +5265,7 @@ msgstr "Show older"
 msgid "Showing {shown} of {total}"
 msgstr "Showing {shown} of {total}"
 
-#: src/components/preview-content.tsx:357
+#: src/components/preview-content.tsx:358
 msgid "Showing the first {shown} of {total} — use Download for the rest."
 msgstr "Showing the first {shown} of {total} — use Download for the rest."
 
@@ -5307,11 +5355,11 @@ msgstr "Signed-in devices"
 msgid "Size"
 msgstr "Size"
 
-#: src/components/folder-actions.tsx:261
+#: src/components/folder-actions.tsx:285
 msgid "Size (largest)"
 msgstr "Size (largest)"
 
-#: src/components/folder-actions.tsx:262
+#: src/components/folder-actions.tsx:286
 msgid "Size (smallest)"
 msgstr "Size (smallest)"
 
@@ -5343,7 +5391,7 @@ msgstr "Something went wrong on our side. Try again in a moment."
 msgid "Sort ascending"
 msgstr "Sort ascending"
 
-#: src/components/folder-actions.tsx:190
+#: src/components/folder-actions.tsx:214
 #: src/components/settings/panes/account-general.tsx:195
 msgid "Sort by"
 msgstr "Sort by"
@@ -5352,7 +5400,7 @@ msgstr "Sort by"
 msgid "Sort descending"
 msgstr "Sort descending"
 
-#: src/components/preview-content.tsx:434
+#: src/components/preview-content.tsx:435
 msgid "Source"
 msgstr "Source"
 
@@ -5368,7 +5416,7 @@ msgstr "Space avatar removed"
 msgid "Space avatar updated"
 msgstr "Space avatar updated"
 
-#: src/components/folder-actions.tsx:227
+#: src/components/folder-actions.tsx:251
 msgid "Space information"
 msgstr "Space information"
 
@@ -5413,7 +5461,7 @@ msgstr "Star a file from its ⋯ menu to keep it here."
 msgid "Starred"
 msgstr "Starred"
 
-#: src/components/new-document-dialog.tsx:79
+#: src/components/new-document-dialog.tsx:85
 msgid "Start from an empty page."
 msgstr "Start from an empty page."
 
@@ -5500,11 +5548,11 @@ msgstr "Team folder"
 msgid "Tell your colleagues what you work on"
 msgstr "Tell your colleagues what you work on"
 
-#: src/components/new-document-dialog.tsx:138
+#: src/components/new-document-dialog.tsx:150
 msgid "Template"
 msgstr "Template"
 
-#: src/components/new-document-dialog.tsx:162
+#: src/components/new-document-dialog.tsx:174
 msgid "Templates could not be loaded; the document starts blank."
 msgstr "Templates could not be loaded; the document starts blank."
 
@@ -5702,7 +5750,7 @@ msgstr "This address is on a different mail domain from yours"
 msgid "This app is already installed. Update it with this package instead?"
 msgstr "This app is already installed. Update it with this package instead?"
 
-#: src/components/file-view.tsx:190
+#: src/components/file-view.tsx:195
 msgid "This app is not part of this installation"
 msgstr "This app is not part of this installation"
 
@@ -5722,7 +5770,7 @@ msgstr "This app is turned off"
 #~ msgid "This board has no columns yet"
 #~ msgstr "This board has no columns yet"
 
-#: src/components/preview-content.tsx:153
+#: src/components/preview-content.tsx:154
 msgid "This browser can't display PDFs inline."
 msgstr "This browser can't display PDFs inline."
 
@@ -5762,12 +5810,12 @@ msgstr "This document is not available"
 msgid "This file contains formatting the block editor cannot keep, such as raw HTML or footnotes. Saving rewrites the file without it. The original stays in version history, and you can restore it from there."
 msgstr "This file contains formatting the block editor cannot keep, such as raw HTML or footnotes. Saving rewrites the file without it. The original stays in version history, and you can restore it from there."
 
-#: src/components/preview-content.tsx:328
-#: src/components/preview-content.tsx:409
+#: src/components/preview-content.tsx:329
+#: src/components/preview-content.tsx:410
 msgid "This file is not text, so it cannot be previewed."
 msgstr "This file is not text, so it cannot be previewed."
 
-#: src/components/preview-content.tsx:558
+#: src/components/preview-content.tsx:561
 msgid "This file opens in the office editor."
 msgstr "This file opens in the office editor."
 
@@ -5775,7 +5823,7 @@ msgstr "This file opens in the office editor."
 msgid "This file was shared with you"
 msgstr "This file was shared with you"
 
-#: src/components/drive-write.tsx:96
+#: src/components/drive-write.tsx:100
 msgid "this folder"
 msgstr "this folder"
 
@@ -5809,7 +5857,7 @@ msgstr "This install"
 msgid "This install includes no apps."
 msgstr "This install includes no apps."
 
-#: src/components/file-view.tsx:193
+#: src/components/file-view.tsx:198
 msgid "This item belongs to an app that this version of PP Hub does not include. It can still be renamed, moved or deleted from the drive."
 msgstr "This item belongs to an app that this version of PP Hub does not include. It can still be renamed, moved or deleted from the drive."
 
@@ -5854,8 +5902,8 @@ msgstr "This site is not available"
 msgid "This site is password protected"
 msgstr "This site is password protected"
 
-#: src/components/drive-write.tsx:96
-#: src/components/drive-write.tsx:178
+#: src/components/drive-write.tsx:100
+#: src/components/drive-write.tsx:182
 #: src/routes/drive/$spaceId/home.tsx:64
 #: src/routes/drive/$spaceId/index.tsx:360
 msgid "this space"
@@ -5873,7 +5921,7 @@ msgstr "This space has no administrator"
 msgid "This tab"
 msgstr "This tab"
 
-#: src/components/preview-content.tsx:178
+#: src/components/preview-content.tsx:179
 msgid "This video can't be played here — use Download."
 msgstr "This video can't be played here — use Download."
 
@@ -6080,7 +6128,7 @@ msgstr "Unpublished"
 msgid "Unsaved changes"
 msgstr "Unsaved changes"
 
-#: src/components/new-document-dialog.tsx:70
+#: src/components/new-document-dialog.tsx:76
 #: src/components/nodes/page-node-views.tsx:14
 #: src/lib/collab/page-store.ts:47
 msgid "Untitled"
@@ -6094,7 +6142,7 @@ msgstr "Untitled"
 #~ msgid "Untitled checklist"
 #~ msgstr "Untitled checklist"
 
-#: src/components/new-document-dialog.tsx:64
+#: src/components/new-document-dialog.tsx:70
 msgid "Untitled document"
 msgstr "Untitled document"
 
@@ -6106,11 +6154,11 @@ msgstr "Untitled file"
 msgid "Untitled heading"
 msgstr "Untitled heading"
 
-#: src/components/new-document-dialog.tsx:68
+#: src/components/new-document-dialog.tsx:74
 msgid "Untitled presentation"
 msgstr "Untitled presentation"
 
-#: src/components/new-document-dialog.tsx:66
+#: src/components/new-document-dialog.tsx:72
 msgid "Untitled spreadsheet"
 msgstr "Untitled spreadsheet"
 
@@ -6150,7 +6198,7 @@ msgstr "Upload an image"
 msgid "Upload app"
 msgstr "Upload app"
 
-#: src/components/drive-write.tsx:122
+#: src/components/drive-write.tsx:126
 msgid "Upload cancelled"
 msgstr "Upload cancelled"
 
@@ -6161,11 +6209,11 @@ msgstr "Upload cancelled"
 msgid "Upload failed"
 msgstr "Upload failed"
 
-#: src/components/folder-actions.tsx:115
+#: src/components/folder-actions.tsx:117
 msgid "Upload files"
 msgstr "Upload files"
 
-#: src/components/folder-actions.tsx:123
+#: src/components/folder-actions.tsx:125
 msgid "Upload folder"
 msgstr "Upload folder"
 
@@ -6197,7 +6245,7 @@ msgstr "Upload, organise and share files, with their version history."
 #~ msgid "Uploaded"
 #~ msgstr "Uploaded"
 
-#: src/components/drive-write.tsx:129
+#: src/components/drive-write.tsx:133
 msgid "Uploading {count, plural, one {# file} other {# files}} to {label}"
 msgstr "Uploading {count, plural, one {# file} other {# files}} to {label}"
 
@@ -6277,10 +6325,10 @@ msgstr "Version history"
 msgid "versions"
 msgstr "versions"
 
-#: src/components/editor-header.tsx:130
-#: src/components/editor-header.tsx:189
-#: src/components/editor-header.tsx:198
-#: src/components/node-actions.tsx:195
+#: src/components/editor-header.tsx:132
+#: src/components/editor-header.tsx:191
+#: src/components/editor-header.tsx:200
+#: src/components/node-actions.tsx:218
 #: src/components/preview-modal.tsx:162
 #: src/components/preview-panel.tsx:367
 #: src/components/preview-panel.tsx:411
@@ -6317,7 +6365,7 @@ msgstr "Video"
 msgid "view"
 msgstr "view"
 
-#: src/components/folder-actions.tsx:204
+#: src/components/folder-actions.tsx:228
 #: src/components/settings/panes/account-general.tsx:188
 #: src/components/version-list.tsx:122
 msgid "View"
@@ -6467,7 +6515,7 @@ msgstr "You created"
 msgid "You deleted"
 msgstr "You deleted"
 
-#: src/components/preview-content.tsx:549
+#: src/components/preview-content.tsx:552
 msgid "You do not have access to this file."
 msgstr "You do not have access to this file."
 

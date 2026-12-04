@@ -47,12 +47,18 @@ const EXT_XLSX = ".xlsx";
 const EXT_PPTX = ".pptx";
 // eslint-disable-next-line lingui/no-unlocalized-strings -- file extension
 const EXT_MD = ".md";
+// eslint-disable-next-line lingui/no-unlocalized-strings -- file extension
+const EXT_PPDOC = ".ppdoc";
+// eslint-disable-next-line lingui/no-unlocalized-strings -- file extension
+const EXT_PPSHEET = ".ppsheet";
 
 const EXTENSIONS: Record<DocumentKind, string> = {
   document: EXT_DOCX,
   spreadsheet: EXT_XLSX,
   presentation: EXT_PPTX,
   markdown: EXT_MD,
+  "ppoffice-text": EXT_PPDOC,
+  "ppoffice-sheet": EXT_PPSHEET,
 };
 
 export const NewDocumentDialog = createModal<Props, NewDocument | null>(
@@ -62,7 +68,7 @@ export const NewDocumentDialog = createModal<Props, NewDocument | null>(
     const locale = useLocale();
 
     let defaultName = t`Untitled document`;
-    if (kind === "spreadsheet") {
+    if (kind === "spreadsheet" || kind === "ppoffice-sheet") {
       defaultName = t`Untitled spreadsheet`;
     } else if (kind === "presentation") {
       defaultName = t`Untitled presentation`;
@@ -90,14 +96,20 @@ export const NewDocumentDialog = createModal<Props, NewDocument | null>(
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle className="flex items-center gap-2">
-              {kind === "spreadsheet" && <FileSpreadsheet className="size-4 shrink-0" />}
+              {(kind === "spreadsheet" || kind === "ppoffice-sheet") && (
+                <FileSpreadsheet className="size-4 shrink-0" />
+              )}
               {kind === "presentation" && <Presentation className="size-4 shrink-0" />}
-              {kind === "document" && <FileText className="size-4 shrink-0" />}
+              {(kind === "document" || kind === "ppoffice-text") && (
+                <FileText className="size-4 shrink-0" />
+              )}
               {kind === "markdown" && <NotebookPen className="size-4 shrink-0" />}
               {kind === "spreadsheet" && <Trans>New spreadsheet</Trans>}
               {kind === "presentation" && <Trans>New presentation</Trans>}
               {kind === "document" && <Trans>New document</Trans>}
               {kind === "markdown" && <Trans>New markdown document</Trans>}
+              {kind === "ppoffice-text" && <Trans>New PP Office document</Trans>}
+              {kind === "ppoffice-sheet" && <Trans>New PP Office spreadsheet</Trans>}
             </DialogTitle>
             <DialogDescription>
               <Trans>Creates it in {destination} and opens it in the editor.</Trans>

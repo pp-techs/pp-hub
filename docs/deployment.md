@@ -161,6 +161,13 @@ docker compose -f deploy/compose/compose.prod.yml \
 Required values have no defaults — compose refuses to start and names the
 missing variable rather than booting a half-configured stack.
 
+### PP Office (experimental)
+
+Optional, and not part of this stack. To try it, deploy PP Office on its own
+domain and set `PP_PPOFFICE_URL`, `PP_PPOFFICE_SECRET` and
+`PP_PPOFFICE_API_KEY`; see
+[pp-office-poc.md](architecture/pp-office-poc.md#configuration).
+
 ### Releases
 
 `up -d`, not `up -d --build`. The three application images are published to

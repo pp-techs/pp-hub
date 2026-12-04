@@ -52,7 +52,22 @@ export interface UserPreferences {
 }
 
 /** `markdown` writes an empty `.md` that opens in the block editor; the rest are office templates. */
-export type DocumentKind = "document" | "spreadsheet" | "presentation" | "markdown";
+export type DocumentKind =
+  | "document"
+  | "spreadsheet"
+  | "presentation"
+  | "markdown"
+  | "ppoffice-text"
+  | "ppoffice-sheet";
+
+/** An editor session on a PP Office document. Never log or store `token`. */
+export interface PPOfficeSession {
+  /** The editor's address; it carries no credential. */
+  url: string;
+  token: string;
+  mode: "read" | "comment" | "write";
+  expires_at: string;
+}
 
 export interface UserProfile {
   id: string;

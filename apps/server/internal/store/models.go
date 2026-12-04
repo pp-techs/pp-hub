@@ -365,6 +365,13 @@ type NodeAttachment struct {
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 }
 
+type NodeOfficeDoc struct {
+	NodeID    pgtype.UUID        `json:"node_id"`
+	DocID     string             `json:"doc_id"`
+	Kind      string             `json:"kind"`
+	CreatedAt pgtype.Timestamptz `json:"created_at"`
+}
+
 type NodeStar struct {
 	UserID    pgtype.UUID        `json:"user_id"`
 	NodeID    pgtype.UUID        `json:"node_id"`
@@ -404,6 +411,12 @@ type Notification struct {
 	CreatedAt pgtype.Timestamptz `json:"created_at"`
 	ReadAt    pgtype.Timestamptz `json:"read_at"`
 	Subject   pgtype.Text        `json:"subject"`
+}
+
+type OfficeDocDeletion struct {
+	DocID         string             `json:"doc_id"`
+	Attempts      int32              `json:"attempts"`
+	NextAttemptAt pgtype.Timestamptz `json:"next_attempt_at"`
 }
 
 type PageMetum struct {

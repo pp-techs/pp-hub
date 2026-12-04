@@ -6,6 +6,7 @@ import {
   Maximize2,
   Eye,
   FileArchive,
+  FileInput,
   FolderDown,
   FolderInput,
   Globe,
@@ -29,6 +30,7 @@ import {
   capsOf,
   exportDocumentUrl,
   isMarkdownFile,
+  isPPOfficeFile,
   opensInEditor,
   type Node,
   type Space,
@@ -37,9 +39,11 @@ import {
 import { openFile } from "@/lib/open-file";
 import { queryClient } from "@/lib/query-client";
 import { keys } from "@/lib/queries/keys";
+import { usePPOfficeEnabled } from "@/lib/queries/pp-office";
 import type { OpenPanel } from "@/lib/ui-store";
 import { ShareDialog } from "@/components/share-dialog";
 import { ConvertTeamFolderDialog } from "@/components/convert-team-folder-dialog";
+import { PPOfficeConvertDialog } from "@/components/pp-office-convert-dialog";
 import { PublishDialog } from "@/components/publish-dialog";
 
 /**
@@ -190,14 +194,34 @@ export function nodeActions(
         run: () => window.open(exportDocumentUrl(node.id), "_blank"),
       });
     }
-    actions.push({
-      key: "versions",
-      label: msg`Versions`,
-      icon: History,
-      group: "open",
-      // eslint-disable-next-line lingui/no-unlocalized-strings -- panel id
-      run: () => openPanel("versions", node),
-    });
+    // The copy hands the content over and lands in this folder. Read from the
+    // cache, like `publishing_enabled`: the shell asks on mount.
+    if (
+      caps.download &&
+      canWriteHere &&
+      /\.(docx|xlsx)$/i.test(node.name) &&
+      !isPPOfficeFile(node) &&
+      queryClient.getQueryData<{ enabled: boolean }>(keys.ppOffice)?.enabled
+    ) {
+      actions.push({
+        key: "convert-pp-office",
+        label: msg`Convert to PP Office…`,
+        icon: FileInput,
+        group: "open",
+        run: () => void PPOfficeConvertDialog.show({ node }),
+      });
+    }
+    // PP Office keeps its own history; the drive's only holds a placeholder.
+    if (!isPPOfficeFile(node)) {
+      actions.push({
+        key: "versions",
+        label: msg`Versions`,
+        icon: History,
+        group: "open",
+        // eslint-disable-next-line lingui/no-unlocalized-strings -- panel id
+        run: () => openPanel("versions", node),
+      });
+    }
   }
 
   // A folder downloads as a zip of everything under it; the server streams it
@@ -374,6 +398,9 @@ export function useNodeActions(
     onClipboard,
     onDeleteRequest,
   } = handlers;
+  // `nodeActions` reads this from the cache; subscribing rebuilds the list once
+  // it has loaded.
+  const ppOffice = usePPOfficeEnabled();
   return useMemo(
     () => nodeActions(node, handlers, openPanel, starred, canWriteHere),
     // The handlers bag is reassembled per render; the functions in it are the
@@ -392,6 +419,7 @@ export function useNodeActions(
       openPanel,
       starred,
       canWriteHere,
+      ppOffice,
     ],
   );
 }

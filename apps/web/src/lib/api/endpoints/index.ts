@@ -14,6 +14,7 @@ import type {
   DocComment,
   DocCommentThread,
   DocumentKind,
+  PPOfficeSession,
   Extension,
   EditSession,
   InheritedAccess,
@@ -265,6 +266,13 @@ export async function createDocument(
   parentId?: string,
   template?: { id: string; locale: string },
 ): Promise<Node> {
+  if (kind === "ppoffice-text" || kind === "ppoffice-sheet") {
+    const made = await api.post(`api/v1/spaces/${spaceId}/ppoffice-documents`, {
+      json: { kind: kind === "ppoffice-text" ? "text" : "sheet", name, parent_id: parentId },
+    });
+    if (!made.ok) throw new ApiError(made.status, await made.text());
+    return made.json() as Promise<Node>;
+  }
   const res = await api.post(`api/v1/spaces/${spaceId}/documents`, {
     json: {
       kind,
@@ -276,6 +284,27 @@ export async function createDocument(
   });
   if (!res.ok) throw new ApiError(res.status, await res.text());
   return res.json() as Promise<Node>;
+}
+
+export async function getPPOfficeConfig(): Promise<{ enabled: boolean }> {
+  const res = await api.get("api/v1/ppoffice");
+  if (!res.ok) throw new ApiError(res.status, await res.text());
+  return res.json() as Promise<{ enabled: boolean }>;
+}
+
+export async function createPPOfficeSession(nodeId: string): Promise<PPOfficeSession> {
+  const res = await api.post(`api/v1/nodes/${nodeId}/ppoffice-session`);
+  if (!res.ok) throw new ApiError(res.status, await res.text());
+  return res.json() as Promise<PPOfficeSession>;
+}
+
+/** A PP Office copy of a .docx or .xlsx; `report` counts what the conversion left out. */
+export async function convertToPPOffice(
+  nodeId: string,
+): Promise<{ node: Node; report?: Record<string, number> | null }> {
+  const res = await api.post(`api/v1/nodes/${nodeId}/ppoffice-copy`, { timeout: 90_000 });
+  if (!res.ok) throw new ApiError(res.status, await res.text());
+  return res.json() as Promise<{ node: Node; report?: Record<string, number> | null }>;
 }
 
 /** The extensions the server carries; `enabled` is effective for `spaceId`, or the instance switch without one. */
