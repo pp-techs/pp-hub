@@ -3535,7 +3535,7 @@ msgstr ""
 
 #: src/components/file-view.tsx:147
 #: src/components/file-view.tsx:245
-#: src/components/pp-office-frame.tsx:48
+#: src/components/pp-office-frame.tsx:75
 #: src/routes/office.$nodeId.tsx:44
 msgid "Opening editor…"
 msgstr ""
@@ -3755,7 +3755,7 @@ msgstr ""
 msgid "Port must be between 1 and 65535."
 msgstr ""
 
-#: src/components/pp-office-frame.tsx:125
+#: src/components/pp-office-frame.tsx:189
 msgid "PP Office editor"
 msgstr ""
 

@@ -2,9 +2,16 @@ import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Trans, useLingui } from "@lingui/react/macro";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import type { Node, PPOfficeSession } from "@/lib/api";
+import { capsOf, mentionInPPOffice, type Node, type PPOfficeSession } from "@/lib/api";
 import { ppOfficeTheme } from "@/lib/pp-office-theme";
-import { isSessionRefused, keys, usePPOfficeSession, useRenameNode } from "@/lib/queries";
+import {
+  isSessionRefused,
+  keys,
+  useNodePeople,
+  usePPOfficeSession,
+  useRenameNode,
+} from "@/lib/queries";
+import { ShareDialog } from "@/components/share-dialog";
 import { useTheme } from "@/components/theme-provider";
 
 /**
@@ -35,9 +42,29 @@ export function PPOfficeEditor({ node }: { node: Node }) {
     );
   };
 
+  // Sharing and the people a comment can name are this app's.
+  const people = useNodePeople(node.id).data;
+  const host: HostInfo = {
+    share: capsOf(node).share,
+    people: (people ?? []).map((p) => ({ id: p.user_id, name: p.name })),
+  };
+  const onShare = () => void ShareDialog.show({ node });
+  const onMention = (ids: string[], excerpt: string) => {
+    mentionInPPOffice(node.id, ids, excerpt).catch((cause: Error) => toast.error(cause.message));
+  };
+
   // A different level of access needs a fresh editor.
   if (open) {
-    return <PPOfficeFrame key={`${open.url} ${open.mode}`} session={open} onRenamed={onRenamed} />;
+    return (
+      <PPOfficeFrame
+        key={`${open.url} ${open.mode}`}
+        session={open}
+        host={host}
+        onRenamed={onRenamed}
+        onShare={onShare}
+        onMention={onMention}
+      />
+    );
   }
   return error ? (
     <p className="text-destructive flex flex-1 items-center justify-center text-sm">
@@ -50,12 +77,20 @@ export function PPOfficeEditor({ node }: { node: Node }) {
   );
 }
 
+type HostInfo = { share: boolean; people: { id: string; name: string }[] };
+
 function PPOfficeFrame({
   session,
+  host,
   onRenamed,
+  onShare,
+  onMention,
 }: {
   session: PPOfficeSession;
+  host: HostInfo;
   onRenamed: (title: string) => void;
+  onShare: () => void;
+  onMention: (ids: string[], excerpt: string) => void;
 }) {
   const { t, i18n } = useLingui();
   // The editor takes this app's language and light or dark. The address carries
@@ -68,10 +103,10 @@ function PPOfficeFrame({
   const ready = useRef(false);
   const origin = new URL(session.url).origin;
   const documentId = decodeURIComponent(new URL(session.url).pathname.split("/").pop() ?? "");
-  // The listener outlives renders; it calls the newest handler.
-  const renamed = useRef(onRenamed);
+  // The listener outlives renders; it calls the newest handlers.
+  const latest = useRef({ host, onRenamed, onShare, onMention });
   useLayoutEffect(() => {
-    renamed.current = onRenamed;
+    latest.current = { host, onRenamed, onShare, onMention };
   });
 
   // Before the frame can have loaded, so its first `ready` is not missed.
@@ -79,10 +114,28 @@ function PPOfficeFrame({
     const onMessage = (event: MessageEvent) => {
       const editor = frame.current?.contentWindow;
       if (!editor || event.source !== editor || event.origin !== origin) return;
-      const data = event.data as { type?: unknown; id?: unknown; name?: unknown } | null;
+      const data = event.data as {
+        type?: unknown;
+        id?: unknown;
+        name?: unknown;
+        people?: unknown;
+        text?: unknown;
+      } | null;
       if (data?.type === "pp-office:renamed") {
         if (data.id === documentId && typeof data.name === "string" && data.name.trim()) {
-          renamed.current(data.name.trim());
+          latest.current.onRenamed(data.name.trim());
+        }
+        return;
+      }
+      if (data?.type === "pp-office:share") {
+        if (data.id === documentId && latest.current.host.share) latest.current.onShare();
+        return;
+      }
+      if (data?.type === "pp-office:mention") {
+        if (data.id !== documentId || !Array.isArray(data.people)) return;
+        const ids = data.people.filter((id): id is string => typeof id === "string");
+        if (ids.length > 0) {
+          latest.current.onMention(ids, typeof data.text === "string" ? data.text : "");
         }
         return;
       }
@@ -90,6 +143,7 @@ function PPOfficeFrame({
       // Again after every reload of the frame.
       ready.current = true;
       editor.postMessage({ type: "pp-office:theme", theme: ppOfficeTheme(mode.current) }, origin);
+      editor.postMessage({ type: "pp-office:host", ...latest.current.host }, origin);
       editor.postMessage({ type: "pp-office:token", token: token.current }, origin);
     };
     window.addEventListener("message", onMessage);
@@ -104,6 +158,16 @@ function PPOfficeFrame({
       origin,
     );
   }, [session.token, origin]);
+
+  // Again when the people arrive or change.
+  const hostMessage = JSON.stringify(host);
+  useEffect(() => {
+    if (!ready.current) return;
+    frame.current?.contentWindow?.postMessage(
+      { type: "pp-office:host", ...(JSON.parse(hostMessage) as HostInfo) },
+      origin,
+    );
+  }, [hostMessage, origin]);
 
   useEffect(() => {
     mode.current = resolvedTheme;

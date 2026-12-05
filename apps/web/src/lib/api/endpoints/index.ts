@@ -298,6 +298,18 @@ export async function createPPOfficeSession(nodeId: string): Promise<PPOfficeSes
   return res.json() as Promise<PPOfficeSession>;
 }
 
+/** Tells the people a comment in a PP Office document named. */
+export async function mentionInPPOffice(
+  nodeId: string,
+  mentions: string[],
+  excerpt: string,
+): Promise<void> {
+  const res = await api.post(`api/v1/nodes/${nodeId}/ppoffice-mentions`, {
+    json: { mentions, excerpt },
+  });
+  if (!res.ok) throw new ApiError(res.status, await res.text());
+}
+
 /** A PP Office copy of a .docx or .xlsx; `report` counts what the conversion left out. */
 export async function convertToPPOffice(
   nodeId: string,
