@@ -46,6 +46,8 @@ function invalidateAccess(qc: QueryClient, nodeId: string) {
   void qc.invalidateQueries({ queryKey: keys.shares(nodeId) });
   void qc.invalidateQueries({ queryKey: keys.grants(nodeId) });
   void qc.invalidateQueries({ queryKey: ["inherited-access"] });
+  // Who a mention can name, here and below.
+  void qc.invalidateQueries({ queryKey: ["node-people"] });
   void qc.invalidateQueries({ queryKey: keys.node(nodeId) });
   void qc.invalidateQueries({ queryKey: ["children"] });
   void qc.invalidateQueries({ queryKey: ["shared"] });
