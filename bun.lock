@@ -178,7 +178,7 @@
     },
     "tools/release": {
       "name": "@pp-hub/release",
-      "version": "2.1.0",
+      "version": "2.2.0",
     },
   },
   "overrides": {

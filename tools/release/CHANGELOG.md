@@ -1,5 +1,11 @@
 # @pp-hub/release
 
+## 2.2.0
+
+### Minor Changes
+
+- 5a28f96: PP Office documents now use pp-hub's sharing: the editor has a Share button that opens the share dialog, and typing `@` in a comment offers the people on the document, who get a mention notification. Needs PP Office 0.2.1 or later.
+
 ## 2.1.0
 
 ### Minor Changes

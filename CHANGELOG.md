@@ -11,6 +11,10 @@ Versions up to and including 0.14.1 predate this changelog; see the
 
 <!-- `bun run version-packages` adds each release's section from its changesets; edit it in the Version Packages PR. -->
 
+## [2.2.0] — 2026-12-05
+
+PP Office documents now use pp-hub's sharing: the editor has a Share button that opens the share dialog, and typing `@` in a comment offers the people on the document, who get a mention notification. Needs PP Office 0.2.1 or later.
+
 ## [2.1.0] — 2026-12-04
 
 Experimental: PP Office documents and spreadsheets, and a PP Office copy of an existing .docx or .xlsx. Set `PP_PPOFFICE_URL`, `PP_PPOFFICE_SECRET` and `PP_PPOFFICE_API_KEY` to offer them; unset, nothing changes. Adds a database migration that is applied automatically. Needs PP Office 0.1.0 or later. Lost access is revoked in open editors within seconds (5 minutes at worst), and they take pp-hub's colours. OnlyOffice stays, and is still needed for PDF editing and presentations. PP Office files open in a browser tab of their own, without the drive around the editor.
