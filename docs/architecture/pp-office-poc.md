@@ -69,6 +69,15 @@ Copying the node, or a folder containing one, asks PP Office for a new document
 that fails deletes the documents it made. With the feature off, copying is
 refused (409). Replacing the bytes (upload, WebDAV, agent) is refused.
 
+## Sharing and mentions
+
+Once the editor is ready, pp-hub posts `pp-office:host` with `share` (whether
+the caller may share) and `people` (id and name, from `GET /nodes/{id}/people`).
+`pp-office:share` opens the share dialog. `pp-office:mention` is sent on to
+`POST /nodes/{id}/ppoffice-mentions`, which takes download access, tells only
+people who can open the document, never the author, and at most 50 at once.
+Mentions are in comments only. This needs PP Office 0.2.1 or later.
+
 ## Limits
 
 - Without `admin`, the editor hides its new, import, copy and list menus.

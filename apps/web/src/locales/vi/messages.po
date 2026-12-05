@@ -4231,7 +4231,7 @@ msgstr "Đang mở"
 
 #: src/components/file-view.tsx:147
 #: src/components/file-view.tsx:245
-#: src/components/pp-office-frame.tsx:48
+#: src/components/pp-office-frame.tsx:75
 #: src/routes/office.$nodeId.tsx:44
 msgid "Opening editor…"
 msgstr "Đang mở trình chỉnh sửa…"
@@ -4470,7 +4470,7 @@ msgstr "Cổng"
 msgid "Port must be between 1 and 65535."
 msgstr "Cổng phải nằm trong khoảng từ 1 đến 65535."
 
-#: src/components/pp-office-frame.tsx:125
+#: src/components/pp-office-frame.tsx:189
 msgid "PP Office editor"
 msgstr "Trình soạn thảo PP Office"
 

@@ -549,6 +549,7 @@ func (s *Server) apiRoutes(r chi.Router, agent bool) {
 		r.Post("/edit-session", s.handleEditSession)
 		if !agent {
 			r.Post("/ppoffice-session", s.handlePPOfficeSession)
+			r.Post("/ppoffice-mentions", s.handlePPOfficeMentions)
 			r.Post("/ppoffice-copy", s.handleConvertToPPOffice)
 		}
 		r.Post("/save", s.handleSaveNode)

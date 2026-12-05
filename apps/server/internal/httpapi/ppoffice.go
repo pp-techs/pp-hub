@@ -17,7 +17,9 @@ import (
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/activity"
 	"github.com/nhatbui/pp-hub/apps/server/internal/audit"
+	"github.com/nhatbui/pp-hub/apps/server/internal/comments"
 	"github.com/nhatbui/pp-hub/apps/server/internal/fs"
+	"github.com/nhatbui/pp-hub/apps/server/internal/notifications"
 	"github.com/nhatbui/pp-hub/apps/server/internal/ppoffice"
 	"github.com/nhatbui/pp-hub/apps/server/internal/share"
 	"github.com/nhatbui/pp-hub/apps/server/internal/store"
@@ -127,6 +129,65 @@ func (s *Server) linkPPOfficeNode(w http.ResponseWriter, r *http.Request, spaceI
 		return node, ver, false
 	}
 	return node, ver, true
+}
+
+// handlePPOfficeMentions: POST /nodes/{nodeID}/ppoffice-mentions. PP Office
+// holds the comments, so the page framing the editor reports who one named.
+// It takes what commenting takes (download); only people who can open the
+// document are told, and never the author.
+func (s *Server) handlePPOfficeMentions(w http.ResponseWriter, r *http.Request) {
+	u, node, _ := s.requireNodeCaps(w, r, share.CapDownload)
+	if u == nil {
+		return
+	}
+	if _, err := s.store.GetOfficeDoc(r.Context(), node.ID); errors.Is(err, pgx.ErrNoRows) || s.ppOffice == nil {
+		writeProblem(w, http.StatusNotFound, "Not Found", "not a PP Office document")
+		return
+	} else if err != nil {
+		Error(w, r, err)
+		return
+	}
+	if !limitBody(w, r, maxCommentRequestBytes) {
+		return
+	}
+	var body struct {
+		Mentions []string `json:"mentions"`
+		Excerpt  string   `json:"excerpt"`
+	}
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil || len(body.Mentions) > comments.MaxMentions {
+		writeProblem(w, http.StatusBadRequest, "Bad Request", "invalid body")
+		return
+	}
+	var named []pgtype.UUID
+	for _, raw := range body.Mentions {
+		var id pgtype.UUID
+		if err := id.Scan(raw); err != nil {
+			writeProblem(w, http.StatusBadRequest, "Bad Request", "invalid user id")
+			return
+		}
+		if id != u.ID {
+			named = append(named, id)
+		}
+	}
+	readers, err := s.notifications.Readers(r.Context(), node, named)
+	if err != nil {
+		Error(w, r, err)
+		return
+	}
+	notes := make([]notifications.New, len(readers))
+	for i, id := range readers {
+		notes[i] = notifications.New{UserID: id, Kind: notifications.KindMention, Excerpt: notifications.Excerpt(body.Excerpt)}
+	}
+	var ids []pgtype.UUID
+	if err := s.store.InTx(r.Context(), func(q *store.Queries) error {
+		ids, err = s.notifications.Write(r.Context(), q, u.ID, node.ID, notes)
+		return err
+	}); err != nil {
+		Error(w, r, err)
+		return
+	}
+	s.notifications.Deliver(r.Context(), ids)
+	w.WriteHeader(http.StatusNoContent)
 }
 
 // maxPPOfficeImport bounds a conversion's source, which is held in memory;

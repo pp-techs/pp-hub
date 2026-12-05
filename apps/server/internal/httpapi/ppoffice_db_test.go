@@ -19,7 +19,9 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 
 	"github.com/nhatbui/pp-hub/apps/server/internal/blob"
+	"github.com/nhatbui/pp-hub/apps/server/internal/comments"
 	"github.com/nhatbui/pp-hub/apps/server/internal/fs"
+	"github.com/nhatbui/pp-hub/apps/server/internal/notifications"
 	"github.com/nhatbui/pp-hub/apps/server/internal/ppoffice"
 	"github.com/nhatbui/pp-hub/apps/server/internal/store"
 )
@@ -496,5 +498,80 @@ func TestPPOfficeRevokesChangedAccess(t *testing.T) {
 	srv.sweepPPOfficeAccess(ctx)
 	if n := revocations(); n != 1 {
 		t.Errorf("revoked %d times, want only the editor, once", n)
+	}
+}
+
+func TestPPOfficeMentions(t *testing.T) {
+	srv, q, _ := ppOfficeEnv(t)
+	srv.notifications = notifications.NewService(q, srv.blobs, srv.share)
+	ctx := context.Background()
+	f := newSharingFixture(t, srv, q, "ppo-mention")
+
+	rec := createPPOffice(t, srv, f.space, &f.owner, `{"kind":"text","name":"Plan"}`)
+	var node nodeDTO
+	if err := json.Unmarshal(rec.Body.Bytes(), &node); err != nil {
+		t.Fatalf("create: %d %s", rec.Code, rec.Body)
+	}
+	nodeID := mustUUID(t, node.ID)
+	grant := func(label string, download bool) store.User {
+		u := feedUser(t, q, label)
+		if err := srv.spaces.AddMember(ctx, f.space.ID, u.ID, false); err != nil {
+			t.Fatal(err)
+		}
+		if _, err := q.CreateShare(ctx, store.CreateShareParams{
+			NodeID: nodeID, Kind: store.ShareKindDirect, GranteeUserID: u.ID,
+			Level: store.ShareLevelView, CanDownload: download, CreatedBy: f.owner.ID,
+		}); err != nil {
+			t.Fatal(err)
+		}
+		return u
+	}
+	commenter := grant("ppo-m-commenter", true)
+	reader := grant("ppo-m-reader", false)
+	outsider := feedUser(t, q, "ppo-m-outsider")
+
+	mention := func(who *store.User, id string, people ...store.User) int {
+		ids := []string{}
+		for _, p := range people {
+			ids = append(ids, uuidString(p.ID))
+		}
+		body, _ := json.Marshal(map[string]any{"mentions": ids, "excerpt": "please   look"})
+		return call(t, srv.handlePPOfficeMentions, http.MethodPost, "/nodes/{nodeID}/ppoffice-mentions",
+			map[string]string{"nodeID": id}, who, string(body)).Code
+	}
+	inbox := func(u store.User) []notifications.Item {
+		items, _, err := srv.notifications.List(ctx, u.ID, "", 0)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return items
+	}
+
+	// Itself, somebody without access and a repeat are left out.
+	if code := mention(&commenter, node.ID, f.owner, reader, reader, commenter, outsider); code != http.StatusNoContent {
+		t.Fatalf("commenter: %d", code)
+	}
+	for _, u := range []store.User{f.owner, reader} {
+		got := inbox(u)
+		if len(got) != 1 || got[0].Kind != notifications.KindMention || got[0].Excerpt != "please look" ||
+			got[0].Actor.ID != commenter.ID || got[0].NodeID != nodeID {
+			t.Errorf("%s inbox = %+v", u.Name, got)
+		}
+	}
+	for _, u := range []store.User{commenter, outsider} {
+		if got := inbox(u); len(got) != 0 {
+			t.Errorf("%s was notified: %+v", u.Name, got)
+		}
+	}
+
+	// Who cannot comment cannot notify; only PP Office documents take it.
+	if code := mention(&reader, node.ID, f.owner); code != http.StatusForbidden {
+		t.Errorf("reader: %d", code)
+	}
+	if code := mention(&f.owner, uuidString(f.file.ID), reader); code != http.StatusNotFound {
+		t.Errorf("plain file: %d", code)
+	}
+	if code := mention(&f.owner, node.ID, make([]store.User, comments.MaxMentions+1)...); code != http.StatusBadRequest {
+		t.Errorf("too many: %d", code)
 	}
 }
